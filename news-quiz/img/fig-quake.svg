@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580" width="100%" role="img" aria-labelledby="t2 d2">
+  <title id="t2">東部海域地震的震源、震央與深度示意圖</title>
+  <desc id="d2">震源在地表以下119.5公里，震央在東部海域。規模5.6，宜蘭花蓮最大震度3級。</desc>
+  <style>
+    .t { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .l { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .s { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+  </style>
+  <rect width="400" height="580" fill="#fff"/>
+  <text class="t" x="200" y="30" text-anchor="middle">東部海域地震示意圖</text>
+  <text class="l" x="200" y="54" text-anchor="middle">規模 5.6　深度 119.5 公里</text>
+
+  <!-- sky -->
+  <rect x="16" y="68" width="368" height="44" fill="#d6e8f7"/>
+  <!-- land left, slightly higher -->
+  <path d="M16 112 L16 92 L110 92 L130 112 Z" fill="#8a6a2a"/>
+  <text class="s" x="60" y="86">宜蘭陸地</text>
+  <!-- sea -->
+  <rect x="16" y="112" width="368" height="28" fill="#1a5f8a"/>
+  <text x="150" y="132" font-size="18" font-weight="700" font-family="Noto Sans CJK TC, Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" fill="#ffffff">海面</text>
+  <!-- crust -->
+  <rect x="16" y="140" width="368" height="300" fill="#f3e4c4"/>
+
+  <!-- depth axis -->
+  <line x1="368" y1="112" x2="368" y2="400" stroke="#111" stroke-width="3"/>
+  <line x1="360" y1="112" x2="376" y2="112" stroke="#111" stroke-width="3"/>
+  <line x1="360" y1="400" x2="376" y2="400" stroke="#111" stroke-width="3"/>
+  <text class="s" x="352" y="108" text-anchor="end">0 km</text>
+  <text class="s" x="352" y="420" text-anchor="end">119.5 km</text>
+
+  <!-- vertical dashed -->
+  <line x1="230" y1="112" x2="230" y2="400" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/>
+
+  <!-- waves, thicker -->
+  <path d="M170 360 Q230 320 290 360" fill="none" stroke="#9a2a14" stroke-width="4"/>
+  <path d="M150 310 Q230 260 310 310" fill="none" stroke="#9a2a14" stroke-width="3.5" opacity="0.85"/>
+  <path d="M130 255 Q230 200 330 255" fill="none" stroke="#9a2a14" stroke-width="3" opacity="0.7"/>
+  <text class="s" x="28" y="250">地震波向上</text>
+  <text class="s" x="28" y="270">能量逐漸衰減</text>
+
+  <!-- epicenter -->
+  <circle cx="230" cy="112" r="8" fill="#111"/>
+  <text class="l" x="244" y="86">震央</text>
+  <text class="s" x="352" y="154" text-anchor="end">宜蘭東北</text>
+  <text class="s" x="352" y="174" text-anchor="end">東方海域</text>
+
+  <!-- focus star -->
+  <g transform="translate(230 400)">
+    <polygon points="0,-12 3.5,-3.5 12,-3.5 5,2 7.5,11 0,5.5 -7.5,11 -5,2 -12,-3.5 -3.5,-3.5" fill="#9a0000"/>
+  </g>
+  <text class="l" x="218" y="396" text-anchor="end">震源</text>
+  <text class="s" x="218" y="416" text-anchor="end">深度 119.5 公里</text>
+  <text class="s" x="218" y="436" text-anchor="end">規模 5.6</text>
+
+  <!-- intensity box -->
+  <rect x="24" y="168" width="168" height="56" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text class="s" x="108" y="190" text-anchor="middle">最大震度 3 級</text>
+  <text class="s" x="108" y="212" text-anchor="middle">宜蘭、花蓮</text>
+
+  <text class="l" x="20" y="472">規模：釋放能量，一次地震一個值。</text>
+  <text class="l" x="20" y="496">震度：各地搖晃程度，可以不同。</text>
+  <text class="l" x="20" y="520">相同規模時，震源越深，傳到地表</text>
+  <text class="l" x="20" y="542">的能量通常衰減越多，震度較小。</text>
+  <text class="s" x="20" y="568">本圖為教學示意，垂直比例已放大。</text>
+</svg>
