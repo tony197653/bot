@@ -42,7 +42,8 @@
   <!-- epicenter -->
   <circle cx="230" cy="112" r="8" fill="#111"/>
   <text class="l" x="244" y="86">震央</text>
-  <text class="s" x="244" y="160">宜蘭東北東方海域</text>
+  <text class="s" x="352" y="154" text-anchor="end">宜蘭東北</text>
+  <text class="s" x="352" y="174" text-anchor="end">東方海域</text>
 
   <!-- focus star -->
   <g transform="translate(230 400)">
