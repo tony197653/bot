@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 544" width="100%" role="img" aria-labelledby="t1 d1">
+  <title id="t1">今年秋季雨量與氣候平均值比較</title>
+  <desc id="d1">氣候平均值為100%，今年秋季累積降雨不到60%。冬季展望氣溫正常至偏暖、雨量正常至偏多，期間仍可能有寒流。</desc>
+  <style>
+    .t { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .v { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .l { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .n { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+  </style>
+  <rect width="400" height="544" fill="#fff"/>
+  <text class="t" x="200" y="32" text-anchor="middle">秋季雨量與氣候平均值</text>
+  <text class="l" x="200" y="56" text-anchor="middle">秋季為 9 月至 11 月累積降雨</text>
+
+  <!-- plot area: x 64-380, y 80 to 360 (280px = 100%) -->
+  <line x1="64" y1="104" x2="380" y2="104" stroke="#ccc" stroke-width="1"/>
+  <line x1="64" y1="174" x2="380" y2="174" stroke="#ccc" stroke-width="1"/>
+  <line x1="64" y1="244" x2="380" y2="244" stroke="#ccc" stroke-width="1"/>
+  <line x1="64" y1="314" x2="380" y2="314" stroke="#ccc" stroke-width="1"/>
+  <line x1="64" y1="384" x2="380" y2="384" stroke="#111" stroke-width="3"/>
+  <line x1="64" y1="104" x2="64" y2="384" stroke="#111" stroke-width="3"/>
+  <text class="l" x="56" y="110" text-anchor="end">100%</text>
+  <text class="l" x="56" y="180" text-anchor="end">75%</text>
+  <text class="l" x="56" y="250" text-anchor="end">50%</text>
+  <text class="l" x="56" y="320" text-anchor="end">25%</text>
+  <text class="l" x="56" y="390" text-anchor="end">0%</text>
+
+  <!-- bar 100%: y=80, h=280; bar <60%: y=80+112=192, h=168 -->
+  <rect x="92" y="104" width="100" height="280" fill="#1a4b8c"/>
+  <text class="v" x="142" y="96" text-anchor="middle">100%</text>
+  <text class="l" x="142" y="408" text-anchor="middle">氣候</text>
+  <text class="l" x="142" y="428" text-anchor="middle">平均值</text>
+
+  <rect x="236" y="216" width="100" height="168" fill="#b34700"/>
+  <line x1="236" y1="216" x2="336" y2="216" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/>
+  <text class="v" x="286" y="208" text-anchor="middle">不到 60%</text>
+  <text class="l" x="286" y="408" text-anchor="middle">今年</text>
+  <text class="l" x="286" y="428" text-anchor="middle">秋季</text>
+
+  <text class="n" x="20" y="464">冬季展望（12 月至隔年 2 月）：</text>
+  <text class="n" x="20" y="486">氣溫正常至偏暖，雨量正常至偏多。</text>
+  <text class="n" x="20" y="508">期間仍可能出現寒流或短時強降雨。</text>
+  <text class="n" x="20" y="530">「不到 60%」是低於六成，不是剛好 60%。</text>
+</svg>

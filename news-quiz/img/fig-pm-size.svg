@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580" width="100%" role="img" aria-labelledby="t4 d4">
+  <title id="t4">PM10、PM2.5 與空氣品質指標的差別</title>
+  <desc id="d4">PM10是粒徑10微米以下，PM2.5是2.5微米以下。濃度單位是微克每立方公尺，AQI是0到500的指標。</desc>
+  <style>
+    .t { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .l { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .v { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+  </style>
+  <rect width="400" height="580" fill="#fff"/>
+  <text class="t" x="200" y="30" text-anchor="middle">PM10、PM2.5 與 AQI</text>
+  <text class="l" x="200" y="54" text-anchor="middle">圓的大小只供比較，不是實拍</text>
+
+  <!-- PM10 circle: left so right-side 18px labels fit -->
+  <circle cx="108" cy="200" r="82" fill="#f0c56e" stroke="#111" stroke-width="3"/>
+  <circle cx="108" cy="200" r="20" fill="#9a2a14" stroke="#111" stroke-width="3"/>
+
+  <line x1="170" y1="140" x2="210" y2="104" stroke="#111" stroke-width="2.5"/>
+  <text class="v" x="216" y="92">PM10</text>
+  <text class="l" x="216" y="114">粒徑 10 微米以下</text>
+  <text class="l" x="216" y="136">含河床揚起的沙塵</text>
+
+  <line x1="128" y1="200" x2="210" y2="200" stroke="#111" stroke-width="2.5"/>
+  <text class="v" x="216" y="188">PM2.5</text>
+  <text class="l" x="216" y="210">粒徑 2.5 微米以下</text>
+  <text class="l" x="216" y="232">更細，較易</text>
+  <text class="l" x="216" y="254">進入呼吸道</text>
+
+  <text class="l" x="200" y="310" text-anchor="middle">PM2.5 也包含在 PM10 裡</text>
+
+  <rect x="16" y="328" width="368" height="232" rx="8" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <text class="l" x="32" y="360">濃度單位：微克／立方公尺</text>
+  <text class="l" x="32" y="384">（μg/m³）。例如小時濃度</text>
+  <text class="l" x="32" y="408">1071 μg/m³，是空氣中微粒</text>
+  <text class="l" x="32" y="432">的質量濃度。</text>
+  <text class="l" x="32" y="464">AQI 是 0 到 500 的指標，</text>
+  <text class="l" x="32" y="488">褐紅代表「危害」等級。</text>
+  <text class="l" x="32" y="512">AQI 的數字，通常不等於</text>
+  <text class="l" x="32" y="536">濃度的數字。</text>
+</svg>

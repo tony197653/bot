@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 540" width="100%" role="img" aria-labelledby="t3 d3">
+  <title id="t3">再生能源發電占比：目標、實際與預估</title>
+  <desc id="d3">2025年目標20%，實際13.3%；2026年預估逾14%；2029年目標20%。</desc>
+  <style>
+    .t { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .v { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .l { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+  </style>
+  <rect width="400" height="540" fill="#fff"/>
+  <text class="t" x="200" y="30" text-anchor="middle">再生能源發電占比</text>
+  <text class="l" x="200" y="54" text-anchor="middle">占比＝發電量÷全國總發電量</text>
+
+  <line x1="56" y1="90" x2="384" y2="90" stroke="#ccc" stroke-width="1"/>
+  <line x1="56" y1="157.5" x2="384" y2="157.5" stroke="#ccc" stroke-width="1"/>
+  <line x1="56" y1="225" x2="384" y2="225" stroke="#ccc" stroke-width="1"/>
+  <line x1="56" y1="292.5" x2="384" y2="292.5" stroke="#ccc" stroke-width="1"/>
+  <line x1="56" y1="360" x2="384" y2="360" stroke="#111" stroke-width="3"/>
+  <line x1="56" y1="90" x2="56" y2="360" stroke="#111" stroke-width="3"/>
+  <text class="l" x="48" y="96" text-anchor="end">20%</text>
+  <text class="l" x="48" y="164" text-anchor="end">15%</text>
+  <text class="l" x="48" y="231" text-anchor="end">10%</text>
+  <text class="l" x="48" y="299" text-anchor="end">5%</text>
+  <text class="l" x="48" y="366" text-anchor="end">0%</text>
+
+  <!-- bars: x 72, 148, 224, 300; width 60; gaps 16 -->
+  <rect x="72" y="90" width="60" height="270" fill="#125c38"/>
+  <text class="v" x="102" y="80" text-anchor="middle">20%</text>
+  <text class="l" x="102" y="384" text-anchor="middle">2025年</text>
+  <text class="l" x="102" y="404" text-anchor="middle">目標</text>
+
+  <rect x="148" y="180.45" width="60" height="179.55" fill="#b34700"/>
+  <text class="v" x="178" y="172" text-anchor="middle">13.3%</text>
+  <text class="l" x="178" y="384" text-anchor="middle">2025年</text>
+  <text class="l" x="178" y="404" text-anchor="middle">實際</text>
+
+  <rect x="224" y="171" width="60" height="189" fill="#8a6a00"/>
+  <line x1="224" y1="171" x2="284" y2="171" stroke="#111" stroke-width="3" stroke-dasharray="6 4"/>
+  <text class="v" x="254" y="162" text-anchor="middle">逾14%</text>
+  <text class="l" x="254" y="384" text-anchor="middle">2026年</text>
+  <text class="l" x="254" y="404" text-anchor="middle">預估</text>
+
+  <rect x="300" y="90" width="60" height="270" fill="#1a4b8c"/>
+  <text class="v" x="330" y="80" text-anchor="middle">20%</text>
+  <text class="l" x="330" y="384" text-anchor="middle">2029年</text>
+  <text class="l" x="330" y="404" text-anchor="middle">目標</text>
+
+  <text class="l" x="20" y="440">2025 年實際比目標少 6.7 個百分點。</text>
+  <text class="l" x="20" y="464">2026 年是「可望超過 14%」，</text>
+  <text class="l" x="20" y="488">圖中畫在 14%，並標「逾 14%」。</text>
+  <text class="l" x="20" y="512">2029 年 20% 是努力方向，尚未達成。</text>
+</svg>
