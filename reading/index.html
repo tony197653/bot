@@ -98,7 +98,7 @@ h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r)
   h1 { font-size: 2.5rem; }
   .subjects { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 48px; }
   .card { height: 200px; min-height: 200px; padding: 16px; justify-content: space-between; gap: 0; }
-  h2 { font-size: 2rem; }
+  h2 { font-size: 1.25rem; white-space: nowrap; }
 }
 @media (min-width:1120px) {
   main { max-width: 1120px; padding: 120px 0 64px; }
@@ -112,17 +112,13 @@ h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r)
   .card { border-color: var(--ink); }
 }
 /* 已檢查減少透明：本頁沒有半透明材質，不需降級。 */
-</style>
+.nw{white-space:nowrap}</style>
 </head>
 <body>
 <main>
   <h1>會考時事題組</h1>
   <p class="subtitle">選一篇開始練習。</p>
   <ul class="subjects" aria-label="閱讀測驗">
-    <li class="card c1" style="--c:#4e7197;--frame:#4e7197">
-      <h2><a href="../news-quiz/" aria-label="新聞時事題組，15 題，答完即看解說。">新聞時事題組</a></h2>
-      <span class="count">15 題，答完即看解說。</span>
-    </li>
     <li class="card c1" style="--c:#355b3b;--frame:#3e6b45;--paper:#d6ebd0;--ink:#1a331e;--muted:#1a331e">
       <h2><a href="../liyun-reading-quiz/" aria-label="禮運大同（國），5 題，答完即看解說。">禮運大同（國）</a></h2>
       <span class="count">5 題，答完即看解說。</span>
@@ -138,6 +134,26 @@ h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r)
     <li class="card c1" style="--c:#4e7197;--frame:#4e7197">
       <h2><a href="https://tony197653.github.io/bot/world-leaders-quiz/" aria-label="深圳三方會談（英），4 題，答完即看解說。">深圳三方會談（英）</a></h2>
       <span class="count">4 題，答完即看解說。</span>
+    </li>
+    <li class="card c1" style="--c:#8a4e32;--frame:#9a5a3c;--paper:#f3e2d0;--ink:#3d2418;--muted:#3d2418">
+      <h2><a href="../news-quiz/#energy-share" aria-label="再生能源新目標（社會），3 題，答完即看解說。">再生能源新目標<span class="nw">（社會）</span></a></h2>
+      <span class="count">3 題，答完即看解說。</span>
+    </li>
+    <li class="card c1" style="--c:#8a4e32;--frame:#9a5a3c;--paper:#f3e2d0;--ink:#3d2418;--muted:#3d2418">
+      <h2><a href="../news-quiz/#referendum" aria-label="公投雙門檻（社會），3 題，答完即看解說。">公投雙門檻<span class="nw">（社會）</span></a></h2>
+      <span class="count">3 題，答完即看解說。</span>
+    </li>
+    <li class="card c1" style="--c:#4f6070;--frame:#5b6b7a;--paper:#d6dde4;--ink:#222d38;--muted:#222d38">
+      <h2><a href="../news-quiz/#autumn-rain" aria-label="超強聖嬰（自然），3 題，答完即看解說。">超強聖嬰<span class="nw">（自然）</span></a></h2>
+      <span class="count">3 題，答完即看解說。</span>
+    </li>
+    <li class="card c1" style="--c:#4f6070;--frame:#5b6b7a;--paper:#d6dde4;--ink:#222d38;--muted:#222d38">
+      <h2><a href="../news-quiz/#quake" aria-label="東部深源地震（自然），3 題，答完即看解說。">東部深源地震<span class="nw">（自然）</span></a></h2>
+      <span class="count">3 題，答完即看解說。</span>
+    </li>
+    <li class="card c1" style="--c:#4f6070;--frame:#5b6b7a;--paper:#d6dde4;--ink:#222d38;--muted:#222d38">
+      <h2><a href="../news-quiz/#pm-size" aria-label="空品預報與 PM10（自然），3 題，答完即看解說。">空品預報與 PM10<span class="nw">（自然）</span></a></h2>
+      <span class="count">3 題，答完即看解說。</span>
     </li>
   </ul>
 </main>
