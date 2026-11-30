@@ -296,7 +296,7 @@ function explanationHTML(q,choice){
     block('常考重點',paragraph(q.examFocus))+
     block('易錯觀念',paragraph(q.commonMistake))+
     (knowledgeBody?block(lifeKnowledgeTitles[knowledge.type],knowledgeBody):block('知識延伸',paragraph(q.extension)))+
-    (hasText(q.record)?block('核對紀錄',recordHTML(q.record)):'');
+    (hasText(q.record)?block('資料來源',recordHTML(q.record)):'');
 }
 function show(){mode='quiz';const q=round[index];progress();const passage=document.getElementById('passage');const sameGroup=!!q.group&&passage.dataset.group===q.group;main.className=q.group?'reading-main':'';passage.hidden=!q.group;if(q.group&&!sameGroup){passage.innerHTML=`<h2>${passageTitle(q)}</h2>${passageHTML(q.passage)}${figureHTML(q)}${sourceLink()}`;bindFigures(passage);passage.dataset.group=q.group;passage.scrollTop=0;}else if(!q.group){delete passage.dataset.group;}
 updateBlanks(passage,q);
