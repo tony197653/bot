@@ -101,7 +101,6 @@ html,body{overflow-x:hidden}
 .fig-layer .fig-close{margin:0 0 16px;min-height:48px}
 .fig-layer img{display:block;width:min(100%,720px);height:auto;margin:0 auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
 .note-sample{margin:8px 0 0;color:var(--muted);font-size:.875rem;line-height:1.6}
-.record-links a{color:var(--accent);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -248,7 +247,6 @@ function setHome(){mode='home';round=[...bank];responses=[];index=0;redo=false;d
 function home(){if(activeSet)setHome();else listHome();}
 function openSet(id){const set=(sets||[]).find(item=>item.id===id);if(!set){history.replaceState(null,'','#');listHome();return;}activeSet=set;bank=set.questions.slice();prepared=[...bank];setHome();}
 function route(){const id=currentHash();if(id)openSet(id);else listHome();}
-function recordHTML(value){const source=new DOMParser().parseFromString(String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),'text/html');const raw=source.body.textContent||'';const out=document.createElement('p');out.className='record-links';const re=/(https?:\/\/[^\s）)]+)/g;let end=0;for(const m of raw.matchAll(re)){out.append(document.createTextNode(raw.slice(end,m.index)));const a=document.createElement('a');a.href=m[1];a.target='_blank';a.rel='noopener noreferrer';a.textContent=m[1];out.append(a);end=m.index+m[1].length;}out.append(document.createTextNode(raw.slice(end)));return out.outerHTML;}
 function figureHTML(q){if(!q)return '';const figs=Array.isArray(q.images)&&q.images.length?q.images:(q.image?[{image:q.image,imageAlt:q.imageAlt}]:[]);return figs.map(f=>{const src=f.image||f.src||'';if(!src)return '';const alt=rich(f.imageAlt||f.alt||'題組圖表');return `<figure class="quiz-figure"><button class="fig-open" type="button" aria-label="放大圖片"><img src="${src}" alt="${alt}"></button></figure>`;}).join('');}
 function bindFigures(root){root.querySelectorAll('.fig-open').forEach(btn=>{btn.onclick=()=>openFigure(btn.querySelector('img'));});}
 function openFigure(img){if(!img)return;const layer=document.createElement('div');layer.className='fig-layer';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','放大後的圖表');layer.innerHTML=`${action('關閉','fig-close',true)}<img src="${img.getAttribute('src')}" alt="${img.getAttribute('alt')||''}">`;document.body.append(layer);const close=()=>{layer.remove();img.closest('button')?.focus();};layer.querySelector('#fig-close').onclick=close;layer.addEventListener('click',event=>{if(event.target===layer)close();});document.addEventListener('keydown',function onKey(event){if(event.key==='Escape'){document.removeEventListener('keydown',onKey);close();}});}
@@ -295,8 +293,7 @@ function explanationHTML(q,choice){
     block('其他選項錯在哪',reasons)+
     block('常考重點',paragraph(q.examFocus))+
     block('易錯觀念',paragraph(q.commonMistake))+
-    (knowledgeBody?block(lifeKnowledgeTitles[knowledge.type],knowledgeBody):block('知識延伸',paragraph(q.extension)))+
-    (hasText(q.record)?block('資料來源',recordHTML(q.record)):'');
+    (knowledgeBody?block(lifeKnowledgeTitles[knowledge.type],knowledgeBody):block('知識延伸',paragraph(q.extension)));
 }
 function show(){mode='quiz';const q=round[index];progress();const passage=document.getElementById('passage');const sameGroup=!!q.group&&passage.dataset.group===q.group;main.className=q.group?'reading-main':'';passage.hidden=!q.group;if(q.group&&!sameGroup){passage.innerHTML=`<h2>${passageTitle(q)}</h2>${passageHTML(q.passage)}${figureHTML(q)}${sourceLink()}`;bindFigures(passage);passage.dataset.group=q.group;passage.scrollTop=0;}else if(!q.group){delete passage.dataset.group;}
 updateBlanks(passage,q);
