@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ed">
+<meta name="color-scheme" content="light">
+<title>三花貓伸手</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="三花貓伸手">
+<meta property="og:url" content="https://tony197653.github.io/bot/calico-billboard/">
+<meta property="og:image" content="https://tony197653.github.io/bot/calico-billboard/media/poster.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --room: #ffffff;
+    --room-shade: #efece7;
+    --room-deep: #e5e1da;
+    --frame: #1a1917;
+    --frame-mid: #2a2825;
+    --frame-hi: #4d4943;
+    --frame-edge: #0b0a09;
+    --rx: 7deg;
+    --ry: 0deg;
+    --beam: 6.4%;
+    --sill: 29%;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--room-shade);
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    min-height: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    min-height: 100svh;
+  }
+  .scene {
+    min-height: 100dvh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding:
+      max(12px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+    perspective: 1360px;
+    perspective-origin: 50% 36%;
+    background:
+      radial-gradient(ellipse 92% 78% at 50% 36%, #ffffff 0%, #f6f4f0 54%, var(--room-deep) 100%);
+    overflow-x: hidden;
+  }
+  .world {
+    width: min(92vw, 86dvh, 740px);
+    aspect-ratio: 1;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    will-change: transform;
+  }
+  .room, .opening, .frame, .overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .room { z-index: 0; transform-style: preserve-3d; }
+  .wall { position: absolute; }
+  .wall.back {
+    inset: 4%;
+    background: var(--room);
+    transform: translateZ(-56px);
+    box-shadow: inset 0 0 80px 10px rgba(210, 205, 196, .35);
+  }
+  .wall.floor {
+    left: 4%; right: 4%; bottom: 4%; height: 46%;
+    background: linear-gradient(180deg, #ffffff 0%, #efece6 55%, #e2ddd4 100%);
+    transform-origin: bottom center;
+    transform: rotateX(86deg) translateZ(-2px);
+  }
+  .wall.ceil {
+    left: 4%; right: 4%; top: 4%; height: 22%;
+    background: linear-gradient(180deg, #f7f6f3, #ffffff);
+    transform-origin: top center;
+    transform: rotateX(-86deg);
+  }
+  .wall.left, .wall.right { display: none; }
+
+  .opening {
+    z-index: 1;
+    inset: var(--beam) var(--beam) 0 var(--beam);
+    overflow: hidden;
+    background: var(--room);
+  }
+  .opening video {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: contain;
+    object-position: top center;
+    background: #fff;
+    display: block;
+  }
+  .frame { z-index: 2; }
+  .beam {
+    position: absolute;
+    background: var(--frame);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 -1px 0 rgba(0,0,0,.45);
+  }
+  .beam.top {
+    top: 0; left: 0; right: 0; height: var(--beam);
+    background:
+      linear-gradient(180deg, #2a2825 0%, var(--frame) 40%, var(--frame-edge) 100%);
+  }
+  .beam.side {
+    top: 0; bottom: 0; width: var(--beam);
+    background:
+      linear-gradient(90deg, #2c2a26 0%, var(--frame) 45%, var(--frame-edge) 100%);
+  }
+  .beam.side.left { left: 0; }
+  .beam.side.right {
+    right: 0;
+    background:
+      linear-gradient(270deg, #2c2a26 0%, var(--frame) 45%, var(--frame-edge) 100%);
+  }
+  .sill {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: var(--sill);
+    z-index: 2;
+    transform-style: preserve-3d;
+  }
+  .sill-front {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 36%;
+    background:
+      linear-gradient(180deg, #3a3733 0%, var(--frame) 28%, #141312 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.1),
+      0 -8px 16px rgba(0,0,0,.18);
+  }
+  .sill-top {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 64%;
+    background:
+      linear-gradient(180deg, #3f3c38 0%, #2a2825 42%, #1c1b19 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .sill-top::after {
+    content: "";
+    position: absolute;
+    left: var(--beam); right: var(--beam); top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #5a564f 12%, #6a655c 50%, #5a564f 88%, transparent);
+    opacity: .85;
+  }
+  .sill-inner {
+    position: absolute;
+    left: var(--beam);
+    right: var(--beam);
+    top: 0;
+    height: 10px;
+    background: linear-gradient(180deg, rgba(0,0,0,.35), transparent);
+    pointer-events: none;
+  }
+  .overlay {
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .world { transform: rotateX(7deg) rotateY(0deg) !important; }
+  }
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+  <div class="world" id="world" role="img" aria-label="三花貓從白色房間的窗框伸出腳掌">
+    <div class="room" aria-hidden="true">
+      <div class="wall back"></div>
+      <div class="wall floor"></div>
+      <div class="wall ceil"></div>
+      <div class="wall left"></div>
+      <div class="wall right"></div>
+    </div>
+    <div class="opening">
+      <video
+        id="vid"
+        src="media/calico-reach.mp4"
+        poster="media/poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline="true"
+        preload="auto"
+        disablepictureinpicture
+      ></video>
+    </div>
+    <div class="frame" aria-hidden="true">
+      <span class="beam top"></span>
+      <span class="beam side left"></span>
+      <span class="beam side right"></span>
+      <span class="sill">
+        <span class="sill-top"></span>
+        <span class="sill-front"></span>
+        <span class="sill-inner"></span>
+      </span>
+    </div>
+    <canvas id="overlay" class="overlay" aria-hidden="true"></canvas>
+  </div>
+</main>
+<script>
+(function () {
+  const BEAM = 0.064;
+  const world = document.getElementById("world");
+  const scene = document.getElementById("scene");
+  const video = document.getElementById("vid");
+  const canvas = document.getElementById("overlay");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  video.muted = true;
+  video.defaultMuted = true;
+  video.volume = 0;
+  video.playsInline = true;
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "true");
+
+  function tryPlay() {
+    const p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  video.addEventListener("loadeddata", tryPlay);
+  video.addEventListener("canplay", tryPlay);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) tryPlay();
+  });
+  scene.addEventListener("pointerdown", tryPlay, { passive: true });
+  tryPlay();
+
+  /* ---- light tilt (gyro / pointer), no buttons ---- */
+  const BASE_RX = 7;
+  const MAX_RX = 3;
+  const MAX_RY = 4.2;
+  let targetRx = BASE_RX, targetRy = 0, curRx = BASE_RX, curRy = 0;
+  let gyroOn = false;
+
+  function setTilt(rx, ry) {
+    targetRx = rx;
+    targetRy = ry;
+  }
+  function tickTilt() {
+    if (reduce) return;
+    curRx += (targetRx - curRx) * 0.12;
+    curRy += (targetRy - curRy) * 0.12;
+    world.style.setProperty("--rx", curRx.toFixed(3) + "deg");
+    world.style.setProperty("--ry", curRy.toFixed(3) + "deg");
+  }
+
+  function pointerTilt(e) {
+    if (reduce || gyroOn) return;
+    const r = scene.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const y = ((e.clientY - r.top) / r.height) * 2 - 1;
+    setTilt(BASE_RX - y * MAX_RX, x * MAX_RY);
+  }
+  scene.addEventListener("pointermove", pointerTilt, { passive: true });
+  scene.addEventListener("pointerleave", function () {
+    if (!gyroOn) setTilt(BASE_RX, 0);
+  });
+
+  function handleOrient(e) {
+    if (reduce) return;
+    const g = e.gamma; /* -90 left .. 90 right */
+    const b = e.beta;  /* 0 flat .. 90 upright */
+    if (g == null || b == null) return;
+    gyroOn = true;
+    const ny = Math.max(-1, Math.min(1, g / 28));
+    const nx = Math.max(-1, Math.min(1, (b - 45) / 30));
+    setTilt(BASE_RX + nx * MAX_RX, ny * MAX_RY);
+  }
+
+  async function enableGyro() {
+    if (reduce || gyroOn) return;
+    try {
+      if (typeof DeviceOrientationEvent !== "undefined" &&
+          typeof DeviceOrientationEvent.requestPermission === "function") {
+        const res = await DeviceOrientationEvent.requestPermission();
+        if (res !== "granted") return;
+      }
+      window.addEventListener("deviceorientation", handleOrient, true);
+    } catch (err) {}
+  }
+  scene.addEventListener("pointerdown", enableGyro, { passive: true });
+
+  /* ---- overlay: chroma-keyed paw in front of the sill ---- */
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    premultipliedAlpha: false,
+    antialias: false,
+    depth: false
+  });
+
+  const keys = [
+    { t: 0.00, cx: 0.64, cy: 0.58, rx: 0.16, ry: 0.16, scale: 1.00, shiftY: 0.00, op: 0.00 },
+    { t: 3.10, cx: 0.63, cy: 0.58, rx: 0.16, ry: 0.16, scale: 1.00, shiftY: 0.00, op: 0.00 },
+    { t: 3.35, cx: 0.64, cy: 0.58, rx: 0.17, ry: 0.18, scale: 1.05, shiftY: 0.025, op: 0.65 },
+    { t: 3.70, cx: 0.64, cy: 0.60, rx: 0.18, ry: 0.20, scale: 1.09, shiftY: 0.04, op: 1.00 },
+    { t: 4.20, cx: 0.645, cy: 0.62, rx: 0.22, ry: 0.28, scale: 1.13, shiftY: 0.05, op: 1.00 },
+    { t: 4.70, cx: 0.645, cy: 0.64, rx: 0.23, ry: 0.30, scale: 1.16, shiftY: 0.06, op: 1.00 },
+    { t: 5.29, cx: 0.645, cy: 0.645, rx: 0.24, ry: 0.32, scale: 1.18, shiftY: 0.065, op: 1.00 }
+  ];
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function sampleKeys(t) {
+    const dur = video.duration || 5.29;
+    if (t < 0) t = 0;
+    if (t > dur) t = dur;
+    let i = 0;
+    while (i < keys.length - 1 && keys[i + 1].t < t) i += 1;
+    const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+    const span = b.t - a.t || 1;
+    const u = smooth(Math.max(0, Math.min(1, (t - a.t) / span)));
+    const out = {};
+    for (const k of ["cx", "cy", "rx", "ry", "scale", "shiftY", "op"]) {
+      out[k] = lerp(a[k], b[k], u);
+    }
+    return out;
+  }
+
+  let renderer = null;
+
+  function makeGL() {
+    if (!gl) return null;
+    const vsSrc = `
+      attribute vec2 aPos;
+      varying vec2 vW;
+      void main() {
+        vW = aPos * 0.5 + 0.5;
+        vW.y = 1.0 - vW.y;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+    const fsSrc = `
+      precision mediump float;
+      varying vec2 vW;
+      uniform sampler2D uTex;
+      uniform float uBeam;
+      uniform vec2 uOrigin;
+      uniform float uScale;
+      uniform float uShiftY;
+      uniform vec2 uCenter;
+      uniform vec2 uRadius;
+      uniform float uFeather;
+      uniform float uOpacity;
+      uniform float uThr;
+      uniform float uSoft;
+      void main() {
+        float inner = 1.0 - 2.0 * uBeam;
+        vec2 opening = (vW - vec2(uBeam, uBeam)) / inner;
+        vec2 sampleUv = uOrigin + (opening - uOrigin) / max(uScale, 0.001);
+        sampleUv.y -= uShiftY;
+        if (sampleUv.x < -0.02 || sampleUv.x > 1.02 || sampleUv.y < -0.02 || sampleUv.y > 1.02) {
+          discard;
+        }
+        vec2 uv = clamp(sampleUv, 0.0, 1.0);
+        /* video texture is uploaded with FLIP_Y, so 0 is the bottom */
+        vec4 c = texture2D(uTex, vec2(uv.x, 1.0 - uv.y));
+        /* Key only near-neutral whites, keep shaded fur and pink pads */
+        float avg = (c.r + c.g + c.b) / 3.0;
+        float dev = max(abs(c.r - avg), max(abs(c.g - avg), abs(c.b - avg)));
+        float isWhite = smoothstep(uThr, uThr + uSoft, avg) * (1.0 - smoothstep(0.012, 0.055, dev));
+        float key = 1.0 - isWhite;
+        vec2 d = (opening - uCenter) / uRadius;
+        d.y -= uShiftY * uScale;
+        float ell = length(d);
+        float mask = 1.0 - smoothstep(1.0 - uFeather, 1.0, ell);
+        float a = key * mask * uOpacity;
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(c.rgb, a);
+      }
+    `;
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.warn(gl.getShaderInfoLog(s));
+        return null;
+      }
+      return s;
+    }
+    const vs = compile(gl.VERTEX_SHADER, vsSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return null;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.warn(gl.getProgramInfoLog(prog));
+      return null;
+    }
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+      -1, -1, 1, -1, -1, 1, 1, 1
+    ]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "aPos");
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const U = {};
+    for (const name of ["uTex","uBeam","uOrigin","uScale","uShiftY","uCenter","uRadius","uFeather","uOpacity","uThr","uSoft"]) {
+      U[name] = gl.getUniformLocation(prog, name);
+    }
+    return function draw(k) {
+      const w = canvas.width, h = canvas.height;
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (video.readyState < 2) return;
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video); }
+      catch (e) { return; }
+      gl.uniform1i(U.uTex, 0);
+      gl.uniform1f(U.uBeam, BEAM);
+      gl.uniform2f(U.uOrigin, k.cx, k.cy);
+      gl.uniform1f(U.uScale, k.scale);
+      gl.uniform1f(U.uShiftY, k.shiftY);
+      gl.uniform2f(U.uCenter, k.cx, k.cy);
+      gl.uniform2f(U.uRadius, k.rx * k.scale + 0.02, k.ry * k.scale + 0.02);
+      gl.uniform1f(U.uFeather, 0.28);
+      gl.uniform1f(U.uOpacity, k.op);
+      gl.uniform1f(U.uThr, 0.93);
+      gl.uniform1f(U.uSoft, 0.05);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+  }
+
+  function make2D() {
+    const ctx = canvas.getContext("2d", { alpha: true });
+    const off = document.createElement("canvas");
+    const octx = off.getContext("2d", { willReadFrequently: true });
+    return function draw(k) {
+      const w = canvas.width, h = canvas.height;
+      if (!w || !h || video.readyState < 2) {
+        ctx.clearRect(0, 0, w, h);
+        return;
+      }
+      const vw = Math.max(2, Math.round(w * (1 - 2 * BEAM) / (window.devicePixelRatio || 1)));
+      const scaleDown = 2;
+      const tw = Math.max(2, Math.round(vw / scaleDown));
+      const th = tw;
+      if (off.width !== tw) { off.width = tw; off.height = th; }
+      octx.drawImage(video, 0, 0, tw, th);
+      const img = octx.getImageData(0, 0, tw, th);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const m = r < g ? (r < b ? r : b) : (g < b ? g : b);
+        if (m > 230) d[i + 3] = 0;
+        else if (m > 215) d[i + 3] = Math.round(d[i + 3] * (230 - m) / 15);
+      }
+      octx.putImageData(img, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const cssW = world.clientWidth;
+      const cssH = world.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      const ox = BEAM * cssW * dpr;
+      const oy = BEAM * cssH * dpr;
+      const side = (1 - 2 * BEAM) * cssW * dpr;
+      ctx.save();
+      ctx.globalAlpha = k.op;
+      const cx = ox + k.cx * side;
+      const cy = oy + k.cy * side;
+      ctx.beginPath();
+      ctx.ellipse(cx + k.shiftY * 0, cy + k.shiftY * side * k.scale, k.rx * side * k.scale, k.ry * side * k.scale, 0, 0, Math.PI * 2);
+      ctx.clip();
+      const sw = side * k.scale;
+      const dx = ox + k.cx * side - k.cx * sw;
+      const dy = oy + k.cy * side - k.cy * sw + k.shiftY * side;
+      ctx.drawImage(off, dx, dy, sw, sw);
+      ctx.restore();
+    };
+  }
+
+  renderer = makeGL() || make2D();
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(world.clientWidth * dpr));
+    const h = Math.max(1, Math.round(world.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      canvas.style.width = world.clientWidth + "px";
+      canvas.style.height = world.clientHeight + "px";
+    }
+  }
+
+  function frame() {
+    resize();
+    tickTilt();
+    const t = video.currentTime || 0;
+    renderer(sampleKeys(t));
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
