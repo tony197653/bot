@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="100%" role="img" aria-labelledby="t3 d3">
+  <title id="t3">臺北市長選舉有效票千分之三門檻與實際票差</title>
+  <desc id="d3">有效票1454408票，千分之三約為4363票。蔣萬安與沈伯洋相差116726票，大於門檻，不符合聲請重新計票的票差條件。</desc>
+  <style>
+    .t { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .l { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .s { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+  </style>
+  <rect width="400" height="520" fill="#fff"/>
+  <text class="t" x="200" y="28" text-anchor="middle">票差有沒有在門檻以內？</text>
+  <text class="s" x="200" y="54" text-anchor="middle">臺北市第 9 屆市長計票結果</text>
+
+  <!-- scale: 0 to 120000 maps to x=36 to x=368 (332 px). -->
+  <!-- 4363 -> 36 + 332*4363/120000 = 36 + 12.07 = 48.07 -->
+  <!-- 116726 -> 36 + 332*116726/120000 = 36 + 322.94 = 358.94 -->
+
+  <text class="l" x="36" y="96">有效票的千分之三</text>
+  <text class="t" x="36" y="122">約 4,363 票</text>
+  <rect x="36" y="136" width="12" height="36" fill="#125c38" stroke="#111" stroke-width="2"/>
+
+  <text class="l" x="36" y="206">實際票差（蔣萬安－沈伯洋）</text>
+  <text class="t" x="36" y="232">116,726 票</text>
+  <rect x="36" y="246" width="323" height="36" fill="#9a2a14" stroke="#111" stroke-width="2"/>
+
+  <!-- axis -->
+  <line x1="36" y1="310" x2="368" y2="310" stroke="#111" stroke-width="3"/>
+  <line x1="36" y1="302" x2="36" y2="318" stroke="#111" stroke-width="3"/>
+  <line x1="48" y1="302" x2="48" y2="318" stroke="#125c38" stroke-width="3"/>
+  <line x1="359" y1="302" x2="359" y2="318" stroke="#9a2a14" stroke-width="3"/>
+  <text class="s" x="36" y="340" text-anchor="middle">0</text>
+  <text class="s" x="48" y="362" text-anchor="middle">門檻</text>
+  <text class="s" x="359" y="340" text-anchor="end">116,726</text>
+
+  <rect x="16" y="380" width="368" height="116" rx="8" fill="#fff6e8" stroke="#111" stroke-width="2"/>
+  <text class="l" x="200" y="410" text-anchor="middle">116,726 大於約 4,363</text>
+  <text class="s" x="200" y="438" text-anchor="middle">票差不在千分之三以內</text>
+  <text class="s" x="200" y="462" text-anchor="middle">因此不符合第 69 條</text>
+  <text class="s" x="200" y="486" text-anchor="middle">聲請重新計票的票差條件</text>
+</svg>

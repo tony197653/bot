@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="100%" role="img" aria-labelledby="t1 d1">
+  <title id="t1">地方公職選舉與全國性公投的投票年齡比較</title>
+  <desc id="d1">地方公職選舉年滿20歲才有選舉權；全國性公投年滿18歲就有投票權。全國18至19歲公投投票權人402980人，臺北市37621人，這些人不能投市長。</desc>
+  <style>
+    .t { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .l { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .s { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .w { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #fff; }
+  </style>
+  <rect width="400" height="640" fill="#fff"/>
+  <text class="t" x="200" y="30" text-anchor="middle">幾歲可以投票？</text>
+
+  <!-- left box: election -->
+  <rect x="16" y="48" width="176" height="268" rx="8" fill="#e8f1fb" stroke="#111" stroke-width="2"/>
+  <rect x="16" y="48" width="176" height="44" rx="8" fill="#1a4b8c"/>
+  <rect x="16" y="70" width="176" height="22" fill="#1a4b8c"/>
+  <text class="w" x="104" y="78" text-anchor="middle">地方公職選舉</text>
+
+  <text class="l" x="104" y="122" text-anchor="middle">投票年齡</text>
+  <text class="t" x="104" y="150" text-anchor="middle">年滿 20 歲</text>
+  <text class="s" x="104" y="186" text-anchor="middle">全國縣市長</text>
+  <text class="s" x="104" y="208" text-anchor="middle">選舉人</text>
+  <text class="l" x="104" y="234" text-anchor="middle">19,576,028 人</text>
+  <text class="s" x="104" y="266" text-anchor="middle">臺北市長</text>
+  <text class="l" x="104" y="292" text-anchor="middle">2,031,431 人</text>
+
+  <!-- right box: referendum -->
+  <rect x="208" y="48" width="176" height="268" rx="8" fill="#eaf6ee" stroke="#111" stroke-width="2"/>
+  <rect x="208" y="48" width="176" height="44" rx="8" fill="#125c38"/>
+  <rect x="208" y="70" width="176" height="22" fill="#125c38"/>
+  <text class="w" x="296" y="78" text-anchor="middle">全國性公投</text>
+
+  <text class="l" x="296" y="122" text-anchor="middle">投票年齡</text>
+  <text class="t" x="296" y="150" text-anchor="middle">年滿 18 歲</text>
+  <text class="s" x="296" y="186" text-anchor="middle">全國投票權人</text>
+  <text class="l" x="296" y="214" text-anchor="middle">20,003,835 人</text>
+  <text class="s" x="296" y="246" text-anchor="middle">臺北市</text>
+  <text class="s" x="296" y="268" text-anchor="middle">投票權人</text>
+  <text class="l" x="296" y="294" text-anchor="middle">2,072,492 人</text>
+
+  <!-- 18-19 callout -->
+  <rect x="16" y="332" width="368" height="168" rx="8" fill="#fff6e8" stroke="#111" stroke-width="2"/>
+  <text class="l" x="200" y="360" text-anchor="middle">18 至 19 歲有公投權</text>
+  <text class="l" x="200" y="384" text-anchor="middle">但還沒有選舉權</text>
+  <text class="s" x="200" y="420" text-anchor="middle">全國 18–19 歲</text>
+  <text class="t" x="200" y="446" text-anchor="middle">402,980 人</text>
+  <text class="s" x="200" y="476" text-anchor="middle">其中臺北市 37,621 人</text>
+
+  <text class="s" x="200" y="528" text-anchor="middle">他們可以投第 22 案公投，</text>
+  <text class="s" x="200" y="552" text-anchor="middle">但不能投票給市長、</text>
+  <text class="s" x="200" y="576" text-anchor="middle">市議員或里長。</text>
+  <text class="s" x="200" y="616" text-anchor="middle">人數以中選會確定公告為準。</text>
+</svg>
