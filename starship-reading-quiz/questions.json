@@ -14,7 +14,20 @@
       "How people live on the moon"
     ],
     "answer": 1,
-    "explain": "正解是選項二。全文在講 Starship 飛到太空、上面那一節回來時被塔上的巨大手臂接住，但下面那一節在回程時在水面上方裂成碎片。選項一：起飛的基地在 Texas，文章沒說要在墨西哥蓋基地。選項三：NASA 還在付很多錢給 Starship，沒有停止合作。選項四：文章沒有談人們怎麼在月球生活。"
+    "explain": "正解是選項二。全文在講 Starship 飛到太空、上面那一節回來時被塔上的巨大手臂接住，但下面那一節在回程時在水面上方裂成碎片。選項一：起飛的基地在 Texas，文章沒說要在墨西哥蓋基地。選項三：NASA 還在付很多錢給 Starship，沒有停止合作。選項四：文章沒有談人們怎麼在月球生活。",
+    "why": "全文在講 Starship 飛到太空、上面那一節回來時被塔上的巨大手臂接住，但下面那一節在回程時在水面上方裂成碎片。",
+    "wrongReasons": {
+      "A": "起飛的基地在 Texas，文章沒說要在墨西哥蓋基地。",
+      "C": "NASA 還在付很多錢給 Starship，沒有停止合作。",
+      "D": "文章沒有談人們怎麼在月球生活。"
+    },
+    "examFocus": "主旨題要綜合開頭到結尾，不能只看單一地點或機構。",
+    "commonMistake": "看到 Mexico、NASA 或 moon 就選含這些字的選項，容易偏離全文主旨。",
+    "extension": "讀科技新聞時，可先問這次成功了什麼、失敗了什麼。",
+    "lifeKnowledge": {
+      "type": "life",
+      "text": "看火箭或比賽新聞，也可以先用一句話寫出「哪一部分成功、哪一部分失敗」，再去對細節。"
+    }
   },
   {
     "id": "ss03",
@@ -31,7 +44,20 @@
       "It turned away over the water and broke into pieces."
     ],
     "answer": 3,
-    "explain": "正解是選項四。文中寫 it turned away over the water and broke into pieces，碎片留在墨西哥附近的海裡。選項一：被手臂接住的是上面那一節，不是下面那一節。選項二：兩節分開後，只有上面那一節飛進太空。選項三：文章沒有說下面那一節安全降落在美國。"
+    "explain": "正解是選項四。文中寫 it turned away over the water and broke into pieces，碎片留在墨西哥附近的海裡。選項一：被手臂接住的是上面那一節，不是下面那一節。選項二：兩節分開後，只有上面那一節飛進太空。選項三：文章沒有說下面那一節安全降落在美國。",
+    "why": "文中寫 it turned away over the water and broke into pieces，碎片留在墨西哥附近的海裡。",
+    "wrongReasons": {
+      "A": "被手臂接住的是上面那一節，不是下面那一節。",
+      "B": "兩節分開後，只有上面那一節飛進太空。",
+      "C": "文章沒有說下面那一節安全降落在美國。"
+    },
+    "examFocus": "細節題要分清上面那一節和下面那一節各自發生什麼事。",
+    "commonMistake": "把接住上面那一節的成功，套到下面那一節上。",
+    "extension": "讀分節火箭的新聞時，可先把 top part、bottom part 分開記。",
+    "lifeKnowledge": {
+      "type": "life",
+      "text": "看兩部分組成的機器說明時，也可以先畫簡單圖，標出哪一部分上去、哪一部分回來。"
+    }
   },
   {
     "id": "ss04",
@@ -48,7 +74,20 @@
       "became bigger"
     ],
     "answer": 0,
-    "explain": "正解是選項一。兩節 came off 之後，上面那一節自己飛進太空，可見兩節是分開、彼此離開了。選項二「互相撞上」、選項三「靠在一起」、選項四「變大」都和後面上面那一節獨自飛走的內容不合。"
+    "explain": "正解是選項一。兩節 came off 之後，上面那一節自己飛進太空，可見兩節是分開、彼此離開了。選項二「互相撞上」、選項三「靠在一起」、選項四「變大」都和後面上面那一節獨自飛走的內容不合。",
+    "why": "兩節 came off 之後，上面那一節自己飛進太空，可見兩節是分開、彼此離開了。",
+    "wrongReasons": {
+      "B": "「互相撞上」和後面上面那一節獨自飛走不合。",
+      "C": "「靠在一起」不是分開，和後文不合。",
+      "D": "文中沒有說兩節變大。"
+    },
+    "examFocus": "詞義題要看前後文，不能只看 came off 的字面。",
+    "commonMistake": "把 came off 想成撞上或靠在一起，忽略後面「上面那一節獨自飛走」。",
+    "extension": "機械或交通工具分開時，英文也常用 come off 表示兩部分離開。",
+    "lifeKnowledge": {
+      "type": "life",
+      "text": "遇到不熟的片語，可先讀它後面發生了什麼事，再判斷這個片語比較像分開、撞上，還是靠近。"
+    }
   },
   {
     "id": "ss07",
@@ -65,7 +104,20 @@
       "It helps engineers find out why the bottom part's engines stopped."
     ],
     "answer": 2,
-    "explain": "正解是選項三。文中寫 Catching a rocket means it can be used again, and this makes space travel faster and cheaper。選項一：文章只說負責擋熱的那一部分運作良好，沒說接住火箭能讓它變涼。選項二：繞地球的圈數和接住火箭無關。選項四：工程師還在查下面那一節出問題的原因，文章沒說接住火箭能幫忙查。"
+    "explain": "正解是選項三。文中寫 Catching a rocket means it can be used again, and this makes space travel faster and cheaper。選項一：文章只說負責擋熱的那一部分運作良好，沒說接住火箭能讓它變涼。選項二：繞地球的圈數和接住火箭無關。選項四：工程師還在查下面那一節出問題的原因，文章沒說接住火箭能幫忙查。",
+    "why": "文中寫 Catching a rocket means it can be used again, and this makes space travel faster and cheaper。",
+    "wrongReasons": {
+      "A": "文章只說負責擋熱的那一部分運作良好，沒說接住火箭能讓它變涼。",
+      "B": "繞地球的圈數和接住火箭無關。",
+      "D": "工程師還在查下面那一節出問題的原因，文章沒說接住火箭能幫忙查。"
+    },
+    "examFocus": "因果題要對到 means、so、this makes 這類說明為什麼的句子。",
+    "commonMistake": "把擋熱成功或查引擎故障，當成接住火箭的主要理由。",
+    "extension": "東西能夠重複使用，通常就能做得比較快、也比較省錢。",
+    "lifeKnowledge": {
+      "type": "life",
+      "text": "生活裡的環保杯、公車或腳踏車也可以「再用」，道理同樣是比較省時、也比較省錢。"
+    }
   },
   {
     "id": "ss10",
@@ -82,6 +134,19 @@
       "People landed on the moon in 2028."
     ],
     "answer": 0,
-    "explain": "正解是選項一。文中說 2028 年的登月會是 the first moon landing in more than 50 years，可知人類已超過 50 年沒有登上月球。選項二：在火星建城市只是 Musk 的夢想。選項三：說這句話的人是 NASA 的首長（The head of NASA），不是 SpaceX 的人。選項四：2028 是 NASA 希望登月的時間，還沒發生。"
+    "explain": "正解是選項一。文中說 2028 年的登月會是 the first moon landing in more than 50 years，可知人類已超過 50 年沒有登上月球。選項二：在火星建城市只是 Musk 的夢想。選項三：說這句話的人是 NASA 的首長（The head of NASA），不是 SpaceX 的人。選項四：2028 是 NASA 希望登月的時間，還沒發生。",
+    "why": "文中說 2028 年的登月會是 the first moon landing in more than 50 years，可知人類已超過 50 年沒有登上月球。",
+    "wrongReasons": {
+      "B": "在火星建城市只是 Musk 的夢想，還沒發生。",
+      "C": "說這句話的人是 NASA 的首長（The head of NASA），不是 SpaceX 的人。",
+      "D": "2028 是 NASA 希望登月的時間，還沒發生。"
+    },
+    "examFocus": "推論題要根據最後一段的比較句，不能把希望當成已完成。",
+    "commonMistake": "把 NASA hopes ... 2028 或 Musk 的火星夢想，讀成已經發生的事。",
+    "extension": "讀計畫或夢想時，先分清「希望何時做到」和「現在已經做到」。",
+    "lifeKnowledge": {
+      "type": "life",
+      "text": "看未來計畫時，可先找 hopes、wants、as soon as 這些詞，確認那是目標，不是已經完成的結果。"
+    }
   }
 ]
