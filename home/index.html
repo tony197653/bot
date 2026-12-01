@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef4fb">
+<meta name="description" content="會考、時事兩個入口。">
+<title>複習</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="複習">
+<meta property="og:description" content="會考、時事兩個入口。">
+<meta property="og:url" content="https://tony197653.github.io/bot/home/">
+<meta property="og:image" content="https://tony197653.github.io/bot/home/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #eef4fb;
+  --paper: #d5e4f5;
+  --ink: #111111;
+  --muted: #111111;
+  --line: #768597;
+  --line-soft: #d5e1ef;
+  --c: #4e7197;
+  --frame: #4e7197;
+  --r: 12px;
+  --shadow: 0 1px 2px rgba(43,60,77,.05), 0 4px 16px rgba(43,60,77,.05);
+  --shadow-up: 0 2px 4px rgba(43,60,77,.06), 0 14px 32px rgba(43,60,77,.10);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  -webkit-text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+main {
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  margin-inline: auto;
+}
+h1 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .02em;
+}
+.entries {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  min-height: 80px;
+  height: 5rem;
+  padding: 16px 20px;
+  border: 2px solid var(--frame);
+  border-radius: var(--r);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.c1 {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
+}
+h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .04em;
+}
+h2 a {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+}
+.card:has(a:focus-visible) {
+  outline: 2px solid var(--c);
+  outline-offset: 3px;
+}
+.count {
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+@media (hover:hover) and (pointer:fine) {
+  .c1:hover {
+    transform: translateY(-4px);
+    border-color: var(--c);
+    box-shadow: var(--shadow-up);
+    transition-duration: .22s;
+  }
+}
+.c1.pressed {
+  transform: scale(.97);
+  transition-duration: .12s;
+}
+@media (min-width:800px) {
+  main {
+    max-width: 720px;
+    padding-top: max(48px, env(safe-area-inset-top));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-bottom: max(48px, env(safe-area-inset-bottom));
+    padding-left: max(0px, env(safe-area-inset-left));
+  }
+  h1 { font-size: 1.25rem; }
+  .entries { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; margin-top: 16px; }
+  .card {
+    height: 200px;
+    padding: 24px;
+    justify-content: space-between;
+    gap: 0;
+  }
+  h2 { font-size: 2rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .c1, .c1:hover, .c1.pressed {
+    transform: none;
+    transition: border-color .22s var(--ease);
+    box-shadow: var(--shadow);
+  }
+}
+@media (prefers-contrast:more) {
+  .card { border-color: var(--ink); }
+}
+/* 已檢查減少透明：本頁沒有半透明材質，不需降級。 */
+</style>
+</head>
+<body>
+<main>
+  <h1>複習</h1>
+  <ul class="entries" aria-label="入口">
+    <li class="card c1">
+      <h2><a href="https://tony197653.github.io/bot/exam/" aria-label="會考，五科複習">會考</a></h2>
+      <span class="count">五科複習</span>
+    </li>
+    <li class="card c1" style="--c:#355b3b;--frame:#3e6b45;--paper:#d6ebd0;--ink:#1a331e;--muted:#1a331e">
+      <h2><a href="https://tony197653.github.io/bot/reading/" aria-label="時事，時事題組">時事</a></h2>
+      <span class="count">時事題組</span>
+    </li>
+  </ul>
+</main>
+<script>
+document.querySelectorAll('.c1').forEach(card => {
+  card.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    if (card.hasPointerCapture(event.pointerId)) card.releasePointerCapture(event.pointerId);
+    card.classList.add('pressed');
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(type => {
+    card.addEventListener(type, () => card.classList.remove('pressed'));
+  });
+});
+</script>
+</body>
+</html>
