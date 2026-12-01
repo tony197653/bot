@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 188" width="100%" role="img" aria-labelledby="t1 d1">
+  <title id="t1">地方公職選舉與全國性公投的投票年齡比較</title>
+  <desc id="d1">地方公職選舉年滿 20 歲才有選舉權；全國性公投年滿 18 歲就有投票權。</desc>
+  <style>
+    .t { font: 700 20px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .l { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #111; }
+    .w { font: 700 18px "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; fill: #fff; }
+  </style>
+  <rect width="400" height="188" fill="#fff"/>
+  <text class="t" x="200" y="28" text-anchor="middle">幾歲可以投票？</text>
+
+  <rect x="16" y="44" width="176" height="128" rx="8" fill="#e8f1fb" stroke="#111" stroke-width="2"/>
+  <rect x="16" y="44" width="176" height="40" rx="8" fill="#1a4b8c"/>
+  <rect x="16" y="64" width="176" height="20" fill="#1a4b8c"/>
+  <text class="w" x="104" y="72" text-anchor="middle">地方公職選舉</text>
+  <text class="l" x="104" y="110" text-anchor="middle">投票年齡</text>
+  <text class="t" x="104" y="146" text-anchor="middle">年滿 20 歲</text>
+
+  <rect x="208" y="44" width="176" height="128" rx="8" fill="#eaf6ee" stroke="#111" stroke-width="2"/>
+  <rect x="208" y="44" width="176" height="40" rx="8" fill="#125c38"/>
+  <rect x="208" y="64" width="176" height="20" fill="#125c38"/>
+  <text class="w" x="296" y="72" text-anchor="middle">全國性公投</text>
+  <text class="l" x="296" y="110" text-anchor="middle">投票年齡</text>
+  <text class="t" x="296" y="146" text-anchor="middle">年滿 18 歲</text>
+</svg>

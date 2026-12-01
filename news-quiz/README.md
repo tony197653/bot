@@ -27,7 +27,7 @@
 }
 ```
 
-3. `questions` 是這一組的題目陣列，一題一個物件。`id` 不要和其他題重複；`group` 要等於這個題組的 `id`；`lesson` 要等於 `title`；`passage` 要和題組的短文相同。`answer` 用 0–3 代表 A–D。詳解欄位沿用既有閱測頁：`why`、`wrongReasons`（只列錯的選項）、`examFocus`、`commonMistake`、`extension`，以及本題需要的 `record`（核對紀錄，來源寫在這裡）。
+3. `questions` 是這一組的題目陣列，一題一個物件。`id` 不要和其他題重複；`group` 要等於這個題組的 `id`；`lesson` 要等於 `title`；`passage` 要和題組的短文相同。`answer` 用 0–3 代表 A–D。詳解欄位沿用既有會考複習與閱測頁：`why`、`wrongReasons`（只列錯的選項）、`examFocus`、`commonMistake`、`extension`。解答寫到「知識延伸」為止，不顯示「資料來源」。`record` 只作內部核對，不會出現在學生畫面上。
 4. 存檔後重新打開頁面即可，不用改 `index.html`。請再核對：短文和題幹沒有來源、圖在 360–390 寬度上看得出字、答案與詳解正確。
 
 ## 題目物件欄位
@@ -47,7 +47,7 @@
 | `examFocus` | 常考重點 |
 | `commonMistake` | 易錯觀念 |
 | `extension` | 知識延伸 |
-| `record` | 核對紀錄（可含網址） |
+| `record` | 內部核對紀錄（可含網址；不顯示給學生） |
 | `group` | 與題組 `id` 相同 |
 | `passage` | 與題組短文相同 |
 | `image`、`imageAlt` | 有圖時與題組相同 |
