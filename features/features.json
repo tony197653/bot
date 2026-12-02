@@ -1,6 +1,6 @@
 {
   "_說明": "功能庫資料檔。格式說明請看同資料夾的 README.md。改完存檔即可，不必動 index.html。",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "source": "技能 feature-index（含 references/ 比較表）",
   "notes": [
     {
@@ -242,7 +242,7 @@
       "primary": {
         "name": "apple-touch-icon＋favicon",
         "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link",
-        "note": "iPhone Safari 依網址快取，改檔名或加 ?v= 都不會更新，要換路徑。"
+        "note": "iPhone Safari 依網址快取，改檔名或加 ?v= 都不會更新，要換路徑。已用於 reading/。reading/ 2026-12-02 把圖示放到新資料夾 icons/20261202/ 並拿掉 ?v=（PR #164），舊路徑檔保留。"
       },
       "alternatives": [
         {
@@ -542,7 +542,7 @@
       "primary": {
         "name": "會考時事題組入口",
         "url": "../reading/",
-        "note": "已用於會考入口 exam/ 與會考時事題組 reading/。把科目或篇名做成卡片列表，點進去對應測驗。標題寫成「短主題（科目）」，手機與電腦都只占一行；依國文、英文、社會、自然排序，國文淡綠、英文藍、社會橘、自然藍灰；說明統一「N 題，答完即看解說。」。"
+        "note": "已用於會考入口 exam/、會考時事題組 reading/ 與統一入口 home/。把科目或篇名做成卡片列表，點進去對應測驗。標題寫成「短主題（科目）」，手機與電腦都只占一行；依國文、英文、社會、自然排序，國文淡綠、英文藍、社會橘、自然藍灰；說明統一「N 題，答完即看解說。」。"
       },
       "alternatives": [
         {
