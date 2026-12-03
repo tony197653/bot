@@ -1066,6 +1066,14 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 }
 /* 簡報風格庫：沿用元件分頁的卡片、代碼與 token。 */
 #lib-slides{font-family:var(--font)}
+#lib-slides .ppt-thumbs a{display:block;min-width:0;border-radius:var(--r-sm)}
+#lib-slides .ppt-purpose{font-size:.875rem;line-height:1.55;color:var(--mute);margin:0}
+#lib-slides .ppt-preview-list summary{cursor:pointer;color:var(--sage-deep);font-size:.875rem;padding:6px 0}
+#lib-slides .ppt-preview-list div{display:flex;flex-wrap:wrap;gap:8px 14px;padding:4px 0}
+#lib-slides .ppt-preview-list a{color:var(--sage-deep);text-underline-offset:3px;font-size:.875rem}
+#lib-slides .ppt-download{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;border-radius:var(--r-sm);background:var(--sage-deep);color:#fff;text-decoration:none;font-size:.875rem;font-weight:600}
+#lib-slides .ppt-download:hover{text-decoration:underline}
+
 #lib-slides .wrap{max-width:1240px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 52px max(16px,env(safe-area-inset-left))}
 #lib-slides .ppt-grid{display:grid;grid-template-columns:1fr;gap:16px;list-style:none;margin:0;padding:0}
 #lib-slides .ppt-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;height:100%}
@@ -2262,6 +2270,26 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 <div id="lib-slides" class="library-panel" role="tabpanel" aria-labelledby="lib-tab-slides" hidden>
 <main class="wrap">
 <ul class="ppt-grid">
+  <li class="ppt-card">
+    <div class="ppt-thumbs"><a href="ppt-styles/P014-Light-Process-1.webp" target="_blank" rel="noopener"><img src="ppt-styles/P014-Light-Process-1.webp" width="640" height="360" loading="lazy" alt="淺色流程圖解：條件分支預覽（開新分頁）"></a><a href="ppt-styles/P014-Light-Process-2.webp" target="_blank" rel="noopener"><img src="ppt-styles/P014-Light-Process-2.webp" width="640" height="360" loading="lazy" alt="淺色流程圖解：六步流程預覽（開新分頁）"></a></div>
+    <h2>淺色流程圖解<span class="code">P014</span></h2>
+    <ul class="ppt-cats" aria-label="適合類別"><li>功能介紹</li><li>流程教學</li></ul>
+    <ul class="ppt-colors" aria-label="三個色碼"><li><span class="sw" style="background:#163C45"></span><b>主色</b><code>#163C45</code></li><li><span class="sw" style="background:#126D63"></span><b>強調色</b><code>#126D63</code></li><li><span class="sw" style="background:#FFFFFF"></span><b>底色</b><code>#FFFFFF</code></li></ul>
+    <p class="ppt-purpose">用淡綠圖框和箭頭說清楚先後或分支。適合一頁解釋一個流程。</p>
+    <dl class="ppt-info"><div><dt>字型</dt><dd>微軟正黑體（未內嵌）</dd></div><div><dt>版型</dt><dd><span class="nw">條件分支</span>、<span class="nw">六步流程</span>、<span class="nw">雙來源合流</span></dd></div><div><dt>尺寸</dt><dd>16:9，文字與圖形皆可編輯</dd></div></dl>
+    <details class="ppt-preview-list"><summary>查看全部 3 頁</summary><div><a href="ppt-styles/P014-Light-Process-1.webp" target="_blank" rel="noopener">1. 條件分支</a><a href="ppt-styles/P014-Light-Process-2.webp" target="_blank" rel="noopener">2. 六步流程</a><a href="ppt-styles/P014-Light-Process-3.webp" target="_blank" rel="noopener">3. 雙來源合流</a></div></details>
+    <a class="ppt-download" href="ppt-styles/P014-Light-Process.pptx" download>下載可編輯 PowerPoint</a>
+  </li>
+  <li class="ppt-card">
+    <div class="ppt-thumbs"><a href="ppt-styles/P015-Clean-Dashboard-2.webp" target="_blank" rel="noopener"><img src="ppt-styles/P015-Clean-Dashboard-2.webp" width="640" height="360" loading="lazy" alt="清爽看板：卡片三欄預覽（開新分頁）"></a><a href="ppt-styles/P015-Clean-Dashboard-4.webp" target="_blank" rel="noopener"><img src="ppt-styles/P015-Clean-Dashboard-4.webp" width="640" height="360" loading="lazy" alt="清爽看板：燈號總覽預覽（開新分頁）"></a></div>
+    <h2>清爽看板<span class="code">P015</span></h2>
+    <ul class="ppt-cats" aria-label="適合類別"><li>工作報告／數據</li><li>進度追蹤</li></ul>
+    <ul class="ppt-colors" aria-label="三個色碼"><li><span class="sw" style="background:#163C45"></span><b>主色</b><code>#163C45</code></li><li><span class="sw" style="background:#116E64"></span><b>強調色</b><code>#116E64</code></li><li><span class="sw" style="background:#FFFFFF"></span><b>底色</b><code>#FFFFFF</code></li></ul>
+    <p class="ppt-purpose">三欄比較和三色狀態看板。可切換有框、無框，以及看板旁加說明的版面。</p>
+    <dl class="ppt-info"><div><dt>字型</dt><dd>微軟正黑體（未內嵌）</dd></div><div><dt>版型</dt><dd><span class="nw">無框三欄</span>、<span class="nw">卡片三欄</span>、<span class="nw">看板與說明</span>、<span class="nw">燈號總覽</span></dd></div><div><dt>尺寸</dt><dd>16:9，文字與圖形皆可編輯</dd></div></dl>
+    <details class="ppt-preview-list"><summary>查看全部 4 頁</summary><div><a href="ppt-styles/P015-Clean-Dashboard-1.webp" target="_blank" rel="noopener">1. 無框三欄</a><a href="ppt-styles/P015-Clean-Dashboard-2.webp" target="_blank" rel="noopener">2. 卡片三欄</a><a href="ppt-styles/P015-Clean-Dashboard-3.webp" target="_blank" rel="noopener">3. 看板與說明</a><a href="ppt-styles/P015-Clean-Dashboard-4.webp" target="_blank" rel="noopener">4. 燈號總覽</a></div></details>
+    <a class="ppt-download" href="ppt-styles/P015-Clean-Dashboard.pptx" download>下載可編輯 PowerPoint</a>
+  </li>
   <li class="ppt-card">
     <div class="ppt-thumbs"><img src="ppt-styles/P001-cover.webp" width="640" height="360" loading="lazy" alt="黑板風封面縮圖"><img src="ppt-styles/P001-inner.webp" width="640" height="360" loading="lazy" alt="黑板風內頁縮圖"></div>
     <h2>黑板風<span class="code">P001-黑板風</span></h2>
