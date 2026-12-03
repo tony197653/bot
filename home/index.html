@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#eef4fb">
+<meta name="theme-color" content="#eff5f9">
 <meta name="description" content="會考、時事兩個入口。">
 <title>複習</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="複習">
 <meta property="og:description" content="會考、時事兩個入口。">
 <meta property="og:url" content="https://tony197653.github.io/bot/home/">
-<meta property="og:image" content="https://tony197653.github.io/bot/home/icon-512.png">
+<meta property="og:image" content="https://tony197653.github.io/bot/home/icon-512.png?v=bookmark">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?v=bookmark" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=bookmark">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=bookmark">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=bookmark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap">
@@ -40,7 +40,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg);
+  background-image: linear-gradient(145deg, #dfeaf6 0%, #f6f8f8 54%, #e0ece2 100%);
   color: var(--ink);
   font-family: "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
 }
@@ -53,11 +56,20 @@ main {
   margin-inline: auto;
 }
 h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: .02em;
+}
+.title-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
 }
 .entries {
   display: grid;
@@ -162,7 +174,7 @@ h2 a::after {
 </head>
 <body>
 <main>
-  <h1>複習</h1>
+  <h1><svg class="title-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="bookmark-bg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#7297AB"/><stop offset=".54" stop-color="#4F768E"/><stop offset="1" stop-color="#3D5A78"/></linearGradient><radialGradient id="bookmark-light" cx=".2" cy=".05" r=".9"><stop stop-color="#FFFFFF" stop-opacity=".19"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><rect width="32" height="32" rx="7" fill="url(#bookmark-bg)"/><rect width="32" height="32" rx="7" fill="url(#bookmark-light)"/><path fill="#fff" d="M11.25 6.75h9.5a2.25 2.25 0 0 1 2.25 2.25v14.44c0 .58-.65.9-1.11.56L16 19.68 10.11 24c-.46.34-1.11.02-1.11-.56V9a2.25 2.25 0 0 1 2.25-2.25Z"/></svg>複習</h1>
   <ul class="entries" aria-label="入口">
     <li class="card c1">
       <h2><a href="https://tony197653.github.io/bot/exam/" aria-label="會考，五科複習">會考</a></h2>
