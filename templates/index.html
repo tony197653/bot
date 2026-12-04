@@ -1592,6 +1592,7 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
     <a href="#sounds"><span>音</span>音效</a>
     <a href="#buttons"><span>B</span>按鈕</a>
     <a href="#tables"><span>T</span>表格</a>
+    <a href="#charts"><span>圖</span>圖表</a>
     <a href="#cards"><span>C</span>卡片</a>
     <a href="#inputs"><span>I</span>輸入框</a>
     <a href="#labels"><span>L</span>標籤</a>
@@ -1608,6 +1609,19 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 </nav>
 
 <main class="wrap">
+
+<!-- 圖表收藏 -->
+<section class="cat" id="charts">
+  <div class="cat-head"><h2>圖表</h2><p>同一份資料，比較平常版與重點版。</p></div>
+  <article class="ppt-card" aria-labelledby="chart-line-title" style="max-width:670px;margin:0">
+    <div style="padding:14px">
+      <h3 id="chart-line-title" style="margin:0 0 8px"><span class="code">LC</span> 折線圖收藏</h3>
+      <a href="chart-styles/line/" aria-label="開啟折線圖收藏"><img src="chart-styles/line/cover.svg" alt="同一組數據：左側三條線同等權重，右側只加粗 A 區，另外兩條線保留作比較" loading="lazy" width="910" height="278" style="width:100%;height:auto;display:block;border-radius:9px"></a>
+      <p>8 組折線圖、16 張可下載 SVG，附業界案例與利用方式。</p>
+      <a href="chart-styles/line/">看折線圖收藏</a>
+    </div>
+  </article>
+</section>
 
 <!-- 圖示 -->
 <section class="cat" id="icons">
@@ -3175,7 +3189,7 @@ document.addEventListener('keydown',e=>{
     let hash;try{hash=decodeURIComponent(location.hash.slice(1))}catch(e){hash=''}
     if(hash==='features'){if(show('features',false))window.scrollTo({top:0,left:0,behavior:'instant'});return}
     if(hash==='slides'){if(show('slides',false))window.scrollTo({top:0,left:0,behavior:'instant'});return}
-    if(/^(components|icons|sounds|buttons|tables|cards|inputs|labels|switches|dialogs|tabs|toasts|menus|accordions|paging|empty|command)$/.test(hash)){
+    if(/^(components|icons|sounds|charts|buttons|tables|cards|inputs|labels|switches|dialogs|tabs|toasts|menus|accordions|paging|empty|command)$/.test(hash)){
       const changed=show('components',false);
       if(changed&&hash==='components')window.scrollTo({top:0,left:0,behavior:'instant'});
       if(hash!=='components')requestAnimationFrame(()=>document.getElementById(hash).scrollIntoView({behavior:'instant'}));
