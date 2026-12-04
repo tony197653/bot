@@ -237,7 +237,7 @@ function updateBlanks(container,q){
  });
 }
 function passageTitle(q){return `${q.type==='克漏字題組'?'克漏字':'閱讀'}篇章 · ${rich(q.lesson)}`;}
-function sourceLink(){return '<p class="source">自編模擬題，非歷屆會考試題</p>';}
+function sourceLink(){if(activeSet?.id==='europa-gravity')return '<p class="source">自編模擬題，非歷屆會考試題。資料：<a href="https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/">NASA</a>、<a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>、<a href="https://science.nasa.gov/learn/basics-of-space-flight/primer/">重力助推原理</a>。</p>';return '<p class="source">自編模擬題，非歷屆會考試題</p>';}
 function action(label,id,secondary=false){return `<button class="btn ${secondary?'b2':'b4'}" id="${id}">${label}</button>`;}
 function focusHeading(){const el=main.querySelector('h1,h2');if(!el)return;try{el.focus({preventScroll:true,focusVisible:false});}catch{el.focus({preventScroll:true});}}
 function formatDate(value){const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?`${Number(m[1])}年${Number(m[2])}月${Number(m[3])}日`:(value||'');}
