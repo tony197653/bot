@@ -1098,7 +1098,21 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
   #lib-slides .ppt-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   #lib-slides .ppt-card:last-child:nth-child(3n+1){grid-column:2}
 }
-</style></head><body>
+</style><style id="chart-motion-style">
+#charts .lc-motion{border:1px solid #d7dfd6;background:#f8f8f1;border-radius:16px;overflow:hidden;max-width:1000px;color:#27342e}
+#charts .lc-intro{padding:18px 18px 0}#charts .lc-intro h3{margin:0 0 6px;font-size:clamp(1.15rem,3vw,1.55rem);line-height:1.35}#charts .lc-intro p{margin:0;color:#4a5a51}
+#charts .lc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 18px 0}
+#charts .lc-sample{margin:0;min-width:0;border:1px solid #cbd6cc;border-radius:11px;overflow:hidden;background:#fff}
+#charts .lc-label{padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#283a33;font-weight:700;background:#e9eee6}
+#charts .lc-label small{font-size:.78rem;line-height:1.2;border:1px solid #91a597;padding:4px 6px;border-radius:5px;white-space:nowrap}
+#charts .lc-sample:first-child .lc-label{background:#dfece7}
+#charts .lc-player{position:relative;height:0;padding-top:83.333333%;overflow:hidden;background:#f9f7f1}
+#charts .lc-player video{position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:contain}
+#charts .lc-sample figcaption{padding:8px 11px 10px;font-size:.87rem;color:#4a5a51;line-height:1.5}
+#charts .lc-note{margin:0;padding:12px 18px 15px;font-size:.9rem;color:#4a5a51}
+@media(max-width:680px){#charts .lc-intro{padding:12px 10px 0}#charts .lc-pair{gap:7px;padding:10px 8px 0}#charts .lc-label{align-items:flex-start;flex-direction:column;gap:3px;padding:6px 7px;font-size:.87rem}#charts .lc-label small{font-size:.69rem;padding:3px 4px}#charts .lc-sample figcaption{font-size:.78rem;padding:6px 7px 8px}#charts .lc-note{padding:10px}}
+</style>
+</head><body>
 <header class="library-header library-wrap"><div class="library-heading"><div class="library-tabs-bar"><div class="library-tabs" role="tablist" aria-label="切換資料庫"><span class="library-indicator" aria-hidden="true"></span><button type="button" role="tab" id="lib-tab-templates" aria-controls="lib-templates" aria-selected="true" tabindex="0" data-library="templates"><span class="library-label" data-label="模板">模板</span></button><button type="button" role="tab" id="lib-tab-features" aria-controls="lib-features" aria-selected="false" tabindex="-1" data-library="features"><span class="library-label" data-label="功能">功能</span></button><button type="button" role="tab" id="lib-tab-components" aria-controls="lib-components" aria-selected="false" tabindex="-1" data-library="components"><span class="library-label" data-label="元件">元件</span></button><button type="button" role="tab" id="lib-tab-slides" aria-controls="lib-slides" aria-selected="false" tabindex="-1" data-library="slides"><span class="library-label" data-label="簡報">簡報</span></button></div></div><h1 id="lib-title">我喜歡的網頁模板</h1><p class="library-guide"><span class="guide-unit">模板看整頁</span>、<span class="guide-unit">功能選服務</span>、<span class="guide-unit">元件選互動</span>、<span class="guide-unit">簡報選主調</span></p></div></header>
 <div id="lib-templates" class="library-panel" role="tabpanel" aria-labelledby="lib-tab-templates">
 <header class="wrap">
@@ -1612,14 +1626,22 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 
 <!-- 圖表收藏 -->
 <section class="cat" id="charts">
-  <div class="cat-head"><h2>圖表</h2><p>同一份資料，比較平常版與重點版。</p></div>
-  <article class="ppt-card" aria-labelledby="chart-line-title" style="max-width:670px;margin:0">
-    <div style="padding:14px">
-      <h3 id="chart-line-title" style="margin:0 0 8px"><span class="code">LC</span> 折線圖收藏</h3>
-      <a href="chart-styles/line/" aria-label="開啟折線圖收藏"><img src="chart-styles/line/cover.svg" alt="同一組數據：左側三條線同等權重，右側只加粗 A 區，另外兩條線保留作比較" loading="lazy" width="910" height="278" style="width:100%;height:auto;display:block;border-radius:9px"></a>
-      <p>8 組折線圖、16 張可下載 SVG，附業界案例與利用方式。</p>
-      <a href="chart-styles/line/">看折線圖收藏</a>
+  <div class="cat-head"><h2>圖表</h2><p>折線圖動畫，直接在這裡播放。</p></div>
+  <article class="lc-motion" aria-labelledby="chart-line-title">
+    <div class="lc-intro"><h3 id="chart-line-title"><span class="code">LC09</span> 逐年揭露｜先看平常，再看異常</h3><p>先畫出往年走勢，再退成灰線，最後揭露今年的落差。以模擬出貨量示範。</p></div>
+    <div class="lc-pair">
+      <figure class="lc-sample">
+        <div class="lc-label"><span>固定刻度</span><small>主版 · 13 秒</small></div>
+        <div class="lc-player"><video aria-label="固定刻度主版，13 秒" controls playsinline preload="none" poster="chart-styles/line/motion-fixed.jpg"><source src="chart-styles/line/motion-fixed.mp4" type="video/mp4"></video></div>
+        <figcaption>一把量尺從頭用到尾，前後能直接比較。</figcaption>
+      </figure>
+      <figure class="lc-sample">
+        <div class="lc-label"><span>動態換刻度</span><small>同款變體 · 15 秒</small></div>
+        <div class="lc-player"><video aria-label="動態換刻度變體，15 秒" controls playsinline preload="none" poster="chart-styles/line/motion-rescale.jpg"><source src="chart-styles/line/motion-rescale.mp4" type="video/mp4"></video></div>
+        <figcaption>先停住數字，把縱軸上限從 1,000 拉到 2,500，再繼續畫。</figcaption>
+      </figure>
     </div>
+    <p class="lc-note"><strong>使用備註：</strong>通常用固定刻度；異常值太大、會壓扁前段走勢時，再用換刻度版。</p>
   </article>
 </section>
 
