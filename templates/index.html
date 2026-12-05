@@ -1113,6 +1113,12 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 #charts .lc-note{margin:0;padding:12px 18px 15px;font-size:.9rem;color:#4a5a51}
 @media(max-width:680px){#charts .lc-intro{padding:12px 10px 0}#charts .lc-pair{gap:7px;padding:10px 8px 0}#charts .lc-label{align-items:flex-start;flex-direction:column;gap:3px;padding:6px 7px;font-size:.87rem}#charts .lc-label small{font-size:.69rem;padding:3px 4px}#charts .lc-sample figcaption{font-size:.78rem;padding:6px 7px 8px}#charts .lc-note{padding:10px}}
 #charts .lc-static{margin-top:14px}#charts .lc-static-image{height:auto;width:100%;display:block}
+#V05{scroll-margin-top:100px}#V05 .pv-index,#V05 .pv-download{margin:12px 18px 16px;color:#324a42}
+#V05 .pv-index summary{cursor:pointer;min-height:44px;line-height:1.45;align-content:center;font-weight:700}
+#V05 .pv-index ol{columns:2;column-gap:36px;padding-left:26px;margin:0 0 4px;line-height:1.7}
+#V05 .pv-index li{break-inside:avoid;margin-bottom:5px}#V05 .pv-spare{color:#586661;font-weight:700}
+#V05 .pv-download a{font-weight:700;color:#185542;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #91ad9f;border-radius:8px;background:#e3efe8}
+@media(max-width:680px){#V05 .pv-pair{grid-template-columns:minmax(0,1fr)}#V05 .pv-index,#V05 .pv-download{margin-left:10px;margin-right:10px}#V05{scroll-margin-top:72px}}
 </style>
 </head><body>
 <header class="library-header library-wrap"><div class="library-heading"><div class="library-tabs-bar"><div class="library-tabs" role="tablist" aria-label="切換資料庫"><span class="library-indicator" aria-hidden="true"></span><button type="button" role="tab" id="lib-tab-templates" aria-controls="lib-templates" aria-selected="true" tabindex="0" data-library="templates"><span class="library-label" data-label="模板">模板</span></button><button type="button" role="tab" id="lib-tab-features" aria-controls="lib-features" aria-selected="false" tabindex="-1" data-library="features"><span class="library-label" data-label="功能">功能</span></button><button type="button" role="tab" id="lib-tab-components" aria-controls="lib-components" aria-selected="false" tabindex="-1" data-library="components"><span class="library-label" data-label="元件">元件</span></button><button type="button" role="tab" id="lib-tab-slides" aria-controls="lib-slides" aria-selected="false" tabindex="-1" data-library="slides"><span class="library-label" data-label="簡報">簡報</span></button></div></div><h1 id="lib-title">我喜歡的網頁模板</h1><p class="library-guide"><span class="guide-unit">模板看整頁</span>、<span class="guide-unit">功能選服務</span>、<span class="guide-unit">元件選互動</span>、<span class="guide-unit">簡報選主調</span></p></div></header>
@@ -1682,6 +1688,24 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
       </figure>
     </div>
     <p class="lc-note"><strong>使用備註：</strong>浮層的高度只用來引導視線，不代表數字上升。</p>
+  </article>
+  <article class="lc-motion lc-static" id="V05" aria-labelledby="premium-chart-pack-title">
+    <div class="lc-intro">
+      <h3 id="premium-chart-pack-title"><span class="code" data-catalog-code="V05">V05</span> 20 種高質感圖表</h3>
+      <p>每種一頁，每兩頁一組淺底配色。長條與環圈用同色漸層，所有案例皆為虛構。</p>
+    </div>
+    <div class="lc-pair pv-pair">
+      <figure class="lc-sample">
+        <img class="lc-static-image" src="chart-styles/premium-20/preview-01-10.webp" width="1512" height="2212" loading="lazy" alt="第 01 至 10 頁：大數字、KPI、儀表板、長條、折線、流程、前後對比、堆疊長條、瀑布及修正後的蜂蜜金環圈圖。">
+        <figcaption>第 01–10 頁｜第 10 頁為漸層修正版。</figcaption>
+      </figure>
+      <figure class="lc-sample">
+        <img class="lc-static-image" src="chart-styles/premium-20/preview-11-20.webp" width="1512" height="2212" loading="lazy" alt="第 11 至 20 頁：時間軸、路線圖、組織架構、四象限、比較表、漏斗、金字塔、SWOT、地圖及資訊圖表。">
+        <figcaption>第 11–20 頁｜時間軸留作常用，路線圖列為備用。</figcaption>
+      </figure>
+    </div>
+    <details class="pv-index"><summary>看 20 頁圖表索引</summary><ol><li>大數字指標</li><li>關鍵指標卡</li><li>儀表板</li><li>長條圖</li><li>折線圖</li><li>流程圖</li><li>前後對比圖</li><li>堆疊長條圖</li><li>瀑布圖</li><li>圓餅圖／環圈圖</li><li>時間軸</li><li>路線圖 <small class="pv-spare">備用</small></li><li>組織架構圖</li><li>四象限矩陣</li><li>比較表</li><li>漏斗圖</li><li>金字塔模型</li><li>SWOT 分析</li><li>地圖</li><li>資訊圖表</li></ol></details>
+    <p class="pv-download"><a href="chart-styles/premium-20/charts-20-premium-v2.pptx" download="20種高質感圖表-v2.pptx">下載可編輯 PPT v2</a></p>
   </article>
 </section>
 
