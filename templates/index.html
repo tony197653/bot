@@ -1111,6 +1111,7 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 #charts .lc-sample figcaption{padding:8px 11px 10px;font-size:.87rem;color:#4a5a51;line-height:1.5}
 #charts .lc-note{margin:0;padding:12px 18px 15px;font-size:.9rem;color:#4a5a51}
 @media(max-width:680px){#charts .lc-intro{padding:12px 10px 0}#charts .lc-pair{gap:7px;padding:10px 8px 0}#charts .lc-label{align-items:flex-start;flex-direction:column;gap:3px;padding:6px 7px;font-size:.87rem}#charts .lc-label small{font-size:.69rem;padding:3px 4px}#charts .lc-sample figcaption{font-size:.78rem;padding:6px 7px 8px}#charts .lc-note{padding:10px}}
+#charts .lc-static{margin-top:14px}#charts .lc-static-image{height:auto;width:100%;display:block}
 </style>
 </head><body>
 <header class="library-header library-wrap"><div class="library-heading"><div class="library-tabs-bar"><div class="library-tabs" role="tablist" aria-label="切換資料庫"><span class="library-indicator" aria-hidden="true"></span><button type="button" role="tab" id="lib-tab-templates" aria-controls="lib-templates" aria-selected="true" tabindex="0" data-library="templates"><span class="library-label" data-label="模板">模板</span></button><button type="button" role="tab" id="lib-tab-features" aria-controls="lib-features" aria-selected="false" tabindex="-1" data-library="features"><span class="library-label" data-label="功能">功能</span></button><button type="button" role="tab" id="lib-tab-components" aria-controls="lib-components" aria-selected="false" tabindex="-1" data-library="components"><span class="library-label" data-label="元件">元件</span></button><button type="button" role="tab" id="lib-tab-slides" aria-controls="lib-slides" aria-selected="false" tabindex="-1" data-library="slides"><span class="library-label" data-label="簡報">簡報</span></button></div></div><h1 id="lib-title">我喜歡的網頁模板</h1><p class="library-guide"><span class="guide-unit">模板看整頁</span>、<span class="guide-unit">功能選服務</span>、<span class="guide-unit">元件選互動</span>、<span class="guide-unit">簡報選主調</span></p></div></header>
@@ -1626,7 +1627,7 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 
 <!-- 圖表收藏 -->
 <section class="cat" id="charts">
-  <div class="cat-head"><h2>圖表</h2><p>折線圖動畫，直接在這裡播放。</p></div>
+  <div class="cat-head"><h2>圖表</h2><p>每個折線圖主題左右並排，在這裡直接看。</p></div>
   <article class="lc-motion" aria-labelledby="chart-line-title">
     <div class="lc-intro"><h3 id="chart-line-title"><span class="code">LC09</span> 逐年揭露｜先看平常，再看異常</h3><p>先畫出往年走勢，再退成灰線，最後揭露今年的落差。以模擬出貨量示範。</p></div>
     <div class="lc-pair">
@@ -1642,6 +1643,22 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
       </figure>
     </div>
     <p class="lc-note"><strong>使用備註：</strong>通常用固定刻度；異常值太大、會壓扁前段走勢時，再用換刻度版。</p>
+  </article>
+  <article class="lc-motion lc-static" aria-labelledby="chart-depth-title">
+    <div class="lc-intro"><h3 id="chart-depth-title"><span class="code">LC10</span> 局部浮層｜只讓異常那一段浮起來</h3><p>同一組模擬出貨量：左邊看全貌，右邊用立體浮層突顯第 7–11 週。</p></div>
+    <div class="lc-pair">
+      <figure class="lc-sample">
+        <div class="lc-label"><span>平面版</span><small>平常版</small></div>
+        <img class="lc-static-image" src="chart-styles/line/depth-normal.jpg" width="1080" height="710" loading="lazy" alt="第 1 到 11 週出貨量，整條折線在同一個平面，第 10 週達 890 箱">
+        <figcaption>同一套刻度，平面看完整 11 週走勢。</figcaption>
+      </figure>
+      <figure class="lc-sample">
+        <div class="lc-label"><span>局部浮層</span><small>重點版</small></div>
+        <img class="lc-static-image" src="chart-styles/line/depth-focus.jpg" width="1080" height="710" loading="lazy" alt="右上浮層放入第 7 到 11 週，標出第 10 週的 890 箱，底部原折線與刻度保持不變">
+        <figcaption>只浮起異常區段，底圖與刻度不動。</figcaption>
+      </figure>
+    </div>
+    <p class="lc-note"><strong>使用備註：</strong>浮層的高度只用來引導視線，不代表數字上升。</p>
   </article>
 </section>
 
