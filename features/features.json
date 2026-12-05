@@ -1,5 +1,5 @@
 {
-  "_說明": "功能庫資料檔。格式說明請看同資料夾的 README.md。改完存檔即可，不必動 index.html。",
+  "_說明": "功能庫資料檔。格式說明請看同資料夾的 README.md。改完存檔即可，不必動 index.html。code 是永久識別碼，新增功能使用下一個 F 序號，不因狀態轉換重編。",
   "updated": "2026-12-02",
   "source": "技能 feature-index（含 references/ 比較表）",
   "notes": [
@@ -34,6 +34,7 @@
   ],
   "features": [
     {
+      "code": "F001",
       "name": "登入",
       "status": "已驗證",
       "skill": "",
@@ -51,6 +52,7 @@
       ]
     },
     {
+      "code": "F002",
       "name": "雲端資料庫",
       "status": "已驗證",
       "skill": "firebase-record-sync",
@@ -68,6 +70,7 @@
       ]
     },
     {
+      "code": "F003",
       "name": "排行榜／紀錄",
       "status": "已驗證",
       "skill": "firebase-record-sync",
@@ -85,6 +88,7 @@
       ]
     },
     {
+      "code": "F004",
       "name": "即時同步／多人房間",
       "status": "已驗證",
       "skill": "",
@@ -107,6 +111,7 @@
       ]
     },
     {
+      "code": "F023",
       "name": "圖片上傳",
       "status": "候選",
       "skill": "",
@@ -124,6 +129,7 @@
       ]
     },
     {
+      "code": "F024",
       "name": "付款",
       "status": "候選",
       "skill": "",
@@ -146,6 +152,7 @@
       ]
     },
     {
+      "code": "F025",
       "name": "通知",
       "status": "候選",
       "skill": "",
@@ -163,6 +170,7 @@
       ]
     },
     {
+      "code": "F026",
       "name": "表單送出",
       "status": "候選",
       "skill": "",
@@ -180,6 +188,7 @@
       ]
     },
     {
+      "code": "F005",
       "name": "搜尋",
       "status": "已驗證",
       "skill": "",
@@ -202,6 +211,7 @@
       ]
     },
     {
+      "code": "F006",
       "name": "分享",
       "status": "已驗證",
       "skill": "",
@@ -219,6 +229,7 @@
       ]
     },
     {
+      "code": "F007",
       "name": "分享預覽標籤",
       "status": "已驗證",
       "skill": "",
@@ -236,6 +247,7 @@
       ]
     },
     {
+      "code": "F008",
       "name": "加入主畫面圖示",
       "status": "已驗證",
       "skill": "",
@@ -253,6 +265,7 @@
       ]
     },
     {
+      "code": "F009",
       "name": "換網址並保留 query／hash",
       "status": "已驗證",
       "skill": "",
@@ -270,6 +283,7 @@
       ]
     },
     {
+      "code": "F027",
       "name": "多語系（i18n）",
       "status": "候選",
       "skill": "",
@@ -287,6 +301,7 @@
       ]
     },
     {
+      "code": "F010",
       "name": "後台管理",
       "status": "已驗證",
       "skill": "firebase-record-sync",
@@ -304,6 +319,7 @@
       ]
     },
     {
+      "code": "F011",
       "name": "圖表",
       "status": "已驗證",
       "skill": "",
@@ -326,6 +342,7 @@
       ]
     },
     {
+      "code": "F012",
       "name": "短文內嵌 SVG 圖",
       "status": "已驗證",
       "skill": "",
@@ -337,6 +354,7 @@
       "alternatives": []
     },
     {
+      "code": "F028",
       "name": "分析統計",
       "extra": true,
       "status": "候選",
@@ -355,6 +373,7 @@
       ]
     },
     {
+      "code": "F029",
       "name": "留言／評論",
       "extra": true,
       "status": "候選",
@@ -373,6 +392,7 @@
       ]
     },
     {
+      "code": "F013",
       "name": "地圖",
       "extra": true,
       "status": "已驗證",
@@ -396,6 +416,7 @@
       ]
     },
     {
+      "code": "F030",
       "name": "AI 生圖",
       "status": "候選",
       "skill": "",
@@ -413,6 +434,7 @@
       ]
     },
     {
+      "code": "F014",
       "name": "AI 問答",
       "status": "已驗證",
       "skill": "ai",
@@ -430,6 +452,7 @@
       ]
     },
     {
+      "code": "F015",
       "name": "頁面觸控",
       "status": "已驗證",
       "skill": "",
@@ -447,6 +470,7 @@
       ]
     },
     {
+      "code": "F016",
       "name": "按鍵音效",
       "status": "已驗證",
       "skill": "",
@@ -464,6 +488,7 @@
       ]
     },
     {
+      "code": "F017",
       "name": "測驗引擎",
       "status": "已驗證",
       "skill": "humanities-quiz-template",
@@ -486,6 +511,7 @@
       ]
     },
     {
+      "code": "F018",
       "name": "題組 hash 深連結",
       "status": "已驗證",
       "skill": "",
@@ -497,6 +523,7 @@
       "alternatives": []
     },
     {
+      "code": "F019",
       "name": "知識延伸",
       "status": "已驗證",
       "skill": "",
@@ -514,6 +541,7 @@
       ]
     },
     {
+      "code": "F020",
       "name": "可收合詞語／單字表",
       "status": "已驗證",
       "skill": "",
@@ -536,6 +564,7 @@
       ]
     },
     {
+      "code": "F021",
       "name": "科目／測驗入口卡片列表",
       "status": "已驗證",
       "skill": "",
@@ -553,6 +582,7 @@
       ]
     },
     {
+      "code": "F022",
       "name": "從帳號加值",
       "status": "已驗證",
       "skill": "",

@@ -234,6 +234,7 @@ html:not(.js) #lib-templates .panel{margin-bottom:48px}
   #lib-features .t1 td.c-name .skill{flex-basis:100%;margin:2px 0 0}
 }
 @media  (min-width:841px){ #lib-features .t1 td.c-name .tag,#lib-features .t1 td.c-name .skill{display:none} }
+#lib-features .feature-code{display:inline-block;white-space:nowrap;border-radius:var(--r-xs,6px);padding:2px 6px;margin-inline-end:8px;background:#e6efeb;color:#2f5149;font-size:.8125rem;font-weight:650;font-variant-numeric:tabular-nums;vertical-align:baseline;}
 @media  (prefers-reduced-motion:reduce){
   #lib-features *,#lib-features *::before,#lib-features *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
@@ -1607,7 +1608,7 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
     <a href="#sounds"><span>Y</span>音效</a>
     <a href="#buttons"><span>B</span>按鈕</a>
     <a href="#tables"><span>T</span>表格</a>
-    <a href="#charts"><span>圖</span>圖表</a>
+    <a href="#charts" aria-label="V 直條圖、W 折線圖"><span>V/W</span>圖表</a>
     <a href="#cards"><span>C</span>卡片</a>
     <a href="#inputs"><span>I</span>輸入框</a>
     <a href="#labels"><span>L</span>標籤</a>
@@ -2584,8 +2585,9 @@ const featureLibrary=(function(){
 
   function render(){
     function renderRows(list){return list.length?list.map(function(f){
+      var code=/^F\d{3}$/.test(f.code||'')?'<span class="feature-code">'+esc(f.code)+'</span>':'';
       return '<tr>'+
-        '<td class="c-name"><span class="fname">'+esc(f.name)+(f.extra?'<span class="extra">加開</span>':'')+'</span>'+statusTag(f)+'</td>'+
+        '<td class="c-name"><span class="fname">'+code+esc(f.name)+(f.extra?'<span class="extra">加開</span>':'')+'</span>'+statusTag(f)+'</td>'+
         '<td class="c-status">'+statusTag(f)+'</td>'+
         '<td class="c-opt" data-label="首選">'+opt(f.primary)+'</td>'+
         '<td class="c-opt" data-label="備選">'+((f.alternatives||[]).map(opt).join('')||'—')+'</td>'+
@@ -2593,6 +2595,8 @@ const featureLibrary=(function(){
     }).join(''):'<tr><td colspan="4" class="empty">目前沒有符合的功能。</td></tr>';
     }
     var verified=data.features.filter(isOk),candidates=data.features.filter(function(f){return !isOk(f)});
+    var byCode=function(a,b){return String(a.code||'').localeCompare(String(b.code||''),'en',{numeric:true});};
+    verified.sort(byCode);candidates.sort(byCode);
     rowsEl.innerHTML=renderRows(verified);
     document.getElementById('candidate-rows').innerHTML=renderRows(candidates);
     document.getElementById('candidate-count').textContent=candidates.length;
