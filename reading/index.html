@@ -112,7 +112,12 @@ h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r)
   .card { border-color: var(--ink); }
 }
 /* 已檢查減少透明：本頁沒有半透明材質，不需降級。 */
-.nw{white-space:nowrap}</style>
+.nw{white-space:nowrap}
+.card-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:.7rem;width:100%}
+.card-meta .count{min-width:0}
+.unread-mark{flex:none;pointer-events:none;font-size:.875rem;color:#993f39;line-height:1.5;font-weight:400;white-space:nowrap}
+.unread-mark[hidden]{display:none}
+</style>
 </head>
 <body>
 <main>
@@ -184,6 +189,58 @@ document.querySelectorAll('.c1').forEach(card => {
     card.addEventListener(type, () => card.classList.remove('pressed'));
   });
 });
+</script>
+<script>
+(() => {
+  const storageKey = 'tony.reading.visited.v1';
+  const visited = new Set();
+  const cards = [];
+  function readVisited() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(saved)) saved.forEach(key => {
+        if (typeof key === 'string') visited.add(key);
+      });
+    } catch {}
+  }
+  function refresh() {
+    readVisited();
+    cards.forEach(({key, link, mark}) => {
+      mark.hidden = visited.has(key);
+      if (mark.hidden) link.removeAttribute('aria-describedby');
+      else link.setAttribute('aria-describedby', mark.id);
+    });
+  }
+  document.querySelectorAll('.subjects .card.c1').forEach((card, index) => {
+    const link = card.querySelector('h2 a[href]');
+    const description = card.querySelector('.count');
+    if (!link || !description) return;
+    const target = new URL(link.href);
+    if (target.origin !== location.origin || !target.pathname.startsWith('/bot/')) return;
+    const key = target.pathname.replace(/\/?$/, '/') + target.hash;
+    const row = document.createElement('div');
+    const mark = document.createElement('span');
+    row.className = 'card-meta';
+    mark.className = 'unread-mark';
+    mark.textContent = '未讀';
+    mark.id = 'reading-unread-' + (index + 1);
+    description.before(row);
+    row.append(description, mark);
+    cards.push({key, link, mark});
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      readVisited();
+      visited.add(key);
+      try { localStorage.setItem(storageKey, JSON.stringify([...visited])); } catch {}
+      refresh();
+    });
+  });
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('storage', event => {
+    if (event.key === storageKey) refresh();
+  });
+})();
 </script>
 </body>
 </html>
