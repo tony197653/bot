@@ -1627,7 +1627,7 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 
 <!-- 圖表收藏 -->
 <section class="cat" id="charts">
-  <div class="cat-head"><h2>圖表</h2><p>每個折線圖主題左右並排，在這裡直接看。</p></div>
+  <div class="cat-head"><h2>圖表</h2><p>折線圖、直條圖都在這裡直接看。一般版與重點版左右對照。</p></div>
   <article class="lc-motion" aria-labelledby="chart-line-title">
     <div class="lc-intro"><h3 id="chart-line-title"><span class="code">LC09</span> 逐年揭露｜先看平常，再看異常</h3><p>先畫出往年走勢，再退成灰線，最後揭露今年的落差。以模擬出貨量示範。</p></div>
     <div class="lc-pair">
@@ -1659,6 +1659,17 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
       </figure>
     </div>
     <p class="lc-note"><strong>使用備註：</strong>浮層的高度只用來引導視線，不代表數字上升。</p>
+  </article>
+  <article class="lc-motion lc-static" id="chart-column-over-target" aria-labelledby="chart-column-over-target-title">
+    <div class="lc-intro">
+      <h3 id="chart-column-over-target-title"><span class="code">BC01</span> 直條圖｜超標切片</h3>
+      <p>同一組示例出貨量：左邊看全貌，右邊只著色超出目標的部分。</p>
+    </div>
+    <figure class="lc-sample" style="margin:14px 18px 0">
+      <img class="lc-static-image" src="chart-styles/column/over-target.png" width="1600" height="900" loading="lazy" alt="一般版在左、重點版在右。兩邊刻度皆為 0 到 100 箱；第 4 週 94 箱，目標 75 箱，右圖只著色超出的 19 箱。">
+      <figcaption>六週示例出貨量：58、66、72、94、69、63 箱。目標 75 箱，第 4 週超標 19 箱。</figcaption>
+    </figure>
+    <p class="lc-note"><strong>使用備註：</strong>適合要說明「超標多少」的簡報；保留原始柱高與同一刻度，只替超標區著色。</p>
   </article>
 </section>
 
