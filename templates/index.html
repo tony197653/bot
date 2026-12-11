@@ -1134,6 +1134,8 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 @media(max-width:680px){#V10{scroll-margin-top:72px}#V10 .pv-flow-previews{grid-template-columns:minmax(0,1fr);margin-left:10px;margin-right:10px}#V10 .pv-download{margin-left:10px;margin-right:10px}}
 #V11{scroll-margin-top:100px}#V11 .pv-flow-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 18px 12px}#V11 .pv-flow-previews .lc-sample{margin:0}#V11 .pv-flow-previews a{display:block}#V11 .pv-download{margin:0 18px 16px}#V11 .pv-download a{font-weight:700;color:#185542;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #91ad9f;border-radius:8px;background:#e3efe8}
 @media(max-width:680px){#V11{scroll-margin-top:72px}#V11 .pv-flow-previews{grid-template-columns:minmax(0,1fr);margin-left:10px;margin-right:10px}#V11 .pv-download{margin-left:10px;margin-right:10px}}
+#V15{scroll-margin-top:100px}#V15 .pv-flow-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 18px 12px}#V15 .pv-flow-previews .lc-sample{margin:0}#V15 .pv-flow-previews a{display:block}#V15 .pv-download{margin:0 18px 16px}#V15 .pv-download a{font-weight:700;color:#185542;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #91ad9f;border-radius:8px;background:#e3efe8}
+@media(max-width:680px){#V15{scroll-margin-top:72px}#V15 .pv-flow-previews{grid-template-columns:minmax(0,1fr);margin-left:10px;margin-right:10px}#V15 .pv-download{margin-left:10px;margin-right:10px}}
 #V12{scroll-margin-top:100px}#V12 .pv-flow-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 18px 12px}#V12 .pv-flow-previews .lc-sample{margin:0}#V12 .pv-flow-previews a{display:block}#V12 .pv-download{margin:0 18px 16px}#V12 .pv-download a{font-weight:700;color:#185542;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #91ad9f;border-radius:8px;background:#e3efe8}
 @media(max-width:680px){#V12{scroll-margin-top:72px}#V12 .pv-flow-previews{grid-template-columns:minmax(0,1fr);margin-left:10px;margin-right:10px}#V12 .pv-download{margin-left:10px;margin-right:10px}}
 #V07{scroll-margin-top:100px}#V07 .pv-preview{margin:14px 18px 0}#V07 .pv-download{margin:0 18px 16px}
@@ -1886,6 +1888,24 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
     </div>
     <p class="lc-note"><strong>使用備註：</strong>兩款依版面選用，不是固定規則。每格最小寬度以最長章名能單行放下、左右各留約 6 pt 為起點。章名較長就拉長進度條，保留段間空隙，不縮字硬塞。公司模板頁尾空間不足時，改放在有留白的位置，或改用精簡頁次，不壓縮正文、不擠到固定頁尾。圖中為示例資料。</p>
     <p class="pv-download"><a href="chart-styles/chapter-progress/chapter-progress.pptx?v=linked" download="章節進度・無框深一階・01與02.pptx">下載可編輯 PPT</a></p>
+  </article>
+  <article class="lc-motion lc-static" id="V15" aria-labelledby="single-slide-highlight-title">
+    <div class="lc-intro">
+      <h3 id="single-slide-highlight-title"><span class="code" data-catalog-code="V15">V15</span> 單頁點選細框</h3>
+      <p>在同一張投影片點選區塊，只亮最後點到的細框。按 Page Down／Page Up 照常翻到下一／上一頁，不需要複製投影片或使用巨集。</p>
+    </div>
+    <div class="pv-flow-previews">
+      <figure class="lc-sample">
+        <a href="chart-styles/single-slide-highlight/left.webp"><img class="lc-static-image" src="chart-styles/single-slide-highlight/left.webp" width="1280" height="720" loading="lazy" alt="第 02 頁圈選待驗批次，僅左側卡片有深藍細框"></a>
+        <figcaption>同一頁｜點左側「待驗批次」</figcaption>
+      </figure>
+      <figure class="lc-sample">
+        <a href="chart-styles/single-slide-highlight/right.webp"><img class="lc-static-image" src="chart-styles/single-slide-highlight/right.webp" width="1280" height="720" loading="lazy" alt="第 02 頁改圈選今日入庫，深藍細框只留在右側卡片"></a>
+        <figcaption>同一頁｜改點右側「今日入庫」</figcaption>
+      </figure>
+    </div>
+    <p class="lc-note"><strong>使用備註：</strong>適合白底看板或操作畫面的局部講解。請用桌面 PowerPoint 按 F5；第 02 頁可切換細框或按「清除圈選」，第 01、03 頁供核對翻頁。上方是兩種圈選狀態的靜態預覽，內容為示例資料。</p>
+    <p class="pv-download"><a href="chart-styles/single-slide-highlight/single-slide-highlight.pptx" download="V15・單頁點選細框.pptx">下載可編輯 PPT</a></p>
   </article>
 </section>
 
