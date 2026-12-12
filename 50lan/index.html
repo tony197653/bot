@@ -164,6 +164,15 @@ button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:
 const config=JSON.parse(document.getElementById("menu").textContent), el=id=>document.getElementById(id), currency=n=>"NT$"+n, prefix=config.prefix||"", pages=Boolean(config.apiOrigin), view=pages?"/":location.pathname.slice(prefix.length)||"/";
 let qty=1, rid=crypto.randomUUID(), sending=false, mode="personal";
 const names={personal:"",representative:""}, isFifty=prefix==="/50lan";
+const nicknameMemory="bot:50lan:last-nickname";
+function rememberedNickname(){
+ if(!pages||!isFifty)return "";
+ try{return (localStorage.getItem(nicknameMemory)??"").slice(0,20);}catch{return "";}
+}
+function rememberNickname(value){
+ if(!pages||!isFifty)return;
+ try{if(value.trim())localStorage.setItem(nicknameMemory,value.trim());else localStorage.removeItem(nicknameMemory);}catch{}
+}
 const makeCancelKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");
 const localCancelKeys=new Map();
 let nextCancelKey=isFifty?makeCancelKey():null, cancelling=false, pendingCancel=null;
@@ -458,9 +467,9 @@ function guest(){
  if(config.sourceUrl){el("heading").textContent=config.title;el("lead").textContent="只做團訂登記，不向店家下單。";const link=document.createElement("a");link.href=config.sourceUrl;link.textContent=config.sourceLabel;el("menu-note").append(link,document.createTextNode("｜價格以門市公告為準。"));el("menu-note").hidden=false;}
  if(config.cutoff){el("cutoff").textContent="截單｜"+new Intl.DateTimeFormat("zh-TW",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Taipei"}).format(new Date(config.cutoff));}
  el("drink").onchange=drinkChanged;el("form").addEventListener("change",render);
- if(isFifty){el("form").noValidate=true;el("name").addEventListener("input",render);}
+ if(isFifty){el("form").noValidate=true;el("name").addEventListener("input",e=>{rememberNickname(e.currentTarget.value);render();});}
  el("minus").onclick=()=>{qty=Math.max(1,qty-1);render();};el("plus").onclick=()=>{qty=Math.min(20,qty+1);render();};
- initTabs();if(isFifty)setMode("representative");resetOrder();
+ initTabs();if(isFifty)setMode("representative");resetOrder(rememberedNickname());
  if(isFifty){
   const name=el("name");
   if(location.hash)name.removeAttribute("autofocus");
