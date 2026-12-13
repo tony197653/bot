@@ -114,7 +114,8 @@ button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:
 #guest.fifty-guest :is(button,select):enabled:active,
 #guest.fifty-guest .chip:active input:enabled+span{box-shadow:inset 0 0 0 2px #328369,inset 0 0 0 999px #28765a15}
 #cancel-confirm{background:#8d3242;color:#fff;border-color:#8d3242}
-#guest.fifty-guest #name:focus{outline:none;background:#f7faf8;border-color:#367660;box-shadow:inset 0 0 0 1px #367660}
+#guest.fifty-guest #name:focus{outline:none;background:#f7faf8;border-color:#819e91;box-shadow:none}
+#guest.fifty-guest #name:not(:placeholder-shown){font-weight:700}
 #guest.fifty-guest #name:focus::placeholder{color:#526b61;opacity:1}
 /* The empty-field hint stays visible even when iOS gives the input focus at page load. */
 #guest.fifty-guest #name:enabled:placeholder-shown:focus{background:#FBF1F2;border-color:#E17B88;box-shadow:inset 0 0 0 1px #B95669}
@@ -122,7 +123,7 @@ button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:
 @media(forced-colors:active){#guest.fifty-guest #name:focus{outline:2px solid Highlight;outline-offset:-2px}}
 /* Keep browser autofill from covering this site's nickname field color. */
 #guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill){background-color:#f7faf8;box-shadow:inset 0 0 0 1000px #f7faf8}
-#guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill):enabled:focus{box-shadow:inset 0 0 0 1px #367660,inset 0 0 0 1000px #f7faf8}
+#guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill):enabled:focus{box-shadow:inset 0 0 0 1000px #f7faf8}
 @media(forced-colors:active){#guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill),#guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill):enabled:focus{box-shadow:none}}
 main:has(#tally:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 </style></head>
