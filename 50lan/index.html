@@ -6,6 +6,10 @@
 *{box-sizing:border-box}body{margin:0}main{max-width:39rem;margin:auto;padding:1.2rem clamp(.8rem,4vw,1.65rem) 2.5rem}
 header{padding:1.1rem clamp(.85rem,4vw,1.45rem);border:1px solid #cbdad4;border-radius:1.05rem;background:linear-gradient(135deg,#e3efea,#f8faf7)}
 h1,h2,p{margin:0}h1{font-size:clamp(1.85rem,7vw,2.55rem);line-height:1.2;letter-spacing:.02em}h2{font-size:1.22rem;margin-bottom:.5rem}
+.title-row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.title-row:has(#closed-badge:not([hidden])) h1{font-size:clamp(1.45rem,7.5vw,2.55rem)}
+#closed-badge{display:inline;color:#8d3242;font-size:.875rem;font-weight:750;white-space:nowrap}
+#closed-badge[hidden]{display:none}
 .pill{display:inline-block;border:1px solid #aac6bc;border-radius:99rem;padding:.05rem .58rem;margin-bottom:.55rem;font-size:.875rem;font-weight:700}
 .subtitle{color:#3f5850;margin-top:.45rem}.cutoff{color:#2b5146;margin-top:.4rem;font-weight:675;font-size:.95rem}
 .panel{padding:clamp(.82rem,3vw,1.35rem);background:#fff;border:1px solid #cbdad4;border-radius:1rem;margin-top:.85rem}
@@ -113,11 +117,11 @@ button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:
 @media(forced-colors:active){#guest.fifty-guest #name:focus{outline:2px solid Highlight;outline-offset:-2px}}
 </style></head>
 <body><main>
-<header><h1 id="heading">50嵐團訂登記</h1><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p></header>
+<header><div class="title-row"><h1 id="heading">50嵐團訂登記</h1><span role="status"><span id="closed-badge" hidden>已結單</span></span></div><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p></header>
 <section id="guest" class="panel fifty-guest" aria-label="飲料登記">
 <form id="form" autocomplete="off">
 <div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-personal" type="button" role="tab" aria-selected="true" aria-controls="name-panel">暱稱(個人)</button><button id="nick-representative" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(代表)</button></div>
-<div id="name-panel" role="tabpanel" aria-labelledby="nick-personal"><input type="text" id="name" autofocus data-start-focus aria-label="暱稱" maxlength="20" placeholder="輸入暱稱" aria-describedby="name-hint" required><p id="name-hint" class="hint">暱稱會顯示在下方，請勿填真名。</p></div>
+<div id="name-panel" role="tabpanel" aria-labelledby="nick-personal"><input type="text" id="name" readonly autofocus data-start-focus aria-label="暱稱" maxlength="20" placeholder="輸入暱稱" aria-describedby="name-hint" required><p id="name-hint" class="hint">暱稱會顯示在下方，請勿填真名。</p></div>
 <fieldset><legend id="generic-drink-label"><label for="drink">飲料</label></legend>
 <div class="category-tabs" id="category-tabs" role="tablist" aria-label="飲料分類" hidden></div>
 <div id="drink-panel"><select id="drink" aria-label="飲料" required><option value="">請選擇飲料</option></select></div>
@@ -255,10 +259,18 @@ function setupCategories(){
  el("registered-sheet").classList.add("priced");el("order-price-column").hidden=false;el("order-price-heading").hidden=false;
 }
 function render(){
+ const orderClosed=closed();
+ if(isFifty){
+  const name=el("name");
+  name.readOnly=!activeRound;
+  name.disabled=orderClosed||sending;
+  for(const id of ["personal","representative"])el("nick-"+id).disabled=orderClosed||sending;
+  el("closed-badge").hidden=!orderClosed;
+ }
  const x=obj(),item=current();el("qty").textContent=qty;el("minus").disabled=qty<=1;el("plus").disabled=qty>=20;
  const missing=isFifty?missingFields(x,item):[];
  const send=el("send"),preview=el("preview");
- send.disabled=closed()||sending||(isFifty&&!activeRound);
+ send.disabled=orderClosed||sending||(isFifty&&!activeRound);
  send.toggleAttribute("data-incomplete",isFifty&&missing.length>0);
  if(!missing.length||send.disabled)showMissing=false;
  preview.toggleAttribute("data-reminder",showMissing);
@@ -396,7 +408,7 @@ function syncRound(data){
  }
  if(roundClosed){
   if(changed||switched||el("tally").hidden)showTally(data.summary);
-  if(changed||switched)status("本次團訂已結單。",true);
+  if(changed||switched)status("");
  }else if(changed||switched){
   el("tally").hidden=true;
   if(!switched)status("已恢復收單，原登記保留。",true);
@@ -485,7 +497,6 @@ function guest(){
    if(matchMedia("(pointer:coarse)").matches)name.placeholder="點一下輸入暱稱";
   }
  }
- if(closed())status("本次團訂已截止。");
  el("form").onsubmit=async e=>{e.preventDefault();if(sending||closed()||(isFifty&&!activeRound))return;const x=obj();if(isFifty&&missingFields(x,current()).length){showMissing=true;render();return;}if(!x.name||!x.drink||fields.some(k=>!x[k])){status("請填暱稱並選好飲料規格。");return;}sending=true;lockInputs(true);el("minus").disabled=el("plus").disabled=true;render();el("minus").disabled=el("plus").disabled=true;status("送出中…",true);
  try{
   const key=nextCancelKey,out=await req("/api/order",isFifty?{...x,cancelKey:key}:x);
