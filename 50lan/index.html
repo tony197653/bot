@@ -125,9 +125,41 @@ main:has(#tally:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bo
 #guest.fifty-guest #name:enabled:placeholder-shown,
 #guest.fifty-guest:not([data-round-closed]) #drink:has(option[value=""]:checked){background:#fbf1f2;border:2px solid #c56878;box-shadow:none;color:#41101c}
 #guest.fifty-guest #name:enabled:placeholder-shown::placeholder{color:#41101c;opacity:1}
+
+/* Back to the drinks directory. */
+.order-header .drink-title{grid-area:title;display:flex;align-items:center;min-inline-size:0;gap:clamp(.2rem,1vw,.5rem);font-size:clamp(1.28rem,6.5vw,2.55rem)}
+.order-header .drink-home{flex:0 0 44px;inline-size:44px;block-size:44px;display:grid;place-items:center;border-radius:.5rem;color:#1b1b1b;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.order-header .drink-home svg{inline-size:.85em;block-size:.85em;display:block;transform:translateY(.04em)}
+.order-header .drink-home:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.order-header .drink-home:hover,.order-header .drink-home:active{background:rgba(27,27,27,.06)}
+.order-header .drink-title h1{min-inline-size:0;font-size:inherit;text-wrap:balance}
+.order-header[data-round-closed]{grid-template-columns:minmax(0,1fr) auto}
+.order-header[data-round-closed] .drink-title{font-size:clamp(.9rem,4.5vw,2.25rem)}
 </style></head>
 <body><main>
-<header class="order-header" id="order-header"><h1 id="heading">50嵐團訂登記</h1><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p><span class="round-state" role="status"><span id="closed-badge" hidden>已結單</span></span></header>
+<header class="order-header" id="order-header"><!-- Home icon adapted from Heroicons (https://github.com/tailwindlabs/heroicons).
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  --><div class="drink-title"><a class="drink-home" href="../drinks/" aria-label="回首頁：今天喝什麼"><svg viewBox="0 -.228 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.35 11.5 10.9 3.85a1.65 1.65 0 0 1 2.2 0l8.55 7.65" fill="none" stroke="#DA2633" stroke-width="2.18" stroke-linecap="round"/><path fill="#1B1B1B" d="M12 6.6 19.85 13.65v5.93a1.62 1.62 0 0 1-1.62 1.62H14.2v-4.7a.9.9 0 0 0-.9-.9h-2.6a.9.9 0 0 0-.9.9v4.7H5.77a1.62 1.62 0 0 1-1.62-1.62v-5.93z"/></svg></a><h1 id="heading">50嵐團訂登記</h1></div><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p><span class="round-state" role="status"><span id="closed-badge" hidden>已結單</span></span></header>
 <section id="guest" class="panel fifty-guest" data-round-pending aria-label="飲料登記">
 <form id="form" autocomplete="off">
 <div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-representative" type="button" role="tab" aria-selected="true" aria-controls="name-panel" tabindex="0">暱稱(代表)</button><button id="nick-personal" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(個人)</button></div>

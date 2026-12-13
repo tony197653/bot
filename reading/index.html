@@ -119,7 +119,8 @@ h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r)
 .unread-mark[hidden]{display:none}
 .page-heading { display: flex; align-items: center; gap: 5px; }
 .page-home { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; color: #22354a; border-radius: 6px; }
-.page-home svg { width: 23px; height: 23px; display: block; }
+.page-home svg { width: 1.4875rem; height: 1.4875rem; display: block; transform: translateY(1px); }
+@media (min-width:800px) { .page-home svg { width: 2.125rem; height: 2.125rem; } }
 .page-home:hover { color: #476486; }
 .page-home:focus-visible { outline: 2px solid #365775; outline-offset: -2px; }
 </style>
@@ -150,7 +151,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
   -->
   <div class="page-heading">
-    <a class="page-home" href="../home/" aria-label="回複習首頁"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.35 11.5 10.9 3.85a1.65 1.65 0 0 1 2.2 0l8.55 7.65" fill="none" stroke="#DA2633" stroke-width="2.18" stroke-linecap="round"/><path fill="#1B1B1B" d="M12 6.6 19.85 13.65v5.93a1.62 1.62 0 0 1-1.62 1.62H14.2v-4.7a.9.9 0 0 0-.9-.9h-2.6a.9.9 0 0 0-.9.9v4.7H5.77a1.62 1.62 0 0 1-1.62-1.62v-5.93z"/></svg></a>
+    <a class="page-home" href="../home/" aria-label="回複習首頁"><svg viewBox="0 -.228 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.35 11.5 10.9 3.85a1.65 1.65 0 0 1 2.2 0l8.55 7.65" fill="none" stroke="#DA2633" stroke-width="2.18" stroke-linecap="round"/><path fill="#1B1B1B" d="M12 6.6 19.85 13.65v5.93a1.62 1.62 0 0 1-1.62 1.62H14.2v-4.7a.9.9 0 0 0-.9-.9h-2.6a.9.9 0 0 0-.9.9v4.7H5.77a1.62 1.62 0 0 1-1.62-1.62v-5.93z"/></svg></a>
     <h1>會考時事題組</h1>
   </div>
   <p class="subtitle">選一篇開始練習。</p>
