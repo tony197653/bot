@@ -6,13 +6,13 @@
 *{box-sizing:border-box}body{margin:0}main{max-width:39rem;margin:auto;padding:1.2rem clamp(.8rem,4vw,1.65rem) 2.5rem}
 header{padding:1.1rem clamp(.85rem,4vw,1.45rem);border:1px solid #cbdad4;border-radius:1.05rem;background:linear-gradient(135deg,#e3efea,#f8faf7)}
 h1,h2,p{margin:0}h1{font-size:clamp(1.85rem,7vw,2.55rem);line-height:1.2;letter-spacing:.02em}h2{font-size:1.22rem;margin-bottom:.5rem}
-.order-header[data-round-closed]{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title state" "lead state";column-gap:.5rem;align-items:baseline}
+.order-header[data-round-closed]{display:grid;grid-template-columns:minmax(0,max-content) minmax(max-content,1fr);grid-template-areas:"title state" "lead state";align-items:baseline}
 .order-header h1{grid-area:title}
 .order-header .subtitle{grid-area:lead}
 .order-header[data-round-closed] h1{font-size:clamp(1.4rem,7.5vw,2.55rem)}
 .order-header[data-round-closed] .subtitle{font-size:clamp(.82rem,4.05vw,1rem)}
-.order-header .round-state{grid-area:state;align-self:center;justify-self:center}
-#closed-badge{display:grid;place-items:center;min-block-size:3.15rem;padding:.2rem .42rem;border:1.5px solid #b85c6e;border-radius:.55rem;background:#fbf1f2;color:#8d3242;font-size:clamp(1.05rem,5.15vw,1.3rem);font-weight:750;white-space:nowrap}
+.order-header .round-state{grid-area:state;align-self:center;display:grid;justify-items:center;padding-inline:.25rem}
+#closed-badge{display:grid;place-items:center;min-block-size:3.15rem;padding-block:.2rem;padding-inline:.4rem;border:1.5px solid #b85c6e;border-radius:.55rem;background:#fbf1f2;color:#8d3242;font-size:clamp(1.125rem,6vw,1.5rem);font-weight:750;text-align:center;white-space:nowrap}
 #closed-badge[hidden]{display:none}
 #guest.fifty-guest[data-round-closed] :is(#name,#drink):disabled{color:#53665e;-webkit-text-fill-color:currentColor;opacity:.58;background:#f7faf8;border-color:#acbfb8;cursor:default}
 .pill{display:inline-block;border:1px solid #aac6bc;border-radius:99rem;padding:.05rem .58rem;margin-bottom:.55rem;font-size:.875rem;font-weight:700}
