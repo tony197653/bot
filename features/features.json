@@ -592,6 +592,18 @@
         "note": "德撲補碼已用。遊戲中從帳戶加值（補碼、加碼、儲值、買入）：排隊可取消，一手結束後入帳，金額有上下限。"
       },
       "alternatives": []
+    },
+    {
+      "code": "F31",
+      "name": "身高登記與統計",
+      "status": "已驗證",
+      "skill": "",
+      "primary": {
+        "name": "身高登記與統計範本",
+        "url": "../features/height-registration/",
+        "note": "可試登記、已填移出選單、排序及複製；含關站感謝頁，不連正式資料。"
+      },
+      "alternatives": []
     }
   ]
 }
