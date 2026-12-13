@@ -130,8 +130,8 @@ main:has(#tally:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bo
 <header class="order-header" id="order-header"><h1 id="heading">可不可團訂登記</h1><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p><span class="round-state" role="status"><span id="closed-badge" hidden>已結單</span></span></header>
 <section id="guest" class="panel fifty-guest" data-round-pending aria-label="飲料登記">
 <form id="form" autocomplete="off">
-<div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-personal" type="button" role="tab" aria-selected="true" aria-controls="name-panel">暱稱(個人)</button><button id="nick-representative" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(代表)</button></div>
-<div id="name-panel" role="tabpanel" aria-labelledby="nick-personal"><input type="text" id="name" autocomplete="off" readonly autofocus data-start-focus aria-label="暱稱" maxlength="20" placeholder="輸入暱稱" aria-describedby="name-hint" required><p id="name-hint" class="hint">暱稱會顯示在下方，請勿填真名。</p></div>
+<div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-representative" type="button" role="tab" aria-selected="true" aria-controls="name-panel" tabindex="0">暱稱(代表)</button><button id="nick-personal" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(個人)</button></div>
+<div id="name-panel" role="tabpanel" aria-labelledby="nick-representative"><input type="text" id="name" autocomplete="off" readonly autofocus data-start-focus aria-label="暱稱" maxlength="20" placeholder="輸入暱稱" aria-describedby="name-hint" required><p id="name-hint" class="hint">暱稱會顯示在下方，請勿填真名。</p></div>
 <fieldset><legend id="generic-drink-label" hidden><label for="drink">飲料</label></legend>
 <div class="category-tabs" id="category-tabs" role="tablist" aria-label="飲料分類"><!-- category-start --><button type="button" id="category-tab-0" role="tab" data-category="好茶" aria-controls="drink-panel" aria-selected="true" tabindex="0" disabled>好茶</button><button type="button" id="category-tab-1" role="tab" data-category="冬瓜" aria-controls="drink-panel" aria-selected="false" tabindex="-1" disabled>冬瓜</button><button type="button" id="category-tab-2" role="tab" data-category="手作" aria-controls="drink-panel" aria-selected="false" tabindex="-1" disabled>手作</button><button type="button" id="category-tab-3" role="tab" data-category="奶茶" aria-controls="drink-panel" aria-selected="false" tabindex="-1" disabled>奶茶</button><button type="button" id="category-tab-4" role="tab" data-category="季節" aria-controls="drink-panel" aria-selected="false" tabindex="-1" disabled>季節</button><!-- category-end --></div>
 <div id="drink-panel" role="tabpanel" aria-labelledby="category-tab-0"><select id="drink" aria-label="飲料" required disabled><option value="">請選擇飲料</option></select></div>
@@ -316,7 +316,6 @@ function setMode(next,moveFocus=false){
 }
 function initTabs(){
  const order=isFifty?["representative","personal"]:["personal","representative"];
- if(isFifty)el("nick-personal").before(el("nick-representative"));
  for(const id of order){
   const b=el("nick-"+id);b.onclick=()=>setMode(id);
   b.onkeydown=e=>{let next;if(e.key==="Home")next=order[0];else if(e.key==="End")next=order[1];else if(e.key==="ArrowLeft"||e.key==="ArrowRight")next=id==="personal"?"representative":"personal";else return;e.preventDefault();setMode(next,true);};
