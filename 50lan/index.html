@@ -6,10 +6,15 @@
 *{box-sizing:border-box}body{margin:0}main{max-width:39rem;margin:auto;padding:1.2rem clamp(.8rem,4vw,1.65rem) 2.5rem}
 header{padding:1.1rem clamp(.85rem,4vw,1.45rem);border:1px solid #cbdad4;border-radius:1.05rem;background:linear-gradient(135deg,#e3efea,#f8faf7)}
 h1,h2,p{margin:0}h1{font-size:clamp(1.85rem,7vw,2.55rem);line-height:1.2;letter-spacing:.02em}h2{font-size:1.22rem;margin-bottom:.5rem}
-.title-row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-.title-row:has(#closed-badge:not([hidden])) h1{font-size:clamp(1.45rem,7.5vw,2.55rem)}
-#closed-badge{display:inline;color:#8d3242;font-size:.875rem;font-weight:750;white-space:nowrap}
+.order-header[data-round-closed]{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title state" "lead state";column-gap:.5rem;align-items:baseline}
+.order-header h1{grid-area:title}
+.order-header .subtitle{grid-area:lead}
+.order-header[data-round-closed] h1{font-size:clamp(1.4rem,7.5vw,2.55rem)}
+.order-header[data-round-closed] .subtitle{font-size:clamp(.82rem,4.05vw,1rem)}
+.order-header .round-state{grid-area:state;align-self:center;justify-self:center}
+#closed-badge{display:grid;place-items:center;min-block-size:3.15rem;padding:.2rem .42rem;border:1.5px solid #b85c6e;border-radius:.55rem;background:#fbf1f2;color:#8d3242;font-size:clamp(1.05rem,5.15vw,1.3rem);font-weight:750;white-space:nowrap}
 #closed-badge[hidden]{display:none}
+#guest.fifty-guest[data-round-closed] :is(#name,#drink):disabled{color:#53665e;-webkit-text-fill-color:currentColor;opacity:.58;background:#f7faf8;border-color:#acbfb8;cursor:default}
 .pill{display:inline-block;border:1px solid #aac6bc;border-radius:99rem;padding:.05rem .58rem;margin-bottom:.55rem;font-size:.875rem;font-weight:700}
 .subtitle{color:#3f5850;margin-top:.45rem}.cutoff{color:#2b5146;margin-top:.4rem;font-weight:675;font-size:.95rem}
 .panel{padding:clamp(.82rem,3vw,1.35rem);background:#fff;border:1px solid #cbdad4;border-radius:1rem;margin-top:.85rem}
@@ -117,7 +122,7 @@ button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:
 @media(forced-colors:active){#guest.fifty-guest #name:focus{outline:2px solid Highlight;outline-offset:-2px}}
 </style></head>
 <body><main>
-<header><div class="title-row"><h1 id="heading">50嵐團訂登記</h1><span role="status"><span id="closed-badge" hidden>已結單</span></span></div><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p></header>
+<header class="order-header" id="order-header"><h1 id="heading">50嵐團訂登記</h1><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p><span class="round-state" role="status"><span id="closed-badge" hidden>已結單</span></span></header>
 <section id="guest" class="panel fifty-guest" aria-label="飲料登記">
 <form id="form" autocomplete="off">
 <div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-personal" type="button" role="tab" aria-selected="true" aria-controls="name-panel">暱稱(個人)</button><button id="nick-representative" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(代表)</button></div>
@@ -265,6 +270,11 @@ function render(){
   name.readOnly=!activeRound;
   name.disabled=orderClosed||sending;
   for(const id of ["personal","representative"])el("nick-"+id).disabled=orderClosed||sending;
+  const drinksLocked=orderClosed||sending||!activeRound;
+  el("drink").disabled=drinksLocked;
+  for(const tab of el("category-tabs").children)tab.disabled=drinksLocked;
+  el("guest").toggleAttribute("data-round-closed",orderClosed);
+  el("order-header").toggleAttribute("data-round-closed",orderClosed);
   el("closed-badge").hidden=!orderClosed;
  }
  const x=obj(),item=current();el("qty").textContent=qty;el("minus").disabled=qty<=1;el("plus").disabled=qty>=20;
