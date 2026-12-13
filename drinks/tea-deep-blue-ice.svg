@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="bg" x2="90%" y2="100%"><stop stop-color="#365F8C"/><stop offset="1" stop-color="#112747"/></linearGradient>
+<linearGradient id="glass" x2="100%" y2="85%"><stop stop-color="#FFFFFF" stop-opacity=".86"/><stop offset="1" stop-color="#FFFAEB" stop-opacity=".42"/></linearGradient>
+<linearGradient id="tea" x2="85%" y2="100%"><stop stop-color="#EECA8F" stop-opacity=".78"/><stop offset="1" stop-color="#C99358" stop-opacity=".80"/></linearGradient>
+<linearGradient id="ice" x2="70%" y2="100%"><stop stop-color="#FFFFFF" stop-opacity=".99"/><stop offset=".42" stop-color="#F8FCFF" stop-opacity=".87"/><stop offset="1" stop-color="#EAF7FC" stop-opacity=".52"/></linearGradient>
+<clipPath id="vessel"><path d="M76 92H180L167 201Q165 217 150 217H106Q91 217 89 201Z"/></clipPath>
+<path id="ice-unit" d="M2 6 19 2Q21 1 23 3L27 7 26 21Q26 24 23 25L7 28Q4 28 3 25L1 21Z"/>
+</defs>
+<rect width="256" height="256" fill="url(#bg)"/>
+<path d="M136 40V92" fill="none" stroke="#8A6248" stroke-width="7.5" stroke-linecap="round"/>
+<path d="M76 92H180L167 201Q165 217 150 217H106Q91 217 89 201Z" fill="url(#glass)"/>
+<g clip-path="url(#vessel)">
+<path d="M73 124C102 116 120 130 139 128Q160 126 184 116L188 224H68Z" fill="url(#tea)"/>
+<path d="M73 124C102 116 120 130 139 128Q160 126 184 116" fill="none" stroke="#A46E38" stroke-width="2.6" opacity=".58"/>
+<g stroke="#C9D9DF" stroke-opacity=".92" stroke-width="1.55" stroke-linejoin="round">
+<use href="#ice-unit" fill="url(#ice)" transform="translate(152 109) rotate(11 10 11) scale(.79)"/>
+<use href="#ice-unit" fill="url(#ice)" transform="translate(128 109) rotate(-8 10 11) scale(.87)"/>
+<use href="#ice-unit" fill="url(#ice)" transform="translate(84 110) rotate(-12 10 11) scale(.80)"/>
+<use href="#ice-unit" fill="url(#ice)" transform="translate(105 119) rotate(9 10 11) scale(.83)"/>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".95"><path d="m90 116 9-3m10 13 10-2m13-10 10-3m14 4 9-1"/></g>
+<path d="m86 108 10 80q2 11 7 15" fill="none" stroke="#FFFCF3" stroke-width="3.5" stroke-linecap="round" opacity=".82"/>
+</g>
+<path d="M76 92H180L167 201Q165 217 150 217H106Q91 217 89 201Z" fill="none" stroke="#90684B" stroke-width="3.6" stroke-linejoin="round"/>
+<rect x="69" y="84" width="118" height="16" rx="7" fill="#FFF6E6" fill-opacity=".82" stroke="#90684B" stroke-width="3.6"/>
+<path d="M83 89H171" stroke="#FFF8E8" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
