@@ -160,7 +160,7 @@ button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:
 <table id="registered-sheet" class="sheet" hidden><colgroup><col><col><col id="order-price-column" hidden></colgroup><thead><tr><th scope="col">暱稱</th><th scope="col">飲料</th><th scope="col" id="order-price-heading" hidden><button id="price-view" type="button" aria-label="依暱稱合計價格" aria-pressed="false"><span aria-hidden="true" class="price-switch">⇄</span><span id="price-label">單價</span></button></th></tr></thead><tbody id="registered-rows"></tbody></table>
 </section>
 <section id="tally" aria-labelledby="tally-title" hidden>
-<div class="panel"><h2 id="tally-title" tabindex="-1">匯總結果</h2>
+<div class="panel"><h2 id="tally-title" tabindex="-1">用匯總結果點飲料</h2>
 <table class="sheet" id="tally-sheet"><colgroup><col style="width:auto"><col><col></colgroup><thead><tr><th scope="col">飲料</th><th scope="col">杯數</th><th scope="col">價格</th></tr></thead><tbody id="tally-rows"></tbody></table></div>
 <div class="tally-foot"><button type="button" id="new-round" hidden>開新一團</button><p id="tally-total">總價 <strong></strong></p></div>
 </section>
@@ -401,7 +401,7 @@ function showTally(summary){
  for(const g of summary.groups){
   const row=document.createElement("tr"),name=document.createElement("td"),detail=document.createElement("small"),cups=document.createElement("td"),price=document.createElement("td");
   name.textContent=g.drink;detail.textContent=[g.size+"杯",g.sugar,g.ice].join("・");name.append(detail);
-  cups.textContent=g.qty+" 杯";price.textContent=currency(g.total);row.append(name,cups,price);frag.append(row);
+  const qtyStrong=document.createElement("strong");qtyStrong.textContent=g.qty+" 杯";cups.append(qtyStrong);price.textContent=currency(g.total);row.append(name,cups,price);frag.append(row);
  }
  el("tally-rows").replaceChildren(frag);el("tally-total").querySelector("strong").textContent=currency(summary.total);
  el("tally").hidden=false;
