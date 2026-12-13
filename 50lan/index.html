@@ -107,10 +107,13 @@ button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:
 #cancel-confirm{background:#8d3242;color:#fff;border-color:#8d3242}
 #guest.fifty-guest #name:focus{outline:none;background:#f7faf8;border-color:#367660;box-shadow:inset 0 0 0 1px #367660}
 #guest.fifty-guest #name:focus::placeholder{color:#526b61;opacity:1}
+/* The empty-field hint stays visible even when iOS gives the input focus at page load. */
+#guest.fifty-guest #name:enabled:placeholder-shown:focus{background:#FBF1F2;border-color:#E17B88;box-shadow:inset 0 0 0 1px #B95669}
+#guest.fifty-guest #name:enabled:placeholder-shown:focus::placeholder{color:#41101C;opacity:1}
 @media(forced-colors:active){#guest.fifty-guest #name:focus{outline:2px solid Highlight;outline-offset:-2px}}
 </style></head>
 <body><main>
-<header><h1 id="heading">50嵐團訂登記</h1><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p><p id="cutoff" class="cutoff" hidden></p><p class="menu-note" id="menu-note" hidden></p></header>
+<header><h1 id="heading">50嵐團訂登記</h1><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p></header>
 <section id="guest" class="panel fifty-guest" aria-label="飲料登記">
 <form id="form" autocomplete="off">
 <div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-personal" type="button" role="tab" aria-selected="true" aria-controls="name-panel">暱稱(個人)</button><button id="nick-representative" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(代表)</button></div>
@@ -393,13 +396,9 @@ function syncRound(data){
  }
  if(roundClosed){
   if(changed||switched||el("tally").hidden)showTally(data.summary);
-  el("cutoff").hidden=false;
-  el("cutoff").textContent="截單｜已結單";
   if(changed||switched)status("本次團訂已結單。",true);
  }else if(changed||switched){
   el("tally").hidden=true;
-  el("cutoff").hidden=pages&&!config.cutoff;
-  el("cutoff").textContent=config.cutoff?"截單｜"+new Intl.DateTimeFormat("zh-TW",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Taipei"}).format(new Date(config.cutoff)):"截單｜示範未設定";
   if(!switched)status("已恢復收單，原登記保留。",true);
  }
  roundControls();render();
@@ -464,8 +463,7 @@ function guest(){
   }
   target.append(new Option(drink.name+(drink.seasonal?"（季節限定）":""),drink.id));
  }
- if(config.sourceUrl){el("heading").textContent=config.title;el("lead").textContent="只做團訂登記，不向店家下單。";const link=document.createElement("a");link.href=config.sourceUrl;link.textContent=config.sourceLabel;el("menu-note").append(link,document.createTextNode("｜價格以門市公告為準。"));el("menu-note").hidden=false;}
- if(config.cutoff){el("cutoff").textContent="截單｜"+new Intl.DateTimeFormat("zh-TW",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Taipei"}).format(new Date(config.cutoff));}
+ if(config.sourceUrl){el("heading").textContent=config.title;el("lead").textContent="只做團訂登記，不向店家下單。";}
  el("drink").onchange=drinkChanged;el("form").addEventListener("change",render);
  if(isFifty){el("form").noValidate=true;el("name").addEventListener("input",e=>{rememberNickname(e.currentTarget.value);render();});}
  el("minus").onclick=()=>{qty=Math.max(1,qty-1);render();};el("plus").onclick=()=>{qty=Math.min(20,qty+1);render();};
@@ -511,7 +509,7 @@ function guest(){
  };
 }
 async function summary(){
- const sample=view==="/sample",roundSelect=el("archive-round");let chosenRound="";el("export").href=prefix+"/orders.csv";el("summary").hidden=false;el("cutoff").hidden=true;el("heading").textContent=sample?"主揪彙總範例":"主揪彙總";el("lead").textContent=sample?"這裡是示範資料，不是實際登記。":"只給主揪查看的同步統計。";el("sum-info").textContent="相同品項、杯型、甜度與冰量會合併計算。";el("export").hidden=sample;el("links").replaceChildren(Object.assign(document.createElement("a"),{href:prefix+"/",textContent:"回登記頁"}));
+ const sample=view==="/sample",roundSelect=el("archive-round");let chosenRound="";el("export").href=prefix+"/orders.csv";el("summary").hidden=false;el("heading").textContent=sample?"主揪彙總範例":"主揪彙總";el("lead").textContent=sample?"這裡是示範資料，不是實際登記。":"只給主揪查看的同步統計。";el("sum-info").textContent="相同品項、杯型、甜度與冰量會合併計算。";el("export").hidden=sample;el("links").replaceChildren(Object.assign(document.createElement("a"),{href:prefix+"/",textContent:"回登記頁"}));
  async function load(){el("sum-error").textContent="";try{const d=await req(sample?"/api/sample":"/api/summary"+(chosenRound?"?round="+encodeURIComponent(chosenRound):""));if(isFifty){el("archive-picker").hidden=d.rounds.length<2;roundSelect.replaceChildren(...d.rounds.map(r=>new Option(r.id===d.currentRound?"目前這一團":"第 "+r.id+" 團（已保存）",String(r.id))));roundSelect.value=String(d.round);el("export").href=prefix+"/orders.csv?round="+d.round;}el("order-count").textContent=d.orders;el("cups").textContent=d.cups;el("total").textContent=currency(d.total);el("groups").replaceChildren();if(!d.groups.length){const li=document.createElement("li");li.textContent="目前還沒有人登記。";el("groups").append(li);}for(const g of d.groups){const li=document.createElement("li"),label=document.createElement("span"),n=document.createElement("b");label.textContent=[g.drink,g.size,g.sugar,g.ice].join("・");n.textContent=g.qty+" 杯";li.append(label,n);el("groups").append(li);}}catch(e){el("sum-error").textContent=e.message||"暫時讀不到統計。";}}
  el("links").hidden=false;el("refresh").onclick=load;roundSelect.onchange=()=>{chosenRound=roundSelect.value;load();};await load();
 }
