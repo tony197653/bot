@@ -1,0 +1,539 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>可不可團訂登記</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif;color:#172a39;background:#ecf1f6;line-height:1.6;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}main{max-width:39rem;margin:auto;padding:1.2rem clamp(.8rem,4vw,1.65rem) 2.5rem}
+header{padding:1.1rem clamp(.85rem,4vw,1.45rem);border:1px solid #cbd3da;border-radius:1.05rem;background:linear-gradient(135deg,#e3eaef,#f7f9fa)}
+h1,h2,p{margin:0}h1{font-size:clamp(1.85rem,7vw,2.55rem);line-height:1.2;letter-spacing:.02em}h2{font-size:1.22rem;margin-bottom:.5rem}
+.order-header[data-round-closed]{display:grid;grid-template-columns:minmax(0,max-content) minmax(max-content,1fr);grid-template-areas:"title state" "lead state";align-items:baseline}
+.order-header h1{grid-area:title}
+.order-header .subtitle{grid-area:lead}
+.order-header[data-round-closed] h1{font-size:clamp(1.4rem,7.5vw,2.55rem)}
+.order-header[data-round-closed] .subtitle{font-size:clamp(.82rem,4.05vw,1rem)}
+.order-header .round-state{grid-area:state;align-self:center;display:grid;justify-items:center;padding-inline:.25rem}
+#closed-badge{display:grid;place-items:center;min-block-size:3.15rem;padding-block:.2rem;padding-inline:.4rem;border:1.5px solid #b85c6e;border-radius:.55rem;background:#fbf1f2;color:#8d3242;font-size:clamp(1.125rem,6vw,1.5rem);font-weight:750;text-align:center;white-space:nowrap}
+#closed-badge[hidden]{display:none}
+#guest.fifty-guest[data-round-closed] :is(#name,#drink):disabled{color:#525e67;-webkit-text-fill-color:currentColor;opacity:.58;background:#f7f9fa;border-color:#abb7c0;cursor:default}
+.pill{display:inline-block;border:1px solid #a9b9c7;border-radius:99rem;padding:.05rem .58rem;margin-bottom:.55rem;font-size:.875rem;font-weight:700}
+.subtitle{color:#3e4d59;margin-top:.45rem}.cutoff{color:#2a4052;margin-top:.4rem;font-weight:675;font-size:.95rem}
+.panel{padding:clamp(.82rem,3vw,1.35rem);background:#fff;border:1px solid #cbd3da;border-radius:1rem;margin-top:.85rem}
+fieldset{min-width:0;margin:0;padding:0;border:0;margin-top:.85rem}legend,label[for]{font-weight:700;margin-bottom:.28rem}label[for]{display:block}
+input[type=text],select{font:inherit;color:inherit;width:100%;min-height:46px;border:1px solid #abb7c0;border-radius:.55rem;background:#f7f9fa;padding:.48rem .6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.38rem}.chip{position:relative;cursor:pointer}.chip input{position:absolute;opacity:0;width:1px;height:1px;left:.5rem;top:1rem}
+.chip span{display:block;padding:.38rem .62rem;border:1px solid #acb8c2;border-radius:.55rem;min-height:44px;color:#2c4152}
+.chip input:checked+span{background:#244763;color:#fff;border-color:#244763;font-weight:650}
+:focus-visible,.chip input:focus-visible+span{outline:3px solid #2a608d;outline-offset:2px}
+.qty{display:flex;align-items:center;gap:.5rem;margin:.85rem 0;flex-wrap:wrap}.qty strong{margin-right:auto}.qty output{font-size:1.17rem;min-width:2.4ch;text-align:center;font-variant-numeric:tabular-nums}
+button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:center;align-items:center;min-height:44px;background:#fff;color:#214059;border:1px solid #adb5bb;border-radius:.62rem;padding:.45rem .65rem;cursor:pointer;text-decoration:none}
+.qty button{min-width:44px}button:disabled{cursor:default;opacity:.64}.primary{color:#fff;background:#244763;border-color:#244763}.send{margin-top:.65rem;width:100%;min-height:48px}
+.receipt{padding:.65rem .75rem;background:#edf3f8;border-left:3px solid #6a869c;border-radius:.55rem;overflow-wrap:anywhere}.receipt strong{display:block}
+.receipt p{color:#354756}.msg{margin-top:.45rem;color:#7b342c}.msg.ok{color:#244763}.msg:empty{display:none}
+.links{margin-top:.9rem;display:flex;gap:.75rem;flex-wrap:wrap}.links a,a{color:#22415b;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem;text-align:center;margin:.65rem 0}.metrics div{background:#e7edf1;border-radius:.5rem;padding:.5rem .18rem}.metrics strong{display:block;font-size:1.22rem}.metrics span{font-size:.9rem}
+.groups{list-style:none;padding:0;margin:0}.groups li{padding:.55rem 0;border-top:1px solid #d8dfe4;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem}.groups small{color:#3d4d5a}.groups b{font-variant-numeric:tabular-nums}[hidden]{display:none!important}
+.hint{color:#3e4d59;margin-top:.24rem;font-size:.9rem}
+.sheet{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+.sheet col:first-child{width:27%}
+.sheet th,.sheet td{padding:.5rem .6rem;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.sheet th{background:#e7edf1}
+.sheet td{border-bottom:1px solid #d8dfe4}
+.sheet td small{display:block;color:#3e4d59;font-size:.875rem}
+#registered-state{color:#3e4d59}#registered-state:empty{display:none}
+.nick-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:0 0 .6rem}
+.nick-tabs button{min-width:0;white-space:nowrap;font-size:clamp(.92rem,3.8vw,1rem)}
+.nick-tabs button[aria-selected=true]{background:#244763;border-color:#244763;color:#fff}
+.order-confirm:not([hidden]){margin-top:.7rem}.menu-note{margin-top:.42rem;font-size:.9rem;color:#3e4d59}
+.category-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.24rem;margin-bottom:.42rem}
+.category-tabs button{min-width:0;padding:.35rem .14rem;white-space:nowrap;font-size:clamp(.82rem,3.7vw,.98rem)}
+.category-tabs button[aria-selected=true]{background:#244763;border-color:#244763;color:#fff}
+.fixed-specs #size{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fixed-specs #size .chip span{display:grid;place-items:center;white-space:nowrap;padding-inline:.15rem}
+.fixed-specs #size .chip input:disabled+span,.fixed-specs #sugar .chip input:disabled+span{opacity:.55;cursor:not-allowed}
+.ice-rows{display:grid;gap:.38rem}.ice-row{display:grid;gap:.38rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ice-row:nth-child(2){grid-template-columns:repeat(3,minmax(0,1fr))}
+.ice-row .chip span{display:grid;place-items:center;padding:.3rem .16rem;white-space:nowrap}
+.ice-rows .chip input:disabled+span{opacity:.55;cursor:not-allowed}
+.sheet.priced col:first-child{width:20%}
+.sheet.priced col:last-child{width:27%}
+.sheet.priced th:last-child,.sheet.priced td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:360px){.sheet.priced th,.sheet.priced td{padding-inline:.25rem}}
+.registered-head{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+#registered .registered-head.fifty-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0}
+.fifty-head h2{white-space:nowrap}
+.registered-head h2{margin:0}
+#close-order{white-space:nowrap}
+.fifty-head #close-order{grid-column:2;inline-size:clamp(7rem,39vw,9rem);font-size:1.0625rem}
+#tally-sheet col:nth-child(2){width:19%}
+#tally-sheet col:nth-child(3){width:29%}
+#tally-sheet th:nth-child(n+2),#tally-sheet td:nth-child(n+2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tally-foot{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin:.45rem .25rem 0}
+#tally-total{margin-left:auto;text-align:right;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+#new-round{font-size:1.075em;color:#8e5355;background:transparent;border-color:transparent;padding-inline:.15rem;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap}
+#round-dialog,#cancel-dialog{max-width:min(26rem,calc(100% - 2rem));width:100%;border:1px solid #c6d1da;border-radius:1rem;padding:1.1rem;color:#16232e;background:white}
+#round-dialog::backdrop,#cancel-dialog::backdrop{background:#15232f73}
+.dialog-actions{margin-top:.9rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#archive-picker{margin:.6rem 0}
+@media(max-width:360px){#tally-sheet th,#tally-sheet td{padding-inline:.35rem}}
+#registered-sheet.priced{margin-block-start:.5rem}
+#order-price-heading{padding-block:0;vertical-align:middle}
+#price-view{border:2px solid #7893a9;background:#f9fbfd;color:#183b58;padding:.2rem .38rem;gap:.19em;border-radius:.5rem;white-space:nowrap}
+#price-view[aria-pressed=true]{border-color:#244763;background:#244763;color:#fff}
+.price-switch{color:inherit;font-size:.82em}
+@media(max-width:360px){#price-view{padding-inline:.25rem}}
+.person-drink+.person-drink{margin-top:.4rem}
+@media(max-width:360px){#registered-sheet.by-person .amount-copy{font-size:.9em}}
+/* 50 嵐：兩個主輸入欄對齊；提示色只在可填的空白暱稱欄出現。 */
+#guest.fifty-guest #name,#guest.fifty-guest #drink{block-size:3.375rem;min-block-size:54px}
+#guest.fifty-guest #name:enabled:placeholder-shown:not(:focus){background:#fbf1f2;border-color:#e17b88}
+#guest.fifty-guest #name:enabled:placeholder-shown:not(:focus)::placeholder{color:#41101c;opacity:1}
+#guest.fifty-guest #drink:enabled:invalid{background:#fbf1f2;border-color:#e17b88;color:#41101c}
+#guest.fifty-guest #drink option{color:#172a39}
+#guest.fifty-guest .nick-tabs button[aria-selected=true],
+#guest.fifty-guest .category-tabs button[aria-selected=true],
+#guest.fifty-guest .chip input:checked+span{background:#dce8f2;border-color:#6d8da8;color:#1f3f59;font-weight:750}
+#guest.fifty-guest .nick-tabs button{font-size:1.0625rem}
+#guest.fifty-guest #send{font-size:1.25rem;min-height:52px}
+#guest.fifty-guest #send:disabled,#guest.fifty-guest #send[data-incomplete]{background:#dce8f2;color:#1f3f59;border-color:#6d8da8;opacity:1}
+#guest.fifty-guest #preview[data-reminder]{color:#7c2940;font-weight:650}
+#registered-title{scroll-margin-block-start:.8rem}
+#registered-sheet .drink-price-cell{text-align:left;white-space:normal;font-weight:400}
+.registered-drink-line{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start;gap:.25rem}
+.registered-drink-line+.registered-drink-line{margin-top:.4rem}
+#registered-sheet.priced .just-registered{background:linear-gradient(#fff6cf,#fff6cf) right center / 100% 100% no-repeat;animation:recent-order-wipe .42s ease-in calc(3s - var(--recent-age,0ms)) forwards}
+@keyframes recent-order-wipe{from{background-size:100% 100%}to{background-size:0% 100%}}
+@media(prefers-reduced-motion:reduce){#registered-sheet.priced .just-registered{animation-duration:0s}}
+.registered-amount{display:flex;align-items:flex-start;justify-content:flex-end;gap:.14rem;text-align:right;white-space:nowrap}
+.registered-amount .amount-copy{min-width:max-content}
+#registered-sheet.by-person .amount-copy{font-weight:700}
+.registered-amount .amount-copy.spacer{visibility:hidden}
+.cancel-drink{min-width:44px;min-height:44px;align-items:flex-start;padding:.12rem .13rem 0;background:transparent;border-color:transparent;color:#8d3242;text-decoration:underline;white-space:nowrap;font-weight:650;font-size:.875rem}
+#guest.fifty-guest :is(button,select,.chip,.chip input,.chip span){-webkit-tap-highlight-color:transparent}
+#guest.fifty-guest :is(button,select):focus-visible,
+#guest.fifty-guest .chip input:focus-visible+span{outline:none;box-shadow:inset 0 0 0 2px #305f85}
+#guest.fifty-guest :is(button,select):enabled:active,
+#guest.fifty-guest .chip:active input:enabled+span{box-shadow:inset 0 0 0 2px #305f85,inset 0 0 0 999px #26537815}
+#cancel-confirm{background:#8d3242;color:#fff;border-color:#8d3242}
+#guest.fifty-guest #name:focus{outline:none;background:#f7f9fa;border-color:#345978;box-shadow:inset 0 0 0 1px #345978}
+#guest.fifty-guest #name:focus::placeholder{color:#51606c;opacity:1}
+/* The empty-field hint stays visible even when iOS gives the input focus at page load. */
+#guest.fifty-guest #name:enabled:placeholder-shown:focus{background:#fbf1f2;border-color:#e17b88;box-shadow:inset 0 0 0 1px #b95669}
+#guest.fifty-guest #name:enabled:placeholder-shown:focus::placeholder{color:#41101c;opacity:1}
+@media(forced-colors:active){#guest.fifty-guest #name:focus{outline:2px solid Highlight;outline-offset:-2px}}
+</style></head>
+<body><main>
+<header class="order-header" id="order-header"><h1 id="heading">可不可團訂登記</h1><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p><span class="round-state" role="status"><span id="closed-badge" hidden>已結單</span></span></header>
+<section id="guest" class="panel fifty-guest" aria-label="飲料登記">
+<form id="form" autocomplete="off">
+<div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-personal" type="button" role="tab" aria-selected="true" aria-controls="name-panel">暱稱(個人)</button><button id="nick-representative" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(代表)</button></div>
+<div id="name-panel" role="tabpanel" aria-labelledby="nick-personal"><input type="text" id="name" readonly autofocus data-start-focus aria-label="暱稱" maxlength="20" placeholder="輸入暱稱" aria-describedby="name-hint" required><p id="name-hint" class="hint">暱稱會顯示在下方，請勿填真名。</p></div>
+<fieldset><legend id="generic-drink-label"><label for="drink">飲料</label></legend>
+<div class="category-tabs" id="category-tabs" role="tablist" aria-label="飲料分類" hidden></div>
+<div id="drink-panel"><select id="drink" aria-label="飲料" required><option value="">請選擇飲料</option></select></div>
+</fieldset>
+<fieldset id="size-group" hidden><legend>杯型</legend><div class="chips" id="size"></div></fieldset>
+<fieldset id="sugar-group" hidden><legend>甜度</legend><div class="chips" id="sugar"></div></fieldset>
+<fieldset id="ice-group" hidden><legend>冰量</legend><div class="chips" id="ice"></div></fieldset>
+<div class="qty"><strong>杯數</strong><button id="minus" type="button" aria-label="減少一杯">−</button><output id="qty" aria-live="polite">1</output><button id="plus" type="button" aria-label="增加一杯">＋</button></div>
+<div class="receipt"><strong>送出前確認</strong><p id="preview" aria-live="polite">選好飲料和規格後，這裡會顯示小計。</p></div>
+<button id="send" disabled class="primary send" type="submit">送出登記</button>
+</form>
+<div id="done" class="receipt order-confirm" hidden><strong>已登記</strong><p id="order-result"></p></div>
+<p id="message" class="msg" role="status"></p>
+</section>
+<section id="summary" class="panel" hidden>
+<h2>彙總明細</h2><p id="sum-info" class="subtitle"></p>
+<label id="archive-picker" hidden>團訂紀錄<select id="archive-round"></select></label>
+<div class="metrics"><div><strong id="order-count">…</strong><span>筆數</span></div><div><strong id="cups">…</strong><span>總杯數</span></div><div><strong id="total">…</strong><span>總金額</span></div></div>
+<ul id="groups" class="groups"></ul>
+<div class="links"><button id="refresh" type="button">重整統計</button><a href="/orders.csv" class="button" id="export">下載 CSV</a></div>
+<p id="sum-error" class="msg" role="status"></p>
+</section>
+<section id="registered" class="panel" aria-labelledby="registered-title" hidden>
+<div class="registered-head"><h2 id="registered-title" tabindex="-1">已登記</h2><button id="close-order" type="button" class="primary" hidden disabled>結單並匯總</button></div>
+<p id="close-state" class="msg" role="status"></p>
+<p id="registered-state" role="status">讀取登記中…</p>
+<table id="registered-sheet" class="sheet" hidden><colgroup><col><col><col id="order-price-column" hidden></colgroup><thead><tr><th scope="col">暱稱</th><th scope="col">飲料</th><th scope="col" id="order-price-heading" hidden><button id="price-view" type="button" aria-label="依暱稱合計價格" aria-pressed="false"><span aria-hidden="true" class="price-switch">⇄</span><span id="price-label">單價</span></button></th></tr></thead><tbody id="registered-rows"></tbody></table>
+</section>
+<section id="tally" aria-labelledby="tally-title" hidden>
+<div class="panel"><h2 id="tally-title" tabindex="-1">匯總結果</h2>
+<table class="sheet" id="tally-sheet"><colgroup><col style="width:auto"><col><col></colgroup><thead><tr><th scope="col">飲料</th><th scope="col">杯數</th><th scope="col">價格</th></tr></thead><tbody id="tally-rows"></tbody></table></div>
+<div class="tally-foot"><button type="button" id="new-round" hidden>開新一團</button><p id="tally-total">總價 <strong></strong></p></div>
+</section>
+<dialog id="round-dialog" aria-labelledby="round-dialog-title">
+<form method="dialog"><h2 id="round-dialog-title">開新一團？</h2><p>這團會保存，新一團從空白開始。</p>
+<div class="dialog-actions"><button value="cancel" autofocus>先不要</button><button value="start" class="primary">確認開新團</button></div></form>
+</dialog>
+<dialog id="cancel-dialog" aria-labelledby="cancel-title" aria-describedby="cancel-detail">
+<form method="dialog"><h2 id="cancel-title">刪除這筆登記？</h2><p id="cancel-detail"></p>
+<div class="dialog-actions"><button value="keep" autofocus>保留</button><button id="cancel-confirm" value="remove">確認刪除</button></div></form>
+</dialog>
+<footer id="links" class="links" hidden></footer>
+</main>
+<script type="application/json" id="menu">{"title":"可不可團訂登記","brand":"可不可","prefix":"/kebuke","cutoff":null,"sourceLabel":"可不可官網北部菜單（新竹）","sourceUrl":"https://kebuke.com/menu/","menuNote":"新竹一般門市；不含商場特規，季節品供應依門市。","items":[{"id":"kebuke-01","category":"好茶","name":"熟成紅茶","prices":{"M":35,"L":40},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-02","category":"好茶","name":"麗春紅茶","prices":{"M":35,"L":40},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-03","category":"好茶","name":"春芽綠茶","prices":{"M":35,"L":40},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-04","category":"好茶","name":"胭脂紅茶","prices":{"M":45,"L":50},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-05","category":"好茶","name":"茶花輕焙烏龍","prices":{"M":45,"L":50},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-06","category":"好茶","name":"半熟烏龍","prices":{"M":35,"L":40},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-07","category":"冬瓜","name":"雪花冷露","prices":{"M":35,"L":40},"sugar":["原飲甜度","綠茶減糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-08","category":"冬瓜","name":"熟成冷露","prices":{"M":40,"L":45},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-09","category":"冬瓜","name":"春芽冷露","prices":{"M":40,"L":45},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-10","category":"冬瓜","name":"胭脂冷露","prices":{"M":45,"L":50},"sugar":["冬瓜原甜","減糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-11","category":"冬瓜","name":"檸檬冷露","prices":{"M":50,"L":60},"sugar":["冬瓜原甜","減糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-12","category":"冬瓜","name":"半熟烏龍冷露","prices":{"M":40,"L":45},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-13","category":"手作","name":"熟檸紅茶","prices":{"M":45,"L":55},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-14","category":"手作","name":"春檸綠茶","prices":{"M":45,"L":55},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-15","category":"手作","name":"春梅冰茶","prices":{"M":50,"L":60},"sugar":["冬瓜原甜","減糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-16","category":"手作","name":"金蜜熟成","prices":{"M":53,"L":63},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-17","category":"手作","name":"金蜜檸檬","prices":{"M":53,"L":63},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-18","category":"手作","name":"金蜜烏龍","prices":{"M":53,"L":63},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-19","category":"手作","name":"胭脂多多","prices":{"M":50,"L":60},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰"]},{"id":"kebuke-20","category":"手作","name":"茶花烏龍梅","prices":{"M":50,"L":60},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-21","category":"手作","name":"茶花烏龍多多","prices":{"M":50,"L":60},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰"]},{"id":"kebuke-22","category":"手作","name":"蘋果麗春","prices":{"M":59,"L":69},"sugar":["一分糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-23","category":"手作","name":"蘋果春芽","prices":{"M":59,"L":69},"sugar":["一分糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-24","category":"手作","name":"蘋果茶花烏龍","prices":{"M":65,"L":75},"sugar":["一分糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-25","category":"奶茶","name":"熟成歐蕾","prices":{"M":55,"L":65},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-26","category":"奶茶","name":"冷露歐蕾","prices":{"M":55,"L":65},"sugar":["原飲甜度","綠茶減糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-27","category":"奶茶","name":"金蜜歐蕾","prices":{"M":60,"L":70},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-28","category":"奶茶","name":"胭脂歐蕾","prices":{"M":59,"L":69},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-29","category":"奶茶","name":"白玉歐蕾","prices":{"M":60,"L":70},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-30","category":"奶茶","name":"半熟烏龍歐蕾","prices":{"M":59,"L":69},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-31","category":"奶茶","name":"熟成奶茶","prices":{"M":45,"L":55},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-32","category":"奶茶","name":"春芽奶茶","prices":{"M":45,"L":55},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-33","category":"奶茶","name":"胭脂奶茶","prices":{"M":50,"L":60},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-34","category":"奶茶","name":"白玉奶茶","prices":{"M":50,"L":60},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-35","category":"奶茶","name":"茶花烏龍厚乳","prices":{"M":59,"L":69},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-36","category":"奶茶","name":"蘋果春芽厚乳","prices":{"M":69},"sugar":["一分糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-37","category":"奶茶","name":"半熟烏龍厚乳","prices":{"M":59,"L":69},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"]},{"id":"kebuke-38","category":"季節","name":"極上焙茶烏龍奶","prices":{"M":55,"L":70},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"],"seasonal":true},{"id":"kebuke-39","category":"季節","name":"白玉紅豆烏龍歐蕾","prices":{"M":70,"L":85},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"],"seasonal":true},{"id":"kebuke-40","category":"季節","name":"黑葉荔枝烏龍","prices":{"M":55,"L":65},"sugar":["無糖","微糖","半糖","少糖","全糖"],"ice":["去冰","微冰","少冰","全冰","完全去冰","溫","熱"],"seasonal":true}],"apiOrigin":"https://drink-rounds-two.warmjoy21.chatgpt.site"}</script>
+<script>
+"use strict";
+const config=JSON.parse(document.getElementById("menu").textContent), el=id=>document.getElementById(id), currency=n=>"NT$"+n, prefix=config.prefix||"", pages=Boolean(config.apiOrigin), view=pages?"/":location.pathname.slice(prefix.length)||"/";
+let qty=1, rid=crypto.randomUUID(), sending=false, mode="personal";
+const names={personal:"",representative:""}, isFifty=prefix==="/kebuke";
+const nicknameMemory="bot:kebuke:last-nickname";
+function rememberedNickname(){
+ if(!pages||!isFifty)return "";
+ try{return (localStorage.getItem(nicknameMemory)??"").slice(0,20);}catch{return "";}
+}
+function rememberNickname(value){
+ if(!pages||!isFifty)return;
+ try{if(value.trim())localStorage.setItem(nicknameMemory,value.trim());else localStorage.removeItem(nicknameMemory);}catch{}
+}
+const makeCancelKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");
+const localCancelKeys=new Map();
+let nextCancelKey=isFifty?makeCancelKey():null, cancelling=false, pendingCancel=null;
+const cancelStorage=id=>"kebuke-cancel:"+id;
+function ownCancelKey(id){
+ if(localCancelKeys.has(id))return localCancelKeys.get(id);
+ try{return localStorage.getItem(cancelStorage(id));}catch{return null;}
+}
+function rememberCancelKey(id,key){
+ localCancelKeys.set(id,key);
+ try{localStorage.setItem(cancelStorage(id),key);}catch{}
+}
+function forgetCancelKey(id){
+ localCancelKeys.delete(id);
+ try{localStorage.removeItem(cancelStorage(id));}catch{}
+}
+const iceRows=[["去冰","微冰","少冰","全冰"],["完全去冰","溫","熱"]];
+let category="", activeRound=null, roundClosed=false, closing=false, mayClose=false, rowCount=0, confirmRound=null;
+let showMissing=false;
+const fields=["size","sugar","ice"], choice=key=>document.querySelector('input[name="'+key+'"]:checked')?.value,
+obj=()=>({id:rid,name:el("name").value.trim(),drink:el("drink").value,qty,size:choice("size"),sugar:choice("sugar"),ice:choice("ice"),displayNickname:true,...(isFifty?{round:activeRound}:{})}),
+caption=x=>x.drink+"・"+x.size+"・"+x.sugar+"・"+x.ice+" × "+x.qty+" 杯｜"+currency(x.total);
+const current=()=>config.items.find(x=>x.id===el("drink").value);
+const closed=()=>roundClosed||Boolean(config.cutoff&&Date.now()>=Date.parse(config.cutoff));
+async function req(url,payload){const r=await fetch((config.apiOrigin||"")+prefix+url,{cache:"no-store",credentials:pages?"omit":"same-origin",...(payload?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||"暫時無法讀取，請重試。");return d;}
+function options(key,values,{preferred,rows,preview=false}={}){
+ const target=el(key);target.replaceChildren();el(key+"-group").hidden=!values.length;
+ target.classList.toggle("ice-rows",Boolean(rows&&values.length));
+ const available=new Map(values);
+ function chip(value,label,enabled){
+  const l=document.createElement("label"),inp=document.createElement("input"),text=document.createElement("span");
+  l.className="chip";inp.type="radio";inp.name=key;inp.value=value;inp.required=true;
+  inp.disabled=preview||!enabled;if(inp.disabled)inp.dataset.unavailable="true";
+  inp.checked=enabled&&(preferred!==undefined?value===preferred:values.length===1);
+  text.textContent=label;l.append(inp,text);return l;
+ }
+ if(rows&&values.length){for(const line of rows){const group=document.createElement("div");group.className="ice-row";for(const item of line){group.append(chip(item,item,available.has(item)));}target.append(group);}}
+ else for(const [value,label] of values)target.append(chip(value,label,true));
+}
+function drinkChanged(){
+ const item=current();
+ if(isFifty){
+  const preview=!item;
+  const sizes=item?Object.entries(item.prices).map(([k,v])=>[k,k+"杯 "+currency(v)]):[["M","M杯"],["L","L杯"]];
+  const sugars=item?.sugar??["無糖","微糖","半糖","少糖","全糖"];
+  const ice=item?.ice??iceRows.flat();
+  options("size",sizes,{preferred:Object.hasOwn(item?.prices??{L:0},"L")?"L":undefined,preview});
+  options("sugar",sugars.map(x=>[x,x]),{preferred:sugars.includes("無糖")?"無糖":undefined,preview});
+  const rows=ice.some(x=>!iceRows.flat().includes(x))?[ice]:iceRows;
+  options("ice",ice.map(x=>[x,x]),{preferred:ice.includes("去冰")?"去冰":undefined,rows,preview});
+ }else{
+  options("size",item?Object.entries(item.prices).map(([k,v])=>[k,k+" "+currency(v)]):[]);
+  options("sugar",item?item.sugar.map(x=>[x,x]):[]);
+  options("ice",item?item.ice.map(x=>[x,x]):[]);
+ }
+ render();
+}
+function setupCategories(){
+ const groups=[...new Set(config.items.map(x=>x.category))],tabs=el("category-tabs"),select=el("drink"),panel=el("drink-panel");
+ function show(next,focus=false){
+  category=next;
+  for(const button of tabs.children){
+   const active=button.dataset.category===category;button.setAttribute("aria-selected",String(active));button.tabIndex=active?0:-1;
+   if(active){panel.setAttribute("aria-labelledby",button.id);if(focus)button.focus();}
+  }
+  select.replaceChildren(new Option("請選擇飲料",""));
+  for(const drink of config.items.filter(x=>x.category===category))select.add(new Option(drink.name+(drink.seasonal?"（季節限定）":""),drink.id));
+  drinkChanged();
+ }
+ groups.forEach((g,i)=>{
+  const b=document.createElement("button");b.type="button";b.id="category-tab-"+i;b.role="tab";b.dataset.category=g;
+  b.setAttribute("aria-controls","drink-panel");b.textContent=g==="冰淇淋及冷飲"?"找冰飲":g;
+  b.onclick=()=>{if(!sending&&g!==category)show(g);};
+  b.onkeydown=e=>{const j={Home:0,End:groups.length-1,ArrowRight:(i+1)%groups.length,ArrowLeft:(i+groups.length-1)%groups.length}[e.key];if(j===undefined||sending)return;e.preventDefault();show(groups[j],true);};
+  tabs.append(b);
+ });
+ el("generic-drink-label").hidden=true;tabs.hidden=false;panel.setAttribute("role","tabpanel");show(groups[0]);
+ el("registered-sheet").classList.add("priced");el("order-price-column").hidden=false;el("order-price-heading").hidden=false;
+}
+function render(){
+ const orderClosed=closed();
+ if(isFifty){
+  const name=el("name");
+  name.readOnly=!activeRound;
+  name.disabled=orderClosed||sending;
+  for(const id of ["personal","representative"])el("nick-"+id).disabled=orderClosed||sending;
+  const drinksLocked=orderClosed||sending||!activeRound;
+  el("drink").disabled=drinksLocked;
+  for(const tab of el("category-tabs").children)tab.disabled=drinksLocked;
+  el("guest").toggleAttribute("data-round-closed",orderClosed);
+  el("order-header").toggleAttribute("data-round-closed",orderClosed);
+  el("closed-badge").hidden=!orderClosed;
+ }
+ const x=obj(),item=current();el("qty").textContent=qty;el("minus").disabled=qty<=1;el("plus").disabled=qty>=20;
+ const missing=isFifty?missingFields(x,item):[];
+ const send=el("send"),preview=el("preview");
+ send.disabled=orderClosed||sending||(isFifty&&!activeRound);
+ send.toggleAttribute("data-incomplete",isFifty&&missing.length>0);
+ if(!missing.length||send.disabled)showMissing=false;
+ preview.toggleAttribute("data-reminder",showMissing);
+ preview.textContent=showMissing?"請補齊："+missing.join("、")+"。":item&&(isFifty?specsReady(x,item):fields.every(k=>x[k]))?caption({...x,drink:item.name,total:qty*item.prices[x.size]}):(isFifty?"選好飲料與規格後顯示小計。":"選好飲料和規格後，這裡會顯示小計。");
+}
+function specsReady(x,item){return Object.hasOwn(item.prices,x.size)&&item.sugar.includes(x.sugar)&&item.ice.includes(x.ice);}
+function missingFields(x,item){
+ const missing=x.name?[]:["暱稱"];
+ if(!item)missing.push("飲料");
+ else{
+  if(!Object.hasOwn(item.prices,x.size))missing.push("杯型");
+  if(!item.sugar.includes(x.sugar))missing.push("甜度");
+  if(!item.ice.includes(x.ice))missing.push("冰量");
+ }
+ return missing;
+}
+function resetOrder(address=""){showMissing=false;el("form").reset();el("name").value=address;qty=1;rid=crypto.randomUUID();if(isFifty)nextCancelKey=makeCancelKey();drinkChanged();}
+function setMode(next,moveFocus=false){
+ if(sending||mode===next)return;
+ names[mode]=el("name").value;mode=next;el("name").value=names[mode];
+ for(const id of ["personal","representative"]){const b=el("nick-"+id);b.setAttribute("aria-selected",String(id===mode));b.tabIndex=id===mode?0:-1;if(id===mode&&moveFocus)b.focus();}
+ el("name-panel").setAttribute("aria-labelledby","nick-"+mode);
+ if(isFifty)render();
+}
+function initTabs(){
+ const order=isFifty?["representative","personal"]:["personal","representative"];
+ if(isFifty)el("nick-personal").before(el("nick-representative"));
+ for(const id of order){
+  const b=el("nick-"+id);b.onclick=()=>setMode(id);
+  b.onkeydown=e=>{let next;if(e.key==="Home")next=order[0];else if(e.key==="End")next=order[1];else if(e.key==="ArrowLeft"||e.key==="ArrowRight")next=id==="personal"?"representative":"personal";else return;e.preventDefault();setMode(next,true);};
+ }
+}
+function status(s,ok=false){el("message").textContent=s;el("message").className=ok?"msg ok":"msg";}
+function lockInputs(lock){el("form").querySelectorAll("input,select,[role=tab]").forEach(x=>x.disabled=lock||x.dataset.unavailable==="true");}
+let listRequest=0, listSignature="", registeredRows=[], byPerson=false, recentOrderId=null, recentOrderTimer, recentOrderSince=null;
+function clearRecentOrder(){
+ recentOrderId=null;recentOrderSince=null;clearTimeout(recentOrderTimer);
+ el("registered-rows").querySelectorAll(".just-registered").forEach(e=>e.classList.remove("just-registered"));
+}
+function highlightRecentOrder(target){
+ const now=performance.now();
+ if(recentOrderSince===null){
+  recentOrderSince=now;
+  recentOrderTimer=setTimeout(clearRecentOrder,3450);
+ }
+ target.style.setProperty("--recent-age",`${now-recentOrderSince}ms`);
+ target.classList.add("just-registered");
+}
+function renderRegisteredRows(){
+ const grouped=new Map();
+ if(byPerson){
+  for(const row of registeredRows){
+   if(!grouped.has(row.name))grouped.set(row.name,[]);
+   grouped.get(row.name).push(row);
+  }
+ }
+ const batches=byPerson?grouped.values():registeredRows.map(r=>[r]);
+ const frag=document.createDocumentFragment();
+ for(const rows of batches){
+  const first=rows[0],tr=document.createElement("tr"),name=document.createElement("td"),drink=document.createElement("td");
+  name.textContent=first.name;
+  if(isFifty){drink.colSpan=2;drink.className="drink-price-cell";}
+  const known=isFifty&&rows.every(row=>Number.isFinite(row.unit));
+  const total=known?currency(rows.reduce((sum,row)=>sum+row.unit*row.qty,0)):"—";
+  for(const [index,row] of rows.entries()){
+   const line=document.createElement("div"),content=document.createElement("div"),detail=document.createElement("small");
+   line.className=isFifty?"registered-drink-line":"person-drink";
+   if(isFifty&&recentOrderId&&row.id===recentOrderId)highlightRecentOrder(byPerson?line:tr);
+   content.textContent=row.drink+" × "+row.qty+" 杯";
+   detail.textContent=[row.size,row.sugar,row.ice].join("・");
+   if(isFifty){content.append(detail);line.append(content);}else{line.textContent=content.textContent;line.append(detail);}
+   if(isFifty){
+    const amount=document.createElement("div"),copy=document.createElement("div");amount.className="registered-amount";copy.className="amount-copy";
+    if(!closed()&&activeRound&&row.id&&ownCancelKey(row.id)){
+     const remove=document.createElement("button");remove.type="button";remove.className="cancel-drink";remove.textContent="刪除";
+     remove.setAttribute("aria-label","刪除 "+row.drink+" × "+row.qty+" 杯");remove.onclick=()=>openCancel(row);amount.append(remove);
+    }
+    copy.textContent=total;
+    if(index>0){copy.classList.add("spacer");copy.setAttribute("aria-hidden","true");}
+    if(!byPerson&&first.qty>1&&known){const each=document.createElement("small");each.textContent=currency(first.unit)+"/杯";copy.append(each);}
+    amount.append(copy);line.append(amount);
+   }
+   drink.append(line);
+  }
+  tr.append(name,drink);
+  frag.append(tr);
+ }
+ el("registered-rows").replaceChildren(frag);
+}
+function openCancel(row){
+ const dialog=el("cancel-dialog"),key=ownCancelKey(row.id);
+ if(!key||closed()||cancelling||dialog.open||!activeRound)return;
+ pendingCancel={id:row.id,key,round:activeRound};
+ el("cancel-detail").textContent=row.drink+" × "+row.qty+" 杯（"+[row.size,row.sugar,row.ice].join("・")+"）";
+ dialog.returnValue="";dialog.showModal();
+}
+async function cancelOrder(){
+ const order=pendingCancel;pendingCancel=null;
+ if(el("cancel-dialog").returnValue!=="remove"||!order||cancelling)return;
+ cancelling=true;el("close-state").textContent="";
+ try{
+  const out=await req("/api/cancel-order",order);
+  if(out.cancelled!==true||out.id!==order.id)throw Error("尚未確認刪除，請重試。");
+  forgetCancelKey(order.id);await refreshRegistered();
+  el("registered-title").focus({preventScroll:true});
+ }catch(e){
+  await refreshRegistered();
+  el("close-state").textContent=e.message||"尚未確認刪除，請重試。";
+ }finally{cancelling=false;}
+}
+function showTally(summary){
+ if(!summary)return;
+ const frag=document.createDocumentFragment();
+ for(const g of summary.groups){
+  const row=document.createElement("tr"),name=document.createElement("td"),detail=document.createElement("small"),cups=document.createElement("td"),price=document.createElement("td");
+  name.textContent=g.drink;detail.textContent=[g.size+"杯",g.sugar,g.ice].join("・");name.append(detail);
+  cups.textContent=g.qty+" 杯";price.textContent=currency(g.total);row.append(name,cups,price);frag.append(row);
+ }
+ el("tally-rows").replaceChildren(frag);el("tally-total").querySelector("strong").textContent=currency(summary.total);
+ el("tally").hidden=false;
+}
+function roundControls(){
+ const b=el("close-order"),n=el("new-round");
+ b.hidden=!mayClose;b.disabled=closing||!activeRound||(!roundClosed&&!rowCount);
+ b.classList.toggle("primary",!roundClosed);b.textContent=roundClosed?"恢復收單":"結單並匯總";
+ n.hidden=!mayClose||!roundClosed;n.disabled=closing;
+}
+function syncRound(data){
+ const switched=activeRound!==null&&activeRound!==data.round, changed=roundClosed!==data.closed;
+ activeRound=data.round;roundClosed=data.closed;
+ if(switched){
+  clearRecentOrder();
+  names.personal=names.representative="";el("name").value="";setMode("representative");resetOrder();el("done").hidden=true;
+  status("已開新一團。",true);
+ }
+ if(roundClosed){
+  if(changed||switched||el("tally").hidden)showTally(data.summary);
+  if(changed||switched)status("");
+ }else if(changed||switched){
+  el("tally").hidden=true;
+  if(!switched)status("已恢復收單，原登記保留。",true);
+ }
+ roundControls();render();
+}
+async function changeRound(action,expected=activeRound){
+ if(!mayClose||closing||!expected)return;
+ closing=true;roundControls();
+ el("close-state").textContent="更新中…";
+ try{
+  const result=await req("/api/"+action,{round:expected});
+  if(!Number.isSafeInteger(result.round))throw Error("尚未確認更新。");
+  syncRound(result);el("close-state").textContent="";
+  await refreshRegistered();
+  if(action==="close"&&roundClosed)el("tally-title").focus();
+  if(action==="new-round"&&!roundClosed)el("name").focus();
+ }catch(e){
+  await refreshRegistered();
+  el("close-state").textContent=e.message||"暫時無法更新，請重試。";
+ }finally{closing=false;roundControls();if(action==="reopen")el("close-order").focus();}
+}
+async function refreshRegistered(){
+ const request=++listRequest;
+ try{
+  const data=await req("/api/registered-orders");
+  if(request!==listRequest)return;
+  const rows=data.rows;
+  if(isFifty){
+   rowCount=rows.length;syncRound(data);
+  }
+  const stamp=JSON.stringify(isFifty?[data.round,data.closed,rows]:rows);
+  if(listSignature!==stamp){registeredRows=rows;listSignature=stamp;renderRegisteredRows();}
+  el("registered-sheet").hidden=!rows.length;
+  el("registered-state").textContent=rows.length?"":"還沒有人登記。";
+ }catch{
+  if(request!==listRequest)return;
+  el("registered-state").textContent=listSignature&&listSignature!=="[]"?"清單還沒更新，稍後會重試。":"暫時讀不到清單，稍後會重試。";
+ }
+}
+function guest(){
+ el("guest").hidden=false;el("registered").hidden=false;refreshRegistered();
+ setInterval(()=>{if(!document.hidden)refreshRegistered();},20000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshRegistered();});const categoryGroups=new Map();
+ if(isFifty){
+  el("guest").classList.add("fixed-specs");el("close-order").parentElement.classList.add("fifty-head");setupCategories();el("cancel-dialog").addEventListener("close",cancelOrder);
+  mayClose=true;
+  const priceView=el("price-view");
+  priceView.onclick=()=>{
+   byPerson=!byPerson;priceView.setAttribute("aria-pressed",String(byPerson));
+   el("price-label").textContent=byPerson?"總價":"單價";
+   el("registered-sheet").classList.toggle("by-person",byPerson);renderRegisteredRows();
+  };
+  roundControls();el("close-order").onclick=()=>changeRound(roundClosed?"reopen":"close");
+  const dialog=el("round-dialog");
+  el("new-round").onclick=()=>{if(!closing&&roundClosed){confirmRound=activeRound;dialog.returnValue="";dialog.showModal();}};
+  dialog.addEventListener("close",()=>{if(dialog.returnValue==="start")changeRound("new-round",confirmRound);});
+ }
+ else for(const drink of config.items){
+  let target=el("drink");
+  if(drink.category){
+   if(!categoryGroups.has(drink.category)){const group=document.createElement("optgroup");group.label=drink.category;target.append(group);categoryGroups.set(drink.category,group);}
+   target=categoryGroups.get(drink.category);
+  }
+  target.append(new Option(drink.name+(drink.seasonal?"（季節限定）":""),drink.id));
+ }
+ if(config.sourceUrl){el("heading").textContent=config.title;el("lead").textContent="只做團訂登記，不向店家下單。";}
+ el("drink").onchange=drinkChanged;el("form").addEventListener("change",render);
+ if(isFifty){el("form").noValidate=true;el("name").addEventListener("input",e=>{rememberNickname(e.currentTarget.value);render();});}
+ el("minus").onclick=()=>{qty=Math.max(1,qty-1);render();};el("plus").onclick=()=>{qty=Math.min(20,qty+1);render();};
+ initTabs();if(isFifty)setMode("representative");resetOrder(rememberedNickname());
+ if(isFifty){
+  const name=el("name");
+  if(location.hash)name.removeAttribute("autofocus");
+  else{
+   name.focus({preventScroll:true});
+   let interacted=false;
+   const didInteract=()=>{interacted=true;};
+   window.addEventListener("pointerdown",didInteract,{once:true,capture:true});
+   window.addEventListener("keydown",didInteract,{once:true,capture:true});
+   window.addEventListener("pageshow",e=>{
+    if(!e.persisted&&!interacted&&!name.value&&document.activeElement===document.body)name.focus({preventScroll:true});
+    window.removeEventListener("pointerdown",didInteract,true);
+    window.removeEventListener("keydown",didInteract,true);
+   },{once:true});
+   if(matchMedia("(pointer:coarse)").matches)name.placeholder="點一下輸入暱稱";
+  }
+ }
+ el("form").onsubmit=async e=>{e.preventDefault();if(sending||closed()||(isFifty&&!activeRound))return;const x=obj();if(isFifty&&missingFields(x,current()).length){showMissing=true;render();return;}if(!x.name||!x.drink||fields.some(k=>!x[k])){status("請填暱稱並選好飲料規格。");return;}sending=true;lockInputs(true);el("minus").disabled=el("plus").disabled=true;render();el("minus").disabled=el("plus").disabled=true;status("送出中…",true);
+ try{
+  const key=nextCancelKey,out=await req("/api/order",isFifty?{...x,cancelKey:key}:x);
+  if(out.accepted!==true)throw Error("伺服器未確認。");
+  if(isFifty&&out.canCancel===true)rememberCancelKey(out.id,key);
+  if(isFifty&&x.round!==activeRound)return;
+  names[mode]=mode==="representative"?x.name:"";resetOrder(names[mode]);
+  if(isFifty){
+   el("done").hidden=true;status("");
+   clearRecentOrder();recentOrderId=out.id;
+   await refreshRegistered();
+   const heading=el("registered-title");heading.focus({preventScroll:true});
+   heading.scrollIntoView({block:"start",behavior:"instant"});
+   el("registered-rows").querySelector(".just-registered")?.scrollIntoView({block:"nearest",behavior:"instant"});
+  }else{
+   el("done").hidden=false;el("order-result").textContent=caption(out);status("已收到這筆登記。",true);refreshRegistered();
+  }
+ }
+ catch(e){status((e.message||"未能確認。")+" 可保留目前畫面重試。");if(isFifty)refreshRegistered();}
+ finally{sending=false;lockInputs(false);render();}
+ };
+}
+async function summary(){
+ const sample=view==="/sample",roundSelect=el("archive-round");let chosenRound="";el("export").href=prefix+"/orders.csv";el("summary").hidden=false;el("heading").textContent=sample?"主揪彙總範例":"主揪彙總";el("lead").textContent=sample?"這裡是示範資料，不是實際登記。":"只給主揪查看的同步統計。";el("sum-info").textContent="相同品項、杯型、甜度與冰量會合併計算。";el("export").hidden=sample;el("links").replaceChildren(Object.assign(document.createElement("a"),{href:prefix+"/",textContent:"回登記頁"}));
+ async function load(){el("sum-error").textContent="";try{const d=await req(sample?"/api/sample":"/api/summary"+(chosenRound?"?round="+encodeURIComponent(chosenRound):""));if(isFifty){el("archive-picker").hidden=d.rounds.length<2;roundSelect.replaceChildren(...d.rounds.map(r=>new Option(r.id===d.currentRound?"目前這一團":"第 "+r.id+" 團（已保存）",String(r.id))));roundSelect.value=String(d.round);el("export").href=prefix+"/orders.csv?round="+d.round;}el("order-count").textContent=d.orders;el("cups").textContent=d.cups;el("total").textContent=currency(d.total);el("groups").replaceChildren();if(!d.groups.length){const li=document.createElement("li");li.textContent="目前還沒有人登記。";el("groups").append(li);}for(const g of d.groups){const li=document.createElement("li"),label=document.createElement("span"),n=document.createElement("b");label.textContent=[g.drink,g.size,g.sugar,g.ice].join("・");n.textContent=g.qty+" 杯";li.append(label,n);el("groups").append(li);}}catch(e){el("sum-error").textContent=e.message||"暫時讀不到統計。";}}
+ el("links").hidden=false;el("refresh").onclick=load;roundSelect.onchange=()=>{chosenRound=roundSelect.value;load();};await load();
+}
+if(view==="/")guest();else summary();
+</script></body></html>
