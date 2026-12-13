@@ -120,13 +120,17 @@ button,.button{font:inherit;font-weight:700;display:inline-flex;justify-content:
 #guest.fifty-guest #name:enabled:placeholder-shown:focus{background:#fbf1f2;border-color:#e17b88;box-shadow:inset 0 0 0 1px #b95669}
 #guest.fifty-guest #name:enabled:placeholder-shown:focus::placeholder{color:#41101c;opacity:1}
 @media(forced-colors:active){#guest.fifty-guest #name:focus{outline:2px solid Highlight;outline-offset:-2px}}
+/* Keep browser autofill from covering this site's nickname field color. */
+#guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill){background-color:#fbf8f6;box-shadow:inset 0 0 0 1000px #fbf8f6}
+#guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill):enabled:focus{box-shadow:inset 0 0 0 1px #834d29,inset 0 0 0 1000px #fbf8f6}
+@media(forced-colors:active){#guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill),#guest.fifty-guest #name:not(:placeholder-shown):is(:autofill, :-webkit-autofill):enabled:focus{box-shadow:none}}
 </style></head>
 <body><main>
 <header class="order-header" id="order-header"><h1 id="heading">CoCo 都可團訂登記</h1><p id="lead" class="subtitle">只做登記，價格以門市為準。</p><span class="round-state" role="status"><span id="closed-badge" hidden>已結單</span></span></header>
 <section id="guest" class="panel fifty-guest" aria-label="飲料登記">
 <form id="form" autocomplete="off">
 <div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-personal" type="button" role="tab" aria-selected="true" aria-controls="name-panel">暱稱(個人)</button><button id="nick-representative" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(代表)</button></div>
-<div id="name-panel" role="tabpanel" aria-labelledby="nick-personal"><input type="text" id="name" readonly autofocus data-start-focus aria-label="暱稱" maxlength="20" placeholder="輸入暱稱" aria-describedby="name-hint" required><p id="name-hint" class="hint">暱稱會顯示在下方，請勿填真名。</p></div>
+<div id="name-panel" role="tabpanel" aria-labelledby="nick-personal"><input type="text" id="name" autocomplete="off" readonly autofocus data-start-focus aria-label="暱稱" maxlength="20" placeholder="輸入暱稱" aria-describedby="name-hint" required><p id="name-hint" class="hint">暱稱會顯示在下方，請勿填真名。</p></div>
 <fieldset><legend id="generic-drink-label"><label for="drink">飲料</label></legend>
 <div class="category-tabs" id="category-tabs" role="tablist" aria-label="飲料分類" hidden></div>
 <div id="drink-panel"><select id="drink" aria-label="飲料" required><option value="">請選擇飲料</option></select></div>
