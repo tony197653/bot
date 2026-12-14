@@ -71,6 +71,11 @@ h1{margin:0}
 .entry:focus-visible{outline:2px solid #235748;outline-offset:3px}
 @media(min-width:800px){main{padding-top:max(48px,env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){.entry{transition:none}}
+#daily-store-panel{border-top:1px solid #b8cec0;margin-top:12px;padding-top:10px}
+#daily-store-panel h3{margin:0 0 6px;font-size:1rem}
+#daily-store{min-height:44px;margin:0 0 8px;padding:0 .5rem;border:1px solid #668e7d;border-radius:9px;background:white;color:#204337;font-size:16px;max-width:100%}
+#daily-google-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#daily-dialog a.daily-login{margin-top:6px}
 </style>
 </head>
 <body>
@@ -95,7 +100,12 @@ h1{margin:0}
   <form method="dialog"><button class="daily-close" aria-label="關閉">×</button></form>
   <h2 id="daily-title">分享今日連結</h2>
   <p id="daily-message" role="status"></p>
-  <a id="daily-login" class="daily-login" href="https://drinks-daily.warmjoy21.chatgpt.site/host/" hidden>Google 登入</a>
+  <button id="daily-login" type="button" hidden disabled>Google 登入</button>
+  <a id="daily-fallback" class="daily-login" href="https://drinks-daily.warmjoy21.chatgpt.site/host/" hidden>備用登入</a>
+  <div id="daily-google-controls" hidden>
+    <button id="daily-make" type="button">產生今日連結</button>
+    <button id="daily-logout" type="button">登出</button>
+  </div>
   <div id="daily-result" hidden>
     <input id="daily-url" aria-label="今日點單連結" readonly inputmode="none">
     <div class="daily-actions">
@@ -104,16 +114,107 @@ h1{margin:0}
       <button id="daily-manage" type="button">管理本團</button>
     </div>
   </div>
+  <section id="daily-store-panel" hidden>
+    <h3>管理本團</h3>
+    <label for="daily-store">店家</label>
+    <select id="daily-store"><option value="50lan">50嵐</option><option value="kebuke">可不可</option><option value="coco">CoCo 都可</option><option value="guiji">龜記</option><option value="dejeng">得正</option><option value="laolai">老賴茶棧</option><option value="comebuy">COMEBUY</option></select>
+    <div class="daily-actions">
+      <button id="daily-refresh" type="button">更新匯總</button>
+      <button id="daily-toggle" type="button" disabled>停止收單</button>
+    </div>
+    <p id="daily-total" role="status"></p>
+    <ul id="daily-summary"></ul>
+  </section>
 </dialog>
 <script>
-(()=>{
+(async()=>{
+ const sdk="https://www.gstatic.com/firebasejs/10.14.1";
+ const config={apiKey:'AIzaSyBl7xwXJmTOeo7BrqVINv7zkKDape3Lfz4',authDomain:'tony-drinks-daily.firebaseapp.com',projectId:'tony-drinks-daily',appId:'1:658417238818:web:e399d4a9584718753e1b7b'};
+
  const host="https://drinks-daily.warmjoy21.chatgpt.site",id=x=>document.getElementById(x);
  const launch=id("daily-order"),modal=id("daily-dialog"),status=id("daily-message"),result=id("daily-result"),field=id("daily-url"),login=id("daily-login");
- let key="",active=null,busy=false;
+ let key="",active=null,busy=false,mode="",auth,api,loading,googleUser=null,revision=0,roundSeq=0,closed=null;
+ const panel=id("daily-store-panel"),make=id("daily-make"),controls=id("daily-google-controls"),fallback=id("daily-fallback"),store=id("daily-store"),toggle=id("daily-toggle");
+ const message=s=>status.textContent=s;
+ const isInApp=/(?:Line\/|FBAN\/|FBAV\/|Instagram)/i.test(navigator.userAgent);
+ function showLogin(note="主揪登入後可開一日團"){
+  login.hidden=false; fallback.hidden=true;
+  controls.hidden=true; panel.hidden=result.hidden=true;
+  if(isInApp){login.disabled=true;message("請用 Safari 或 Chrome 開啟首頁登入");return;}
+  message(note);void prepareAuth();
+ }
+ function prepareAuth(){
+  if(loading)return loading;
+  loading=Promise.all([import(sdk+"/firebase-app.js"),import(sdk+"/firebase-auth.js")]).then(async ([app,firebase])=>{
+   api=firebase;
+   auth=api.initializeAuth(app.initializeApp(config,"drinks-host"),{persistence:[api.indexedDBLocalPersistence,api.browserLocalPersistence],popupRedirectResolver:api.browserPopupRedirectResolver});
+   api.onAuthStateChanged(auth,user=>{
+    googleUser=user;revision++;roundSeq++;active=null;
+    if(mode==="google"&&modal.open){if(user)void loadGroup();else showLogin();}
+   });
+   await auth.authStateReady();login.disabled=false;
+  }).catch(()=>{loading=null;fallback.hidden=!modal.open||mode!=="google";if(!fallback.hidden)message("無法載入 Google 登入，可用備用入口");});
+  return loading;
+ }
+ async function callGoogle(path,method="GET"){
+  const user=googleUser;
+  if(!user)throw Error("請先用 Google 登入");
+  const token=await user.getIdToken();
+  if(user!==googleUser)throw Error("登入狀態已變更");
+  const reply=await fetch(host+path,{method,credentials:"omit",cache:"no-store",signal:AbortSignal.timeout?.(12000),headers:{Authorization:"Bearer "+token,...(method==="POST"?{"Content-Type":"application/json"}:{})},...(method==="POST"?{body:"{}"}:{})});
+  const data=await reply.json();if(!reply.ok)throw Error(data.error||"暫時無法操作");
+  return data;
+ }
+ function paintGroup(data){
+  active=/^\/i\/[a-f0-9]{64}\/$/.test(data?.path||"")&&Number.isSafeInteger(data.expires)?data:null;
+  controls.hidden=false;login.hidden=true;fallback.hidden=true;make.hidden=!!valid();
+  if(valid())ready();else{panel.hidden=result.hidden=true;message("已登入，可開今日一日團");}
+ }
+ async function loadGroup(method="GET"){
+  const run=++revision;roundSeq++;login.hidden=true;panel.hidden=result.hidden=true;
+  if(method==="POST")make.disabled=true;
+  message(method==="POST"?"正在產生今日連結":"正在確認主揪身分");
+  try{const data=await callGoogle("/host/api/invite",method);if(run===revision&&mode==="google")paintGroup(data);}
+  catch(e){
+   if(run===revision&&mode==="google"){
+    controls.hidden=true;login.hidden=false;
+    message(e instanceof TypeError?"連不上團訂服務，請再試一次":e.message);
+   }
+  }finally{make.disabled=false;}
+ }
+ login.onclick=()=>{
+  if(!api||!auth||login.disabled)return;
+  const provider=new api.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});
+  login.disabled=true;
+  // Invoke the popup in the original button's click, without any await before this call.
+  api.signInWithPopup(auth,provider).catch(e=>{
+   if(!modal.open||mode!=="google")return;
+   if(e.code==="auth/popup-closed-by-user"||e.code==="auth/cancelled-popup-request"){message("登入已取消，可再試一次");return;}
+   fallback.hidden=false;
+   message(e.code==="auth/popup-blocked"?"瀏覽器擋住 Google 視窗，可用備用入口":"暫時無法以 Google 登入，可用備用入口");
+  }).finally(()=>{login.disabled=false;});
+ };
+ make.onclick=()=>loadGroup("POST");
+ id("daily-logout").onclick=async()=>{try{await api.signOut(auth);}catch{message("暫時無法登出，請再試一次");}};
+ async function renderStore(action="summary"){
+  const seq=++roundSeq;closed=null;toggle.disabled=true;
+  id("daily-summary").replaceChildren();id("daily-total").textContent="正在更新";
+  try{
+   const data=await callGoogle("/host/api/store/"+store.value+"/"+action,action==="summary"?"GET":"POST");
+   if(seq!==roundSeq||mode!=="google")return;
+   closed=!!data.closed;toggle.textContent=closed?"恢復收單":"停止收單";toggle.disabled=false;
+   const rows=data.summary?.groups||[];
+   id("daily-total").textContent=rows.length?"共 "+rows.reduce((n,row)=>n+row.qty,0)+" 杯｜NT$"+data.summary.total:"尚無登記";
+   for(const row of rows){const li=document.createElement("li");li.textContent=row.drink+"｜"+[row.size,row.sugar,row.ice].join("・")+" × "+row.qty+" 杯";id("daily-summary").append(li);}
+  }catch(e){if(seq===roundSeq)id("daily-total").textContent=e.message;}
+ }
+ store.onchange=id("daily-refresh").onclick=()=>renderStore();
+ toggle.onclick=()=>{if(closed!==null&&check())void renderStore(closed?"reopen":"close");};
+
  function activate(){
   const fragment=location.hash.match(/^#daily=([a-f0-9]{64})$/);
   if(!fragment)return;
-  if(key&&key!==fragment[1])active=null;
+  if(key!==fragment[1]){active=null;revision++;roundSeq++;}
   key=fragment[1];
   try{sessionStorage.setItem("drinks-daily-host",key)}catch{}
   try{history.replaceState(null,"",location.pathname+location.search)}catch{}
@@ -126,17 +227,23 @@ h1{margin:0}
  function select(){try{field.focus();field.select();field.setSelectionRange(0,field.value.length)}catch{}}
  function legacyCopy(){select();try{return document.execCommand("copy")===true}catch{return false}}
  function reportCopy(ok){if(!ok)select();status.textContent=ok?"已複製今日連結":"未能自動複製，請長按網址 → 複製";}
- function check(){if(valid())return true;result.hidden=true;status.textContent="今日連結已到期，請重新開團";return false;}
+ function check(){if(valid())return true;result.hidden=panel.hidden=true;if(mode==="google")make.hidden=false;message("今日連結已到期，請重新開團");return false;}
  launch.addEventListener("click",async()=>{
   if(!modal.open)modal.showModal();
   if(valid()){ready();return;}
+  panel.hidden=controls.hidden=fallback.hidden=true;
   if(busy)return;
   result.hidden=true;login.hidden=true;
-  if(!/^[a-f0-9]{64}$/.test(key)){status.textContent="主揪登入後可開一日團";login.hidden=false;return;}
+  if(mode==="google"||! /^[a-f0-9]{64}$/.test(key)){
+   mode="google";
+   if(googleUser)void loadGroup();else showLogin();
+   return;
+  }
+  mode="legacy";
   busy=true;status.textContent="正在產生今日連結…";
   try{
    const res=await fetch(host+"/api/invites",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:"{}",credentials:"omit",signal:AbortSignal.timeout?.(12000)});
-   if(res.status===401||res.status===403){login.hidden=false;throw Error("請用 Google 登入主揪帳號");}
+   if(res.status===401||res.status===403){mode="google";showLogin();return;}
    if(!res.ok)throw Error("暫時無法產生連結，請重試");
    const data=await res.json();
    if(!/^\/i\/[a-f0-9]{64}\/$/.test(data.path)||!Number.isSafeInteger(data.expires)||data.expires<=Date.now())throw Error("暫時無法確認連結，請重試");
@@ -159,6 +266,7 @@ h1{margin:0}
  }
  id("daily-manage").onclick=()=>{
   if(!check())return;
+  if(mode==="google"){panel.hidden=!panel.hidden;if(!panel.hidden)void renderStore();return;}
   const target=document.createElement("a");
   target.href=host+"/organizer/#"+key+"~"+active.path.split("/")[2]+"~"+active.expires;
   target.referrerPolicy="no-referrer";target.rel="noreferrer";
