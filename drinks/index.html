@@ -133,7 +133,7 @@ h1{margin:0}
 
  const host="https://drinks-daily.warmjoy21.chatgpt.site",id=x=>document.getElementById(x);
  const launch=id("daily-order"),modal=id("daily-dialog"),status=id("daily-message"),result=id("daily-result"),field=id("daily-url"),login=id("daily-login");
- let key="",active=null,busy=false,mode="",auth,api,loading,googleUser=null,revision=0,roundSeq=0,closed=null;
+ let key="",active=null,busy=false,mode="",auth,api,loading,googleUser=null,revision=0,roundSeq=0,closed=null,popupRun=0;
  const panel=id("daily-store-panel"),make=id("daily-make"),controls=id("daily-google-controls"),fallback=id("daily-fallback"),store=id("daily-store"),toggle=id("daily-toggle");
  const message=s=>status.textContent=s;
  const isInApp=/(?:Line\/|FBAN\/|FBAV\/|Instagram)/i.test(navigator.userAgent);
@@ -186,13 +186,20 @@ h1{margin:0}
   if(!api||!auth||login.disabled)return;
   const provider=new api.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});
   login.disabled=true;
+  const run=++popupRun;
+  message("請在 Google 視窗選擇帳號");
+  const unlock=setTimeout(()=>{
+   if(run!==popupRun||googleUser)return;
+   login.disabled=false;
+   if(modal.open&&mode==="google")message("若已關閉 Google 視窗，可再點一次登入");
+  },8000);
   // Invoke the popup in the original button's click, without any await before this call.
   api.signInWithPopup(auth,provider).catch(e=>{
-   if(!modal.open||mode!=="google")return;
+   if(run!==popupRun||!modal.open||mode!=="google")return;
    if(e.code==="auth/popup-closed-by-user"||e.code==="auth/cancelled-popup-request"){message("登入已取消，可再試一次");return;}
    fallback.hidden=false;
    message(e.code==="auth/popup-blocked"?"瀏覽器擋住 Google 視窗，可用備用入口":"暫時無法以 Google 登入，可用備用入口");
-  }).finally(()=>{login.disabled=false;});
+  }).finally(()=>{clearTimeout(unlock);if(run===popupRun)login.disabled=false;});
  };
  make.onclick=()=>loadGroup("POST");
  id("daily-logout").onclick=async()=>{try{await api.signOut(auth);}catch{message("暫時無法登出，請再試一次");}};
