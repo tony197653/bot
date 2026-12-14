@@ -44,6 +44,8 @@ h1{margin:0}
 #daily-dialog :is(input,button):focus-visible{outline:2px solid #235748;outline-offset:2px}
 #daily-url{display:block;width:100%;margin:.65rem 0;border:1px solid #8ba89a;border-radius:8px;background:white;color:#23463a;padding:8px;font-size:16px}
 .daily-actions{display:flex;flex-wrap:wrap;gap:6px}
+.daily-login:not([hidden]){min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border:1px solid #568174;border-radius:9px;background:#edf6f2;color:#214c40;font-weight:700;text-decoration:none}
+.daily-login:focus-visible{outline:2px solid #245748;outline-offset:2px}
 .entries{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0 0;padding:0;list-style:none}
 .entry{display:flex;align-items:center;min-height:80px;padding:16px 20px;border:2px solid #619582;border-radius:12px;background:#ddede4;color:#16382e;box-shadow:0 1px 2px #2243370a,0 4px 14px #2243370c;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .12s ease}
 @media(hover:hover) and (pointer:fine){.entry:hover{background:#d2e7da}}
@@ -93,6 +95,7 @@ h1{margin:0}
   <form method="dialog"><button class="daily-close" aria-label="關閉">×</button></form>
   <h2 id="daily-title">分享今日連結</h2>
   <p id="daily-message" role="status"></p>
+  <a id="daily-login" class="daily-login" href="https://drinks-daily.warmjoy21.chatgpt.site/host/" hidden>Google 登入</a>
   <div id="daily-result" hidden>
     <input id="daily-url" aria-label="今日點單連結" readonly inputmode="none">
     <div class="daily-actions">
@@ -105,7 +108,7 @@ h1{margin:0}
 <script>
 (()=>{
  const host="https://drinks-daily.warmjoy21.chatgpt.site",id=x=>document.getElementById(x);
- const launch=id("daily-order"),modal=id("daily-dialog"),status=id("daily-message"),result=id("daily-result"),field=id("daily-url");
+ const launch=id("daily-order"),modal=id("daily-dialog"),status=id("daily-message"),result=id("daily-result"),field=id("daily-url"),login=id("daily-login");
  let key="",active=null,busy=false;
  function activate(){
   const fragment=location.hash.match(/^#daily=([a-f0-9]{64})$/);
@@ -119,7 +122,7 @@ h1{margin:0}
  activate();
  addEventListener("hashchange",activate);
  const valid=()=>active&&active.expires>Date.now();
- function ready(){result.hidden=false;field.value=host+active.path;status.textContent="朋友免登入・台灣時間隔天 00:00 失效";}
+ function ready(){login.hidden=true;result.hidden=false;field.value=host+active.path;status.textContent="朋友免登入・台灣時間隔天 00:00 失效";}
  function select(){try{field.focus();field.select();field.setSelectionRange(0,field.value.length)}catch{}}
  function legacyCopy(){select();try{return document.execCommand("copy")===true}catch{return false}}
  function reportCopy(ok){if(!ok)select();status.textContent=ok?"已複製今日連結":"未能自動複製，請長按網址 → 複製";}
@@ -128,12 +131,12 @@ h1{margin:0}
   if(!modal.open)modal.showModal();
   if(valid()){ready();return;}
   if(busy)return;
-  result.hidden=true;
-  if(!/^[a-f0-9]{64}$/.test(key)){status.textContent="請用主揪專用入口開啟，才能產生連結";return;}
+  result.hidden=true;login.hidden=true;
+  if(!/^[a-f0-9]{64}$/.test(key)){status.textContent="主揪登入後可開一日團";login.hidden=false;return;}
   busy=true;status.textContent="正在產生今日連結…";
   try{
    const res=await fetch(host+"/api/invites",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:"{}",credentials:"omit",signal:AbortSignal.timeout?.(12000)});
-   if(res.status===401||res.status===403)throw Error("只有主揪可開團，請重新開啟主揪專用入口");
+   if(res.status===401||res.status===403){login.hidden=false;throw Error("請用 Google 登入主揪帳號");}
    if(!res.ok)throw Error("暫時無法產生連結，請重試");
    const data=await res.json();
    if(!/^\/i\/[a-f0-9]{64}\/$/.test(data.path)||!Number.isSafeInteger(data.expires)||data.expires<=Date.now())throw Error("暫時無法確認連結，請重試");
