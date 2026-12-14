@@ -134,7 +134,8 @@ main:has(#tally:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bo
 .order-header .drink-home:hover,.order-header .drink-home:active{background:rgba(27,27,27,.06)}
 .order-header .drink-title h1{min-inline-size:0;font-size:inherit;text-wrap:balance}
 .order-header[data-round-closed]{grid-template-columns:minmax(0,1fr) auto}
-.order-header[data-round-closed] .drink-title{font-size:clamp(.9rem,4.5vw,2.25rem)}
+.order-header[data-round-closed] .round-state{position:relative;top:calc((max(44px, 1.2 * clamp(.9rem,4.5vw,2.25rem)) - max(44px, 1.2 * clamp(1.28rem,6.5vw,2.55rem))) / 2)}
+.order-header #lead{position:relative}.order-header #lead .lead-reserve{visibility:hidden}.order-header #lead .lead-brief{position:absolute;inset:0 auto auto 0;white-space:nowrap}.order-header #lead[data-lead-fits] .lead-reserve{visibility:visible}.order-header #lead[data-lead-fits] .lead-brief{visibility:hidden}
 </style></head>
 <body><main>
 <header class="order-header" id="order-header"><!-- Home icon adapted from Heroicons (https://github.com/tailwindlabs/heroicons).
@@ -159,7 +160,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-  --><div class="drink-title"><a class="drink-home" href="../drinks/" aria-label="回首頁：今天喝什麼"><svg viewBox="0 -.228 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.35 11.5 10.9 3.85a1.65 1.65 0 0 1 2.2 0l8.55 7.65" fill="none" stroke="#DA2633" stroke-width="2.18" stroke-linecap="round"/><path fill="#1B1B1B" d="M12 6.6 19.85 13.65v5.93a1.62 1.62 0 0 1-1.62 1.62H14.2v-4.7a.9.9 0 0 0-.9-.9h-2.6a.9.9 0 0 0-.9.9v4.7H5.77a1.62 1.62 0 0 1-1.62-1.62v-5.93z"/></svg></a><h1 id="heading">50嵐團訂登記</h1></div><p id="lead" class="subtitle">只做團訂登記，不向店家下單。</p><span class="round-state" role="status"><span id="closed-badge" hidden>已結單</span></span></header>
+  --><div class="drink-title"><a class="drink-home" href="../drinks/" aria-label="回首頁：今天喝什麼"><svg viewBox="0 -.228 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.35 11.5 10.9 3.85a1.65 1.65 0 0 1 2.2 0l8.55 7.65" fill="none" stroke="#DA2633" stroke-width="2.18" stroke-linecap="round"/><path fill="#1B1B1B" d="M12 6.6 19.85 13.65v5.93a1.62 1.62 0 0 1-1.62 1.62H14.2v-4.7a.9.9 0 0 0-.9-.9h-2.6a.9.9 0 0 0-.9.9v4.7H5.77a1.62 1.62 0 0 1-1.62-1.62v-5.93z"/></svg></a><h1 id="heading">50嵐</h1></div><p id="lead" class="subtitle"><span class="lead-reserve" aria-hidden="true">只做團訂登記，不向店家下單。</span><span class="lead-brief" data-choices="[&quot;只做團訂登記，不代下單。&quot;, &quot;只登記，不代下單&quot;]">只登記，不代下單</span></p><span class="round-state" role="status"><span id="closed-badge" hidden>已結單</span></span></header>
 <section id="guest" class="panel fifty-guest" data-round-pending aria-label="飲料登記">
 <form id="form" autocomplete="off">
 <div class="nick-tabs" role="tablist" aria-label="登記方式"><button id="nick-representative" type="button" role="tab" aria-selected="true" aria-controls="name-panel" tabindex="0">暱稱(代表)</button><button id="nick-personal" type="button" role="tab" aria-selected="false" aria-controls="name-panel" tabindex="-1">暱稱(個人)</button></div>
@@ -524,7 +525,6 @@ function guest(){
   }
   target.append(new Option(drink.name+(drink.seasonal?"（季節限定）":""),drink.id));
  }
- if(config.sourceUrl){el("heading").textContent=config.title;el("lead").textContent="只做團訂登記，不向店家下單。";}
  el("drink").onchange=drinkChanged;el("form").addEventListener("change",render);
  if(isFifty){el("form").noValidate=true;el("name").addEventListener("input",e=>{rememberNickname(e.currentTarget.value);render();});}
  el("minus").onclick=()=>{qty=Math.max(1,qty-1);render();};el("plus").onclick=()=>{qty=Math.min(20,qty+1);render();};
@@ -573,5 +573,24 @@ async function summary(){
  async function load(){el("sum-error").textContent="";try{const d=await req(sample?"/api/sample":"/api/summary"+(chosenRound?"?round="+encodeURIComponent(chosenRound):""));if(isFifty){el("archive-picker").hidden=d.rounds.length<2;roundSelect.replaceChildren(...d.rounds.map(r=>new Option(r.id===d.currentRound?"目前這一團":"第 "+r.id+" 團（已保存）",String(r.id))));roundSelect.value=String(d.round);el("export").href=prefix+"/orders.csv?round="+d.round;}el("order-count").textContent=d.orders;el("cups").textContent=d.cups;el("total").textContent=currency(d.total);el("groups").replaceChildren();if(!d.groups.length){const li=document.createElement("li");li.textContent="目前還沒有人登記。";el("groups").append(li);}for(const g of d.groups){const li=document.createElement("li"),label=document.createElement("span"),n=document.createElement("b");label.textContent=[g.drink,g.size,g.sugar,g.ice].join("・");n.textContent=g.qty+" 杯";li.append(label,n);el("groups").append(li);}}catch(e){el("sum-error").textContent=e.message||"暫時讀不到統計。";}}
  el("links").hidden=false;el("refresh").onclick=load;roundSelect.onchange=()=>{chosenRound=roundSelect.value;load();};await load();
 }
-if(view==="/")guest();else summary();
+function keepOriginalLeadWhenItFits(){
+ const lead=document.getElementById("lead");const full=lead.querySelector(".lead-reserve"), brief=lead.querySelector(".lead-brief");
+ if(!full||!brief)return;
+ const choices=JSON.parse(brief.dataset.choices);
+ const measure=()=>{const r=document.createRange();r.selectNodeContents(full);const rects=r.getClientRects();
+  const fits=rects.length===1&&rects[0].right<=lead.getBoundingClientRect().right+0.01;
+  if(!fits){
+   const edge=lead.getBoundingClientRect().right;
+   const probe=document.createRange();
+   for(const text of choices){brief.textContent=text;probe.selectNodeContents(brief);if(probe.getBoundingClientRect().right<=edge+0.01)break;}
+  }
+  lead.toggleAttribute("data-lead-fits",fits);
+  full.setAttribute("aria-hidden",String(!fits));brief.setAttribute("aria-hidden",String(fits));
+ };
+ measure();
+ if(typeof ResizeObserver!=="undefined")new ResizeObserver(measure).observe(lead);
+ else window.addEventListener("resize",measure);
+ document.fonts?.ready.then(measure);
+}
+if(view==="/"){guest();keepOriginalLeadWhenItFits();}else summary();
 </script></body></html>
