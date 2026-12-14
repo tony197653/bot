@@ -135,7 +135,7 @@ main:has(#tally:not([hidden])){padding-bottom:calc(64px + env(safe-area-inset-bo
 .order-header .drink-title h1{min-inline-size:0;font-size:inherit;text-wrap:balance}
 .order-header[data-round-closed]{grid-template-columns:minmax(0,1fr) auto}
 .order-header[data-round-closed] .round-state{position:relative;top:calc((max(44px, 1.2 * clamp(.9rem,4.5vw,2.25rem)) - max(44px, 1.2 * clamp(1.28rem,6.5vw,2.55rem))) / 2)}
-.order-header #lead{position:relative}.order-header #lead .lead-reserve{visibility:hidden}.order-header #lead .lead-brief{position:absolute;inset:0 auto auto 0;white-space:nowrap}.order-header #lead[data-lead-fits] .lead-reserve{visibility:visible}.order-header #lead[data-lead-fits] .lead-brief{visibility:hidden}
+.order-header #lead{position:relative}.order-header #lead .lead-reserve{visibility:hidden}.order-header #lead .lead-brief{position:absolute;inset:0 auto auto 0;white-space:nowrap;hanging-punctuation:none}
 </style></head>
 <body><main>
 <header class="order-header" id="order-header"><!-- Home icon adapted from Heroicons (https://github.com/tailwindlabs/heroicons).
@@ -581,21 +581,22 @@ async function summary(){
  el("links").hidden=false;el("refresh").onclick=load;roundSelect.onchange=()=>{chosenRound=roundSelect.value;load();};await load();
 }
 function keepOriginalLeadWhenItFits(){
- const lead=document.getElementById("lead");const full=lead.querySelector(".lead-reserve"), brief=lead.querySelector(".lead-brief");
+ const lead=document.getElementById("lead"), full=lead.querySelector(".lead-reserve"), brief=lead.querySelector(".lead-brief");
  if(!full||!brief)return;
- const choices=JSON.parse(brief.dataset.choices);
- const measure=()=>{const r=document.createRange();r.selectNodeContents(full);const rects=r.getClientRects();
-  const fits=rects.length===1&&rects[0].right<=lead.getBoundingClientRect().right+0.01;
-  if(!fits){
-   const edge=lead.getBoundingClientRect().right;
-   const probe=document.createRange();
-   for(const text of choices){brief.textContent=text;probe.selectNodeContents(brief);if(probe.getBoundingClientRect().right<=edge+0.01)break;}
+ const clean=text=>text.trim().replace(/[。．.]$/u,"");
+ const choices=[...new Set([full.textContent,...JSON.parse(brief.dataset.choices)].map(clean))];
+ const badge=document.getElementById("closed-badge");
+ const probe=document.createRange();
+ const measure=()=>{
+  const edge=Math.min(lead.getBoundingClientRect().right,badge.hidden?Infinity:badge.getBoundingClientRect().left-8);
+  for(const text of choices){
+   if(brief.textContent!==text)brief.textContent=text;
+   probe.selectNodeContents(brief);
+   if(probe.getClientRects().length===1&&probe.getBoundingClientRect().right<=edge+.01)break;
   }
-  lead.toggleAttribute("data-lead-fits",fits);
-  full.setAttribute("aria-hidden",String(!fits));brief.setAttribute("aria-hidden",String(fits));
  };
  measure();
- if(typeof ResizeObserver!=="undefined")new ResizeObserver(measure).observe(lead);
+ if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(measure);observer.observe(lead);observer.observe(badge);}
  else window.addEventListener("resize",measure);
  document.fonts?.ready.then(measure);
 }
