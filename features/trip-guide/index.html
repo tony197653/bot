@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行程網｜功能庫試用樣本</title>
+<meta name="description" content="單頁行程網示範，支援段落跳轉、收合明細和本機勾選清單。">
+<style>
+:root{color-scheme:light;--ink:#223630;--muted:#50615a;--green:#234d40;--line:#d9e2dc;--paper:#f5f6f4;--card:#fff;--wash:#e9f1eb}*{box-sizing:border-box}html{scroll-padding-top:86px}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}main,header .inner,nav .section-links{max-width:760px;margin:auto;padding-inline:clamp(16px,5vw,32px)}header{background:linear-gradient(122deg,#e6eee7,#f7f7f1);border-bottom:1px solid var(--line)}header .inner{padding-block:28px 24px}.eyebrow{letter-spacing:.14em;font-weight:650;font-size:.875rem;color:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,5.8vw,2.4rem);line-height:1.3;margin:.35em 0}h2{font-size:1.5rem;line-height:1.35}h3{font-size:1.1rem;margin-bottom:6px}.meta,.hint{color:var(--muted);font-size:.925rem}.quick{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:20px;padding:14px 16px}.quick strong{font-size:1.16rem}.quick p{margin-top:3px}.over{margin-top:10px;display:flex;gap:8px 12px;flex-wrap:wrap}nav{position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}a{color:var(--green);text-underline-offset:.18em}.btn,button{font:inherit;color:var(--green);border:1px solid var(--line);background:var(--card);border-radius:9px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:6px 11px;cursor:pointer}.btn:hover,button:hover{background:var(--wash)}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #33745d;outline-offset:2px}section{margin:25px 0 36px}.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;margin-bottom:10px}.event,.task,.venue{border:1px solid var(--line);background:var(--card);border-radius:12px;margin-top:8px}.event[open]{border-color:#a8bfb1}summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;min-height:48px;padding:10px 12px}summary::after{content:'＋';margin-left:auto;color:var(--green)}details[open]>summary::after{content:'－'}time{min-width:108px;color:var(--green);font-weight:700;font-size:.94rem;font-variant-numeric:tabular-nums}#ahead time{min-width:130px}.detail{padding:0 13px 12px;color:var(--muted)}.detail p+p{margin-top:8px}.task,.venue{padding:12px 14px}.task p{color:var(--muted);margin:4px 0 0 30px}.task a{margin-left:30px}.task label{display:flex;align-items:center;gap:9px;min-height:37px;cursor:pointer}.task:has(input:checked){background:var(--wash)}input{width:20px;height:20px;accent-color:var(--green);margin:0}.count{color:var(--green);font-weight:700}.venue p{margin-bottom:6px}#memorial .venue h3{margin-bottom:2px}#memorial .venue p:last-child{margin-bottom:0}footer{color:var(--muted);padding-bottom:35px;font-size:.9rem}@media(max-width:370px){summary{gap:6px}time{min-width:92px}#ahead time{min-width:109px}}@media print{body,header,.event,.task,.venue{background:white}nav,button,.btn{display:none!important}main,header .inner{padding-inline:0}.event,.task,.venue{break-inside:avoid}details::details-content{content-visibility:visible}details:not([open])>.detail{display:block}header .inner{padding-top:0}section{margin-bottom:18px}}
+.tone-memorial{--cue-bg:#e8eff8;--cue-line:#4c6e98;--cue-ink:#29466b}.tone-day{--cue-bg:#e7f0e9;--cue-line:#4d7862;--cue-ink:#224b39}.tone-ahead{--cue-bg:#f0ebe2;--cue-line:#987650;--cue-ink:#5f452d}.tone-prep{--cue-bg:#efebf5;--cue-line:#7a6599;--cue-ink:#53416a}.tone-places{--cue-bg:#e5efee;--cue-line:#477c78;--cue-ink:#2c5350}.tone-after{--cue-bg:#f3eaec;--cue-line:#996577;--cue-ink:#654251}
+body{font-size:1.0625rem}
+.meta,.hint,time{font-size:1rem}
+nav .section-tab{background:var(--cue-bg);color:var(--cue-ink);border-inline-start:3px solid var(--cue-line);font-weight:680;font-size:1rem}
+.section-tone h2{color:var(--cue-ink);border-inline-start:3px solid var(--cue-line);padding-inline-start:9px}
+.section-tone:target h2{text-decoration:underline;text-decoration-color:var(--cue-line);text-underline-offset:.22em}
+.section-tone .head h2{min-width:0}
+@media(max-width:390px){summary{align-items:flex-start}#ahead time{min-width:7.4rem}summary strong{min-width:0;overflow-wrap:anywhere}nav .section-tab{min-height:44px}}
+@media print{.section-tone h2{color:#222;border-color:#777}}
+
+/* Large-text edition: keep the same information and interactions. */
+html{scroll-padding-top:16px}
+body{font-size:1.5rem;line-height:1.57}
+header .inner{padding-block:22px 20px}
+.eyebrow,.meta,.hint,footer{font-size:1.375rem;letter-spacing:normal}
+h1{font-size:2.25rem;line-height:1.25}
+h2{font-size:1.75rem;line-height:1.28}
+h3{font-size:1.5rem;line-height:1.34}
+.quick strong{display:block;font-size:1.5rem;line-height:1.35}
+.quick p:first-of-type{line-height:1.5;margin-top:10px}
+.quick .farewell-time{display:block;font-size:2.375rem;line-height:1.18;white-space:nowrap;color:#183b30;font-weight:750;margin-block:5px}
+nav{position:static}
+
+nav .section-tab,.btn,button{font-size:1.375rem;line-height:1.25;min-height:52px;white-space:normal}
+nav .section-tab{justify-content:center;text-align:center;padding-inline:6px}
+section,.btn,summary strong,.map-links{min-width:0;max-width:100%}
+time{font-size:1.5rem;line-height:1.3}
+.task input{width:26px;height:26px;flex:0 0 26px}
+.task p,.task a{margin-left:0}
+.task p{margin-top:10px}
+.task label{min-height:48px;align-items:center}
+.count,.toggle{font-size:1.375rem}
+.venue p,.detail p,.task p,header p,footer{overflow-wrap:anywhere}
+@media(max-width:520px){
+  main,header .inner,nav .section-links{padding-inline:14px}
+
+  summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px}
+  summary time,#ahead time{grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere}
+  summary strong{grid-column:1;grid-row:2;overflow-wrap:anywhere}
+  summary::after{grid-column:2;grid-row:1 / span 2;align-self:center}
+}
+@media print{body{font-size:13pt}.eyebrow,.meta,.hint,footer,time,.count{font-size:12pt}h1{font-size:24pt}h2{font-size:19pt}h3,.quick strong{font-size:15pt}.quick .farewell-time{font-size:19pt}}
+
+/* Keep large text readable without forcing rows wider than the phone. */
+header h1 > span, .guide-year, .quick .farewell-time > span{display:inline-block;max-inline-size:100%}
+header h1 > span,.guide-year,.quick .farewell-time > span,.btn,button{overflow-wrap:anywhere}
+.quick .farewell-time{white-space:normal}
+.task label strong{min-inline-size:0;overflow-wrap:anywhere}
+@media(max-width:520px){
+  .eyebrow .guide-year{display:block}
+
+  .btn,button{min-height:52px}
+  section .head{align-items:flex-start}
+  .map-links a{flex:0 1 auto;max-inline-size:100%}
+}
+
+/* All six section links stay on screen: wrap instead of scrolling sideways. */
+nav .section-links{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding-block:12px}
+nav .section-links>.section-tab{flex:1 1 calc((100% - 16px) / 3);min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){
+  nav .section-links>.section-tab{flex-basis:max(7.5rem,calc((100% - 8px) / 2))}
+}
+
+/* Keep the short document label and year together when there is room. */
+.eyebrow.edition-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0;font-size:1.375rem}
+.eyebrow.edition-line>span{display:block;max-inline-size:100%;overflow-wrap:anywhere}
+
+.library-return{color:var(--green);display:inline-flex;min-height:44px;align-items:center;margin-bottom:4px}
+.guide-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media print{.library-return,.guide-actions{display:none}}
+</style></head><body>
+<header><div class="inner">
+<a class="library-return" href="../../templates/#features">返回功能庫</a>
+<p class="eyebrow edition-line"><span>功能庫試用樣本</span></p>
+<h1>行程網</h1><p class="meta">示範行程｜勾選只存本機</p>
+<div class="quick"><strong>行程第一天｜活動總覽</strong><p><span class="farewell-time">09:00 集合報到</span></p><p>示範集合區</p></div></div></header>
+<nav aria-label="段落導覽"><div class="section-links"><a class="btn section-tab tone-memorial" href="#memorial">重點日期</a><a class="btn section-tab tone-day" href="#day">當日行程</a><a class="btn section-tab tone-ahead" href="#ahead">前置行程</a><a class="btn section-tab tone-prep" href="#prep">出發準備</a><a class="btn section-tab tone-places" href="#places">地點</a><a class="btn section-tab tone-after" href="#after">後續事項</a></div></nav>
+<main><section id="memorial" class="section-tone tone-memorial" aria-labelledby="memorial-heading"><div class="head"><h2 id="memorial-heading">重點日期</h2></div><div class="venue"><h3>行程第一天</h3><p>先集合報到，再依下方時段行動。</p></div><div class="venue"><h3>行程第二天</h3><p>完成離場檢查，整理共用物品。</p></div></section>
+<section id="day" class="section-tone tone-day" aria-labelledby="day-heading"><div class="head"><h2 id="day-heading">當日行程</h2><button class="toggle" type="button">展開全部</button></div><details class="event"><summary><time>09:00</time><strong>集合報到</strong></summary><div class="detail"><p>於示範集合區清點人數。</p></div></details><details class="event"><summary><time>10:00</time><strong>開始活動</strong></summary><div class="detail"><p>由帶隊人簡介路線與休息安排。</p></div></details><details class="event"><summary><time>12:30</time><strong>午餐休息</strong></summary><div class="detail"><p>於休息區補充飲水，離開前確認隨身物品。</p></div></details></section>
+<section id="ahead" class="section-tone tone-ahead" aria-labelledby="ahead-heading"><div class="head"><h2 id="ahead-heading">前置行程</h2><button class="toggle" type="button">展開全部</button></div><details class="event"><summary><time>出發前一週</time><strong>確認交通</strong></summary><div class="detail"><p>確認集合地點、接送安排及備用方案。</p></div></details><details class="event"><summary><time>出發前一天</time><strong>核對集合資訊</strong></summary><div class="detail"><p>提醒同行者集合時間及用品。</p></div></details></section>
+<section id="prep" class="section-tone tone-prep" aria-labelledby="prep-heading"><div class="head"><h2 id="prep-heading">出發準備</h2><span class="count" aria-live="polite"></span></div><div class="task"><label><input type="checkbox" id="prep-1"><strong>確認同行人數</strong></label><p>把異動告知帶隊人。</p></div><div class="task"><label><input type="checkbox" id="prep-2"><strong>備妥隨身用品</strong></label><p>攜帶飲水與雨具。</p></div><div class="task"><label><input type="checkbox" id="prep-3"><strong>確認接送</strong></label><p>出發前確認上下車地點。</p></div></section>
+<section id="places" class="section-tone tone-places" aria-labelledby="places-heading"><div class="head"><h2 id="places-heading">地點</h2></div><div class="venue"><h3>示範集合區</h3><p>請以實際行程提供的集合地點為準。</p></div><div class="venue"><h3>示範休息區</h3><p>本頁不連到真實地點。</p></div><details class="event"><summary><time>示意</time><strong>查看路線</strong></summary><div class="detail"><p>集合區 → 活動區 → 休息區。此處僅示範呈現方式，不提供導航。</p></div></details></section>
+<section id="after" class="section-tone tone-after" aria-labelledby="after-heading"><div class="head"><h2 id="after-heading">後續事項</h2><span class="count" aria-live="polite"></span></div><div class="task"><label><input type="checkbox" id="after-1"><strong>清點共用物品</strong></label><p>確認借用品已歸還。</p></div><div class="task"><label><input type="checkbox" id="after-2"><strong>整理活動紀錄</strong></label><p>核對需要留存的資料。</p></div></section><footer><div class="guide-actions"><button id="print-guide" type="button">列印行程</button><a class="btn" href="../../templates/#features">返回功能庫</a></div></footer></main>
+<script>
+for(const b of document.querySelectorAll(".toggle")){const els=[...b.closest("section").querySelectorAll("details")];const sync=()=>{b.textContent=els.every(e=>e.open)?"收合全部":"展開全部"};b.onclick=()=>{const open=!els.every(e=>e.open);els.forEach(e=>e.open=open);sync()};els.forEach(e=>e.addEventListener("toggle",sync))}
+for(const sec of document.querySelectorAll("#prep,#after")){const list=[...sec.querySelectorAll("input")];const sync=()=>{sec.querySelector(".count").textContent=list.filter(i=>i.checked).length+" / "+list.length+" 已勾選"};for(const i of list){const k="f32-trip-guide-demo:"+i.id;try{i.checked=localStorage.getItem(k)==="1"}catch{}i.onchange=()=>{try{localStorage.setItem(k,i.checked?"1":"0")}catch{}sync()}}sync()}
+let prior;function expandPrint(){if(prior)return;prior=[...document.querySelectorAll("details")].map(e=>[e,e.open]);prior.forEach(([e])=>e.open=true)}function restorePrint(){if(!prior)return;prior.forEach(([e,open])=>e.open=open);prior=null}window.addEventListener("beforeprint",expandPrint);window.addEventListener("afterprint",restorePrint);
+
+document.querySelector('#print-guide').addEventListener('click',()=>window.print());
+</script></body></html>
