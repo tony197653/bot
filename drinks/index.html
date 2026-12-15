@@ -76,6 +76,9 @@ h1{margin:0}
 #daily-store{min-height:44px;margin:0 0 8px;padding:0 .5rem;border:1px solid #668e7d;border-radius:9px;background:white;color:#204337;font-size:16px;max-width:100%}
 #daily-google-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #daily-dialog a.daily-login{margin-top:6px}
+#daily-dialog[data-result][open]{position:fixed;inset:auto 14px max(14px,env(safe-area-inset-bottom)) auto;margin:0;max-height:min(72vh,580px);max-height:min(72dvh,580px);overflow:auto}
+#daily-order[aria-busy="true"]{cursor:progress}
+.daily-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -96,6 +99,7 @@ h1{margin:0}
     </ul>
   </nav>
 </main>
+<span class="daily-sr-only" id="daily-progress" role="status"></span>
 <dialog id="daily-dialog" aria-labelledby="daily-title">
   <form method="dialog"><button class="daily-close" aria-label="關閉">×</button></form>
   <h2 id="daily-title">分享今日連結</h2>
@@ -103,7 +107,6 @@ h1{margin:0}
   <button id="daily-login" type="button" hidden disabled>Google 登入</button>
   <a id="daily-fallback" class="daily-login" href="https://drinks-daily.warmjoy21.chatgpt.site/host/" hidden>備用登入</a>
   <div id="daily-google-controls" hidden>
-    <button id="daily-make" type="button">產生今日連結</button>
     <button id="daily-logout" type="button">登出</button>
   </div>
   <div id="daily-result" hidden>
@@ -134,7 +137,7 @@ h1{margin:0}
  const host="https://drinks-daily.warmjoy21.chatgpt.site",id=x=>document.getElementById(x);
  const launch=id("daily-order"),modal=id("daily-dialog"),status=id("daily-message"),result=id("daily-result"),field=id("daily-url"),login=id("daily-login");
  let key="",active=null,busy=false,mode="",auth,api,loading,googleUser=null,revision=0,roundSeq=0,closed=null,popupRun=0;
- const panel=id("daily-store-panel"),make=id("daily-make"),controls=id("daily-google-controls"),fallback=id("daily-fallback"),store=id("daily-store"),toggle=id("daily-toggle");
+ const panel=id("daily-store-panel"),controls=id("daily-google-controls"),fallback=id("daily-fallback"),store=id("daily-store"),toggle=id("daily-toggle");
  const message=s=>status.textContent=s;
  const isInApp=/(?:Line\/|FBAN\/|FBAV\/|Instagram)/i.test(navigator.userAgent);
  function showLogin(note="主揪登入後可開一日團"){
@@ -149,8 +152,9 @@ h1{margin:0}
    api=firebase;
    auth=api.initializeAuth(app.initializeApp(config,"drinks-host"),{persistence:[api.indexedDBLocalPersistence,api.browserLocalPersistence],popupRedirectResolver:api.browserPopupRedirectResolver});
    api.onAuthStateChanged(auth,user=>{
-    googleUser=user;revision++;roundSeq++;active=null;
-    if(mode==="google"&&modal.open){if(user)void loadGroup();else showLogin();}
+    if(googleUser!==user){googleUser=user;revision++;roundSeq++;active=null;}
+    if(mode==="google"&&modal.open){if(user&&!busy)void quickShare();else if(!user&&!busy)openLogin();}
+
    });
    await auth.authStateReady();login.disabled=false;
   }).catch(()=>{loading=null;fallback.hidden=!modal.open||mode!=="google";if(!fallback.hidden)message("無法載入 Google 登入，可用備用入口");});
@@ -165,22 +169,60 @@ h1{margin:0}
   const data=await reply.json();if(!reply.ok)throw Error(data.error||"暫時無法操作");
   return data;
  }
- function paintGroup(data){
-  active=/^\/i\/[a-f0-9]{64}\/$/.test(data?.path||"")&&Number.isSafeInteger(data.expires)?data:null;
-  controls.hidden=false;login.hidden=true;fallback.hidden=true;make.hidden=!!valid();
-  if(valid())ready();else{panel.hidden=result.hidden=true;message("已登入，可開今日一日團");}
+ const progress=id("daily-progress"),title=id("daily-title");
+ function openLogin(note){
+  if(modal.hasAttribute("data-result")&&modal.open)modal.close();
+  modal.removeAttribute("data-result");title.textContent="分享今日連結";
+  if(!modal.open)modal.showModal();
+  showLogin(note);
  }
- async function loadGroup(method="GET"){
-  const run=++revision;roundSeq++;login.hidden=true;panel.hidden=result.hidden=true;
-  if(method==="POST")make.disabled=true;
-  message(method==="POST"?"正在產生今日連結":"正在確認主揪身分");
-  try{const data=await callGoogle("/host/api/invite",method);if(run===revision&&mode==="google")paintGroup(data);}
-  catch(e){
-   if(run===revision&&mode==="google"){
-    controls.hidden=true;login.hidden=false;
-    message(e instanceof TypeError?"連不上團訂服務，請再試一次":e.message);
+ function openQuickResult(){
+  if(modal.open&&!modal.hasAttribute("data-result"))modal.close();
+  modal.setAttribute("data-result","");
+  title.textContent="今日連結";
+  if(!modal.open)modal.show();
+ }
+ async function shareResult(data){
+  if(!valid()||data!==active)return;
+  const url=host+data.path;
+  if(navigator.share){
+   try{await navigator.share({title:"今天喝什麼｜朋友團",url});return;}
+   catch(e){if(e?.name==="AbortError"){if(data===active&&valid())message("已取消分享，連結仍可使用");return;}}
+  }
+  if(data!==active||!valid())return;
+  try{await navigator.clipboard.writeText(url);if(data===active&&valid())message("已複製今日連結");}
+  catch{if(data===active&&valid())message("今日連結已就緒，可手動複製");}
+ }
+ async function quickShare(){
+  if(busy)return;
+  busy=true;launch.setAttribute("aria-busy","true");progress.textContent="準備今日連結";
+  let user=null;
+  try{
+   if(isInApp){openLogin();return;}
+   if(!googleUser){
+    await prepareAuth();
+    if(!auth){openLogin("無法載入 Google 登入，可用備用入口");fallback.hidden=false;return;}
    }
-  }finally{make.disabled=false;}
+   user=googleUser||auth?.currentUser;
+   if(!user){openLogin();return;}
+   if(!googleUser)googleUser=user;
+   const run=revision;
+   if(!valid()){
+    let data=await callGoogle("/host/api/invite");
+    if(run!==revision||googleUser!==user)return;
+    if(!data.path||data.expires<=Date.now())data=await callGoogle("/host/api/invite","POST");
+    if(run!==revision||googleUser!==user)return;
+    if(!/^\/i\/[a-f0-9]{64}\/$/.test(data?.path||"")||!Number.isSafeInteger(data.expires)||data.expires<=Date.now())throw Error("暫時無法確認今日連結，請重試");
+    active=data;
+   }
+   openQuickResult();login.hidden=fallback.hidden=true;panel.hidden=true;controls.hidden=false;ready();
+   await shareResult(active);
+  }catch(e){
+   if(user&&googleUser!==user)return;
+   openQuickResult();login.hidden=fallback.hidden=true;
+   panel.hidden=result.hidden=true;controls.hidden=!user;
+   message(e?.name==="TimeoutError"?"連線逾時，請重按「分享今日連結」":e instanceof TypeError?"暫時連不上，請重按「分享今日連結」":e.message);
+  }finally{busy=false;launch.removeAttribute("aria-busy");progress.textContent="";}
  }
  login.onclick=()=>{
   if(!api||!auth||login.disabled)return;
@@ -201,7 +243,6 @@ h1{margin:0}
    message(e.code==="auth/popup-blocked"?"瀏覽器擋住 Google 視窗，可用備用入口":"暫時無法以 Google 登入，可用備用入口");
   }).finally(()=>{clearTimeout(unlock);if(run===popupRun)login.disabled=false;});
  };
- make.onclick=()=>loadGroup("POST");
  id("daily-logout").onclick=async()=>{try{await api.signOut(auth);}catch{message("暫時無法登出，請再試一次");}};
  async function renderStore(action="summary"){
   const seq=++roundSeq;closed=null;toggle.disabled=true;
@@ -234,23 +275,19 @@ h1{margin:0}
  function select(){try{field.focus();field.select();field.setSelectionRange(0,field.value.length)}catch{}}
  function legacyCopy(){select();try{return document.execCommand("copy")===true}catch{return false}}
  function reportCopy(ok){if(!ok)select();status.textContent=ok?"已複製今日連結":"未能自動複製，請長按網址 → 複製";}
- function check(){if(valid())return true;result.hidden=panel.hidden=true;if(mode==="google")make.hidden=false;message("今日連結已到期，請重新開團");return false;}
+ function check(){if(valid())return true;result.hidden=panel.hidden=true;message("今日連結已到期，請重新開團");return false;}
  launch.addEventListener("click",async()=>{
+  if(busy)return;
+  if(mode==="google"||! /^[a-f0-9]{64}$/.test(key)){mode="google";return quickShare();}
   if(!modal.open)modal.showModal();
   if(valid()){ready();return;}
   panel.hidden=controls.hidden=fallback.hidden=true;
-  if(busy)return;
   result.hidden=true;login.hidden=true;
-  if(mode==="google"||! /^[a-f0-9]{64}$/.test(key)){
-   mode="google";
-   if(googleUser)void loadGroup();else showLogin();
-   return;
-  }
   mode="legacy";
   busy=true;status.textContent="正在產生今日連結…";
   try{
    const res=await fetch(host+"/api/invites",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:"{}",credentials:"omit",signal:AbortSignal.timeout?.(12000)});
-   if(res.status===401||res.status===403){mode="google";showLogin();return;}
+   if(res.status===401||res.status===403){mode="google";openLogin();return;}
    if(!res.ok)throw Error("暫時無法產生連結，請重試");
    const data=await res.json();
    if(!/^\/i\/[a-f0-9]{64}\/$/.test(data.path)||!Number.isSafeInteger(data.expires)||data.expires<=Date.now())throw Error("暫時無法確認連結，請重試");
@@ -279,7 +316,7 @@ h1{margin:0}
   target.referrerPolicy="no-referrer";target.rel="noreferrer";
   target.click();
  };
- modal.addEventListener("close",()=>launch.focus({preventScroll:true}));
+ modal.addEventListener("close",()=>{if(!modal.open)launch.focus({preventScroll:true});});
 })();
 </script>
 </body>
