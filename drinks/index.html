@@ -79,6 +79,9 @@ h1{margin:0}
 #daily-dialog[data-result][open]{position:fixed;inset:auto 14px max(14px,env(safe-area-inset-bottom)) auto;margin:0;max-height:min(72vh,580px);max-height:min(72dvh,580px);overflow:auto}
 #daily-order[aria-busy="true"]{cursor:progress}
 .daily-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.entry.hachiyo{border-color:#7da396;background:#fff;color:#173e36}
+.entry.hachiyo:active{background:#e4f1ed}
+@media(hover:hover) and (pointer:fine){.entry.hachiyo:hover{background:#e4f1ed}}
 </style>
 </head>
 <body>
@@ -96,6 +99,7 @@ h1{margin:0}
       <li><a class="entry dejeng" href="../dejeng/" aria-label="得正團訂登記">得正</a></li>
       <li><a class="entry laolai" href="../laolai/" aria-label="老賴茶棧團訂登記">老賴茶棧</a></li>
       <li><a class="entry comebuy" href="../comebuy/" aria-label="COMEBUY 團訂登記">COMEBUY</a></li>
+      <li><a class="entry hachiyo" href="../hachiyo/" aria-label="八曜和茶 團訂登記">八曜和茶</a></li>
     </ul>
   </nav>
 </main>
@@ -120,7 +124,7 @@ h1{margin:0}
   <section id="daily-store-panel" hidden>
     <h3>管理本團</h3>
     <label for="daily-store">店家</label>
-    <select id="daily-store"><option value="50lan">50嵐</option><option value="kebuke">可不可</option><option value="coco">CoCo 都可</option><option value="guiji">龜記</option><option value="dejeng">得正</option><option value="laolai">老賴茶棧</option><option value="comebuy">COMEBUY</option></select>
+    <select id="daily-store"><option value="50lan">50嵐</option><option value="kebuke">可不可</option><option value="coco">CoCo 都可</option><option value="guiji">龜記</option><option value="dejeng">得正</option><option value="laolai">老賴茶棧</option><option value="comebuy">COMEBUY</option><option value="hachiyo">八曜和茶</option></select>
     <div class="daily-actions">
       <button id="daily-refresh" type="button">更新匯總</button>
       <button id="daily-toggle" type="button" disabled>停止收單</button>
