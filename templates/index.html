@@ -1067,6 +1067,8 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
 }
 /* 簡報風格庫：沿用元件分頁的卡片、代碼與 token。 */
 #lib-slides{font-family:var(--font)}
+#lib-slides #ppt-style-p018 .p15-variants{grid-template-columns:1fr}
+@media(min-width:1024px){#lib-slides #ppt-style-p018 .p15-variants{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #lib-slides .ppt-thumbs a{display:block;min-width:0;border-radius:var(--r-sm)}
 #lib-slides .ppt-purpose{font-size:.875rem;line-height:1.55;color:var(--mute);margin:0}
 #lib-slides .ppt-preview-list summary{cursor:pointer;color:var(--sage-deep);font-size:.875rem;padding:6px 0}
@@ -2680,17 +2682,28 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
     <ul class="ppt-colors" aria-label="風格主色"><li><span class="sw" style="background:#193748"></span><b>標題深藍</b><code>#193748</code></li><li><span class="sw" style="background:#186E65"></span><b>青綠重點</b><code>#186E65</code></li><li><span class="sw" style="background:#FFFFFF"></span><b>白色底</b><code>#FFFFFF</code></li></ul>
     <dl class="ppt-info"><div><dt>輔色</dt><dd>薄荷綠 <code>#E8F4F0</code>、霧藍 <code>#EDF5F9</code> 延伸為共用背景，不切成左右色塊。</dd></div><div><dt>字型</dt><dd>微軟正黑體，深藍粗體標題，文字保留可編輯。</dd></div><div><dt>風格</dt><dd>讓插畫與文字共用底色，不加獨立圖框。前景可跨到文字下方，但不壓字；圖文位置依內容調整。</dd></div></dl>
   </li>
-  <li class="ppt-card" id="ppt-style-p018">
-    <div class="ppt-thumbs" style="grid-template-columns:1fr">
-      <video controls playsinline preload="none" poster="ppt-styles/P15-Voiced-Presentation-v2.webp" width="960" height="540" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-sm);background:#233e59" aria-label="有聲 PPT 試看：借地球重力飛向木星">
+  <li class="ppt-card" id="ppt-style-p018" style="scroll-margin-top:calc(var(--library-h,64px) + 16px)">
+    <div class="p15-variants" aria-label="有聲 PPT 兩款試看" style="display:grid;gap:12px">
+      <figure style="margin:0;min-width:0">
+        <figcaption class="ppt-purpose" style="margin-bottom:5px;font-weight:600">P15A｜原版</figcaption>
+      <video controls playsinline preload="none" poster="ppt-styles/P15-Voiced-Presentation-v2.webp" width="960" height="540" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-sm);background:#233e59" aria-label="P15A 原版：借地球重力飛向木星">
         <source src="ppt-styles/P15-Voiced-Presentation-v2.mp4" type="video/mp4">
         <a href="ppt-styles/P15-Voiced-Presentation-v2.mp4">開啟 30 秒試看影片</a>
       </video>
+      </figure>
+      <figure style="margin:0;min-width:0">
+        <figcaption class="ppt-purpose" style="margin-bottom:5px;font-weight:600">P15B｜黑底微光</figcaption>
+      <video controls playsinline preload="none" poster="ppt-styles/P15B-Black-Glow.webp" width="960" height="540" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-sm);background:#121110" aria-label="P15B 黑底微光版：借地球重力飛向木星">
+        <source src="ppt-styles/P15B-Black-Glow.mp4" type="video/mp4">
+        <a href="ppt-styles/P15B-Black-Glow.mp4">開啟 30 秒試看影片</a>
+      </video>
+      </figure>
     </div>
     <h2>有聲 PPT<span class="code" data-catalog-code="P15" data-legacy-code="P015" data-previous-code="P018">P15</span></h2>
     <ul class="ppt-cats" aria-label="適合類別"><li>教學解說</li><li>流程圖解</li><li>字幕影片</li></ul>
-    <ul class="ppt-colors" aria-label="風格主色"><li><span class="sw" style="background:#233E59"></span><b>主標深藍</b><code>#233E59</code></li><li><span class="sw" style="background:#EEF4FB"></span><b>背景淺藍</b><code>#EEF4FB</code></li><li><span class="sw" style="background:#EFBC5B"></span><b>暖金強調</b><code>#EFBC5B</code></li></ul>
-    <dl class="ppt-info"><div><dt>風格</dt><dd>16:9 簡報式影片。圖解跟著旁白逐步呈現，底部固定同步字幕。色彩對應對象，搭配圖示和文字標籤。</dd></div><div><dt>旁白</dt><dd>國語用 Y08 家豪（TTSMaker 1602）。點播放才有聲，不自動播放。</dd></div><div><dt>試看</dt><dd>《借地球重力飛向木星》，30 秒。此處收藏風格與 MP4 範例，不限定版型。</dd></div></dl>
+    <ul class="ppt-colors" aria-label="P15A 原版主色"><li><span class="sw" style="background:#233E59"></span><b>主標深藍</b><code>#233E59</code></li><li><span class="sw" style="background:#EEF4FB"></span><b>背景淺藍</b><code>#EEF4FB</code></li><li><span class="sw" style="background:#EFBC5B"></span><b>暖金強調</b><code>#EFBC5B</code></li></ul>
+    <dl class="ppt-info"><div><dt>風格</dt><dd>16:9 簡報式影片。圖解跟著旁白逐步呈現，底部固定同步字幕。色彩對應對象，搭配圖示和文字標籤。</dd></div><div><dt>旁白</dt><dd>國語用 Y08 家豪（TTSMaker 1602）。點播放才有聲，不自動播放。</dd></div><div><dt>試看</dt><dd>《借地球重力飛向木星》，30 秒。兩款沿用同一段旁白和字幕；A 為原版，B 全程黑底，航跡與探測器有局部暖光。</dd></div></dl>
+    <p class="ppt-purpose"><a href="ppt-styles/P15B-Black-Glow.pptx" download>下載 P15B 可編輯 PPTX</a>（不內嵌旁白）</p>
   </li>
   <li class="ppt-card" id="ppt-style-p16" style="scroll-margin-top:calc(var(--library-h,64px) + 16px)">
     <div class="ppt-thumbs">
