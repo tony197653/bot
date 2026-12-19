@@ -1101,6 +1101,7 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
   #lib-slides .ppt-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   #lib-slides .ppt-card:last-child:nth-child(3n+1){grid-column:2}
 }
+#V17{scroll-margin-top:100px}#V17 .pv-flow-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 18px}#V17 .lc-sample{margin:0}#V17 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:680px){#V17{scroll-margin-top:72px}#V17 .pv-flow-previews{grid-template-columns:minmax(0,1fr);margin-left:10px;margin-right:10px}}
 #V16{scroll-margin-top:100px}#V16 .pv-flow-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 18px}#V16 .lc-sample{margin:0}#V16 .lc-intro h4{margin:6px 0;color:inherit;font-size:1rem}#V16 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:680px){#V16{scroll-margin-top:72px}#V16 .pv-flow-previews{grid-template-columns:minmax(0,1fr);margin-left:10px;margin-right:10px}}
 </style><style id="chart-motion-style">
 #charts .lc-motion{border:1px solid #d7dfd6;background:#f8f8f1;border-radius:16px;overflow:hidden;max-width:1000px;color:#27342e}
@@ -1944,6 +1945,24 @@ html[data-lib=components]{scroll-padding-top:calc(var(--library-h) + var(--toc-h
       </figure>
     </div>
     <p class="lc-note"><strong>示範與來源：</strong>圖片可點開放大，動態為 MP4，非可編輯 PPT。教學：<a href="https://www.youtube.com/watch?v=-1CTPuxJ9VE">PAPAYA</a>、<a href="https://creativepro.com/create-a-liquid-glass-effect-in-powerpoint/">CreativePro</a>。示例使用 <a href="https://unsplash.com/license">Unsplash 圖庫照片</a>。</p>
+  </article>
+  <article class="lc-motion lc-static" id="V17" aria-labelledby="in-place-heading-reveal-title">
+    <div class="lc-intro">
+      <h3 id="in-place-heading-reveal-title"><span class="code" data-catalog-code="V17">V17</span> 點小標原地展開</h3>
+      <p>直接點小標，同一張投影片顯示該組說明。不另加按鈕、不跳頁、不用巨集。</p>
+    </div>
+    <div class="pv-flow-previews">
+      <figure class="lc-sample">
+        <a href="chart-styles/in-place-heading-reveal/closed.webp"><img class="lc-static-image" src="chart-styles/in-place-heading-reveal/closed.webp" width="1280" height="720" loading="lazy" alt="放映開始時，展前準備、離場整理兩組說明都收起"></a>
+        <figcaption>放映開始｜兩組都收起</figcaption>
+      </figure>
+      <figure class="lc-sample">
+        <a href="chart-styles/in-place-heading-reveal/expanded.webp"><img class="lc-static-image" src="chart-styles/in-place-heading-reveal/expanded.webp" width="1280" height="720" loading="lazy" alt="點過兩個小標後，各自的說明都原地顯示"></a>
+        <figcaption>分別點小標｜各組原地展開</figcaption>
+      </figure>
+    </div>
+    <p class="lc-note"><strong>使用規則：</strong>同頁同層級的小標統一做，或統一不做。兩行以上的補充說明才考慮預設收起；若同頁有不適合收起的同層小標，整頁維持常態顯示。畫面為通用示例：靜態圖顯示兩種狀態，請在桌面 PowerPoint 放映模式點小標體驗。</p>
+    <p class="pv-download"><a href="chart-styles/in-place-heading-reveal/in-place-heading-reveal.pptx" download="V17・點小標原地展開.pptx">下載可編輯 PPT</a></p>
   </article>
 </section>
 
