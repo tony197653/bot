@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#eff5f9">
-<meta name="description" content="會考、時事兩個入口。">
+<meta name="description" content="會考、時事與時事題組 beta 版入口。">
 <title>複習</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="複習">
-<meta property="og:description" content="會考、時事兩個入口。">
+<meta property="og:description" content="會考、時事與時事題組 beta 版入口。">
 <meta property="og:url" content="https://tony197653.github.io/bot/home/">
 <meta property="og:image" content="https://tony197653.github.io/bot/home/review-scroll-gem-512.png">
 <meta property="og:image:width" content="512">
@@ -163,7 +163,10 @@ h2 a::after {
 @media (prefers-contrast:more) {
   .card { border-color: var(--ink); }
 }
-/* 已檢查減少透明：本頁沒有半透明材質，不需降級。 */
+/* Beta 卡：整張含文字一同透明；鍵盤聚焦時恢復可見度。 */
+.card.beta-ghost { opacity: var(--beta-opacity); }
+.card.beta-ghost:has(a:focus-visible) { opacity: 1; }
+
 </style>
 </head>
 <body>
@@ -177,6 +180,10 @@ h2 a::after {
     <li class="card c1" style="--c:#355b3b;--frame:#3e6b45;--paper:#d6ebd0;--ink:#1a331e;--muted:#1a331e">
       <h2><a href="https://tony197653.github.io/bot/reading/" aria-label="時事，時事題組">時事</a></h2>
       <span class="count">時事題組</span>
+    </li>
+    <li class="card c1 beta-ghost" style="--c:#355b3b;--frame:#3e6b45;--paper:#678e64;--ink:#1a331e;--muted:#1a331e;--beta-opacity:0.3">
+      <h2><a href="https://hogwarts-reading-beta.warmjoy21.chatgpt.site/" aria-label="時事，時事題組beta版">時事</a></h2>
+      <span class="count">時事題組beta版</span>
     </li>
   </ul>
 </main>
