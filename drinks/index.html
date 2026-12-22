@@ -92,16 +92,18 @@ h1{margin:0}
 #home-actions{display:flex;gap:6px;flex-wrap:wrap}
 #home-actions button,#home-fallback{min-height:44px;padding:0 10px;border:1px solid #668e7d;border-radius:9px;background:#edf6f1;color:#204337;font:700 14px system-ui;cursor:pointer}
 #home-fallback{display:inline-flex;align-items:center;text-decoration:none}
-.entry[aria-disabled="true"]{cursor:default;pointer-events:none;opacity:.58}
+.entry[aria-disabled="true"]{cursor:default;pointer-events:none}
+#home-loading{font-size:15px;font-weight:500;color:#36554c;white-space:nowrap}
+.home-state:not(:has(>:not([hidden]))){display:none}
 </style>
 </head>
 <body>
 <main>
   <div class="drinks-heading">
     <h1>今天喝什麼</h1>
-    <button class="daily-order" id="daily-order" type="button" disabled>準備登入…</button>
+    <span id="home-loading" role="status">載入中…</span><button class="daily-order" id="daily-order" type="button" disabled hidden>Google 登入</button>
   </div>
-  <div class="home-state"><p id="home-status" role="status">正在確認登入狀態</p><div id="home-actions" hidden><button id="home-today" type="button" hidden>回今日團</button><button id="home-manage" type="button" hidden>管理本團</button><button id="home-logout" type="button">登出</button></div><a id="home-fallback" href="https://drinks-daily.warmjoy21.chatgpt.site/host/" hidden>備用登入</a></div>
+  <div class="home-state"><p id="home-status" role="status" hidden></p><div id="home-actions" hidden><button id="home-today" type="button" hidden>回今日團</button><button id="home-manage" type="button" hidden>管理本團</button><button id="home-logout" type="button">登出</button></div><a id="home-fallback" href="https://drinks-daily.warmjoy21.chatgpt.site/host/" hidden>備用登入</a></div>
   <nav aria-label="飲料團訂">
     <ul class="entries">
       <li><a class="entry fifty" data-store="50lan" aria-disabled="true" tabindex="-1" aria-label="50嵐團訂登記">50嵐</a></li>
@@ -142,16 +144,28 @@ h1{margin:0}
  const sdk="https://www.gstatic.com/firebasejs/10.14.1";
  const config={apiKey:'AIzaSyBl7xwXJmTOeo7BrqVINv7zkKDape3Lfz4',authDomain:'tony-drinks-daily.firebaseapp.com',projectId:'tony-drinks-daily',appId:'1:658417238818:web:e399d4a9584718753e1b7b'};
  const host="https://drinks-daily.warmjoy21.chatgpt.site",id=x=>document.getElementById(x);
- const launch=id("daily-order"),status=id("home-status"),actions=id("home-actions"),manage=id("home-manage"),logout=id("home-logout"),fallback=id("home-fallback");
+ const launch=id("daily-order"),status=id("home-status"),actions=id("home-actions"),manage=id("home-manage"),logout=id("home-logout"),fallback=id("home-fallback"),loading=id("home-loading");
  const modal=id("daily-dialog"),title=id("daily-title"),message=id("daily-message"),result=id("daily-result"),field=id("daily-url"),panel=id("daily-store-panel"),store=id("daily-store"),toggle=id("daily-toggle");
  const entries=[...document.querySelectorAll(".entry[data-store]")];
  const manageMode=new URLSearchParams(location.search).get("manage")==="1";
  const isInApp=/(?:Line\/|FBAN\/|FBAV\/|Instagram)/i.test(navigator.userAgent);
  let auth,api,user=null,active=null,epoch=0,pending=null,expiryTimer=0,storeSeq=0,closed=null,popupBusy=false,signingOut=false,initError=false,shareBusy=false;
  const now=()=>Date.now();
+ function withTimeout(p,ms=12000){
+  let timer;const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(Error("連線逾時，請重試"),{name:"TimeoutError"})),ms);});
+  return Promise.race([p,deadline]).finally(()=>clearTimeout(timer));
+ }
  const valid=()=>!!(user&&active&&active.uid===user.uid&&active.expires>now());
  const same=(u,g)=>u===user&&g===epoch&&!signingOut;
- const storageKey="drinks-host-browser-key-v1",storageUid="drinks-host-browser-uid-v1";
+ const storageKey="drinks-host-browser-key-v1",storageUid="drinks-host-browser-uid-v1",storageRevoke="drinks-host-browser-revoke-pending-v1";
+ function pendingRevocationKey(){try{return localStorage.getItem(storageRevoke)||""}catch{return ""}}
+ function revokePending(){return !!pendingRevocationKey()}
+ function rememberRevocation(key,pending){
+  const existing=pendingRevocationKey();
+  if(existing&&existing!==key)throw Error("原主揪撤權狀態與此瀏覽器不符");
+  if(pending){localStorage.setItem(storageRevoke,key);if(pendingRevocationKey()!==key)throw Error("無法保存主揪撤權狀態");}
+  else if(existing===key)localStorage.removeItem(storageRevoke);
+ }
  let entryWork=null,logoutRevoked=false;
  function browserKey(create=true){
   try{
@@ -164,53 +178,97 @@ h1{margin:0}
  }
  function recordedUid(){try{return localStorage.getItem(storageUid)||""}catch{return ""}}
  function recordUid(uid){try{if(uid)localStorage.setItem(storageUid,uid);else localStorage.removeItem(storageUid)}catch{}}
- async function revokeBrowser(){
-  const key=browserKey(false);if(!key)return;
-  const r=await fetch(host+"/host/api/revoke",{method:"POST",credentials:"omit",cache:"no-store",signal:AbortSignal.timeout?.(12000),headers:{"Content-Type":"application/json"},body:JSON.stringify({browserKey:key})});
-  const d=await r.json();if(!r.ok||d.revoked!==true)throw Error("暫時無法安全撤銷主揪權限，請重試");
+ let revokeQueue=Promise.resolve();
+ function revokeBrowser(){
+  const job=revokeQueue.catch(()=>{}).then(revokeBrowserNow);
+  revokeQueue=job;
+  return job;
+ }
+ async function revokeBrowserNow(){
+  const key=browserKey(false);if(!key){if(revokePending())throw Error("無法確認原主揪權限");return;}
+  rememberRevocation(key,true);
+  const controller=new AbortController();
+  try{
+   const {r,d}=await withTimeout((async()=>{
+    const r=await fetch(host+"/host/api/revoke",{method:"POST",credentials:"omit",cache:"no-store",signal:controller.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({browserKey:key})});
+    const d=await r.json();return {r,d};
+   })());
+   if(!r.ok||d?.revoked!==true)throw Error("暫時無法安全撤銷主揪權限，請重試");
+   rememberRevocation(key,false);
+  }finally{controller.abort();}
+ }
+ function clearEntry(){
+  const prev=entryWork;entryWork=null;
+  if(prev){clearTimeout(prev.timer);prev.form?.remove();}
+ }
+ function showEntryRetry(reason){
+  setLaunch("開啟今日團");
+  say(reason||"");
+  actions.hidden=!manageMode;
+ }
+ function checkEntry(w){
+  if(entryWork!==w||!same(w.u,w.epoch)||active!==w.a||!w.submitted)return;
+  if(document.hidden)return;
+  if(!valid()){clearEntry();void loadToday();return;}
+  const remain=w.deadline-now();
+  if(remain>0){clearTimeout(w.timer);w.timer=setTimeout(()=>checkEntry(w),remain);return;}
+  clearEntry();
+  if(!manageMode)showEntryRetry("未能自動開啟，請重試");
+  else say("未能自動開啟，請再點一次");
  }
  function enterHost(storeName=""){
   if(!valid())return Promise.resolve(false);
   const u=user,g=epoch,a=active;
   if(entryWork&&entryWork.epoch===g)return entryWork.promise;
+  if(!manageMode)busy();
+  const w={epoch:g,u,a,timer:0,form:null,submitted:false,deadline:0,promise:null};
+  entryWork=w;
   const work=(async()=>{
    const key=browserKey();
    if(!key)throw Error("無法安全儲存主揪登入，請允許網站儲存資料後重試");
    const d=await call("/host/api/entry","POST",u,g,{browserKey:key,store:storeName});
-   if(!same(u,g)||active!==a||!valid())return false;
+   if(entryWork!==w||!same(u,g)||active!==a||!valid())return false;
    if(!/^[a-f0-9]{64}$/.test(d?.ticket||"")||d.expires!==a.expires)throw Error("暫時無法確認主揪登入，請重試");
-   // Top-level first-party POST consumes the short-lived ticket; share links remain clean.
    const form=document.createElement("form"),input=document.createElement("input");
    form.hidden=true;form.method="POST";form.action=host+"/host/enter/";form.enctype="application/x-www-form-urlencoded";
    input.type="hidden";input.name="ticket";input.value=d.ticket;
-   form.append(input);document.body.append(form);form.submit();return true;
+   form.append(input);document.body.append(form);w.form=form;
+   w.submitted=true;w.deadline=now()+5000;w.timer=setTimeout(()=>checkEntry(w),5000);
+   form.submit();return true;
   })();
-  entryWork={epoch:g,promise:work};
-  return work.then(ok=>{if(!ok&&entryWork?.promise===work)entryWork=null;return ok},e=>{if(entryWork?.promise===work)entryWork=null;throw e});
+  w.promise=work.then(ok=>{if(!ok&&entryWork===w)clearEntry();return ok},e=>{if(entryWork===w)clearEntry();throw e});
+  return w.promise;
  }
  function openHost(storeName=""){
-  void enterHost(storeName).catch(e=>say(e.message||"暫時無法開啟今日團"));
+  const u=user,g=epoch,a=active;
+  return enterHost(storeName).catch(e=>{
+   if(!same(u,g)||active!==a||!valid())return false;
+   const reason=e?.name==="TimeoutError"?"連線逾時，請重試":e instanceof TypeError?"暫時連不上，請重試":e.message||"暫時無法開啟今日團";
+   if(!manageMode)showEntryRetry(reason);else say(reason);
+   return false;
+  });
  }
- const say=s=>status.textContent=s;
+ const say=s=>{status.textContent=s;status.hidden=!s;};
+ function busy(){launch.hidden=true;loading.hidden=false;say("");if(!manageMode){actions.hidden=true;fallback.hidden=true;}}
  const note=s=>message.textContent=s;
  function lock(){
-  clearTimeout(expiryTimer);active=null;storeSeq++;closed=null;toggle.disabled=true;
+  clearTimeout(expiryTimer);clearEntry();active=null;storeSeq++;closed=null;toggle.disabled=true;
   for(const a of entries){a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.tabIndex=-1;}
   manage.hidden=true;id("home-today").hidden=true;result.hidden=panel.hidden=true;field.value="";
   id("daily-summary").replaceChildren();id("daily-total").textContent="";
   if(modal.open)modal.close();
  }
- function setLaunch(text,disabled=false){launch.textContent=text;launch.disabled=disabled;}
+ function setLaunch(text,disabled=false){loading.hidden=true;launch.hidden=false;launch.textContent=text;launch.disabled=disabled;}
  function signedOut(){
   lock();actions.hidden=true;fallback.hidden=true;
   setLaunch("Google 登入",isInApp||!api);
-  say(isInApp?"請用 Safari 或 Chrome 開啟首頁登入":"登入後直接開啟今日團");
+  say(isInApp?"請用 Safari 或 Chrome 開啟首頁登入":"");
  }
  async function call(path,method,u,g,payload={}){
-  const token=await u.getIdToken();
+  const token=await withTimeout(u.getIdToken());
   if(!same(u,g))throw Error("登入狀態已變更");
-  const res=await fetch(host+path,{method,credentials:"omit",cache:"no-store",signal:AbortSignal.timeout?.(12000),headers:{Authorization:"Bearer "+token,...(method==="POST"?{"Content-Type":"application/json"}:{})},...(method==="POST"?{body:JSON.stringify(payload)}:{})});
-  const data=await res.json();
+  const res=await withTimeout(fetch(host+path,{method,credentials:"omit",cache:"no-store",signal:AbortSignal.timeout?.(12000),headers:{Authorization:"Bearer "+token,...(method==="POST"?{"Content-Type":"application/json"}:{})},...(method==="POST"?{body:JSON.stringify(payload)}:{})}));
+  const data=await withTimeout(res.json());
   if(!res.ok)throw Error(data.error||"暫時無法操作");
   return data;
  }
@@ -218,7 +276,7 @@ h1{margin:0}
   if(!same(u,g))return false;
   if(!/^\/i\/[a-f0-9]{64}\/$/.test(data?.path||"")||!Number.isSafeInteger(data.expires)||data.expires<=now())throw Error("暫時無法確認今日團，請重試");
   active={path:data.path,expires:data.expires,uid:u.uid};
-  if(!manageMode){setLaunch("開啟今日團…",true);say("今日團已就緒");return await enterHost();}
+  if(!manageMode){return await openHost();}
   for(const a of entries){a.href=host+active.path+a.dataset.store+"/";a.removeAttribute("aria-disabled");a.removeAttribute("tabindex");}
   actions.hidden=false;manage.hidden=false;id("home-today").hidden=false;fallback.hidden=true;
   setLaunch("分享今日連結");say("今日限定・今晚 00:00 失效");
@@ -230,7 +288,7 @@ h1{margin:0}
   if(!user||signingOut)return Promise.resolve(false);
   if(pending&&pending.epoch===epoch)return pending.promise;
   const u=user,g=epoch;
-  lock();actions.hidden=false;setLaunch("準備今日團…",true);say("正在準備今日團");
+  lock();actions.hidden=true;busy();
   const work=(async()=>{
    try{
     let data=await call("/host/api/invite","GET",u,g);
@@ -246,39 +304,56 @@ h1{margin:0}
   })();
   pending={epoch:g,promise:work};return work;
  }
+ function revokeFailed(reason){
+  epoch++;pending=null;user=null;signingOut=false;logoutRevoked=false;initError=true;
+  lock();actions.hidden=true;fallback.hidden=true;setLaunch("重新載入");say(reason);
+ }
  async function changeAccount(next){
-  const previous=user?.uid||recordedUid(),alreadyRevoked=signingOut&&logoutRevoked&&!next,g=++epoch;pending=null;entryWork=null;user=next;popupBusy=false;signingOut=false;logoutRevoked=false;lock();actions.hidden=!next;
+  if(initError)return;
+  const previous=user?.uid||recordedUid(),alreadyRevoked=signingOut&&logoutRevoked&&!next,g=++epoch;pending=null;clearEntry();user=next;popupBusy=false;signingOut=false;logoutRevoked=false;lock();actions.hidden=true;
   // Other tabs and initial cached sign-out must remove old bridge permission too.
-  if(!alreadyRevoked&&((previous&&previous!==next?.uid)||(!next&&browserKey(false)))){
-   setLaunch("確認登入…",true);say("正在確認主揪權限");
-   try{await revokeBrowser();}
-   catch(e){if(g===epoch){user=null;signedOut();say("尚未撤銷舊主揪權限，請重新載入並重試");}return;}
+  if(!alreadyRevoked&&(revokePending()||(previous&&previous!==next?.uid)||(!next&&browserKey(false)))){
+   busy();
+   try{await withTimeout(revokeBrowser());}
+   catch(e){if(g===epoch)revokeFailed("尚未撤銷舊主揪權限，請重新載入並重試");return;}
+   if(g!==epoch)return;
+  }else{
+   // A duplicate observer callback still waits for older revocations.
+   try{await withTimeout(revokeQueue);}
+   catch(e){if(g===epoch)revokeFailed("尚未撤銷舊主揪權限，請重新載入並重試");return;}
    if(g!==epoch)return;
   }
   recordUid(next?.uid||"");
   if(next)void loadToday();else signedOut();
  }
  async function initialize(){
-  setLaunch("準備登入…",true);say("正在確認登入狀態");fallback.hidden=true;initError=false;
+  busy();fallback.hidden=true;initError=false;
+  let initialTimer=0,blocked=false;
+  function unavailable(reason){
+   if(blocked)return;blocked=true;clearTimeout(initialTimer);
+   epoch++;pending=null;user=null;api=null;initError=true;lock();
+   actions.hidden=true;fallback.hidden=true;setLaunch("重新載入");say(reason);
+  }
   try{
-   const [app,firebase]=await Promise.all([import(sdk+"/firebase-app.js"),import(sdk+"/firebase-auth.js")]);
+   const [app,firebase]=await withTimeout(Promise.all([import(sdk+"/firebase-app.js"),import(sdk+"/firebase-auth.js")]));
    api=firebase;
    auth=api.initializeAuth(app.initializeApp(config,"drinks-host"),{persistence:[api.indexedDBLocalPersistence,api.browserLocalPersistence],popupRedirectResolver:api.browserPopupRedirectResolver});
-   api.onAuthStateChanged(auth,changeAccount);
-  }catch{
-   api=null;initError=true;lock();setLaunch("重新載入",false);say("無法載入登入，可重新載入或用備用入口");fallback.hidden=false;
+   initialTimer=setTimeout(()=>unavailable("確認登入逾時，請重新載入"),12000);
+   api.onAuthStateChanged(auth,(next)=>{if(blocked)return;clearTimeout(initialTimer);void changeAccount(next);},()=>unavailable("無法確認登入，請重新載入"));
+  }catch(e){
+   unavailable(e?.name==="TimeoutError"?"載入登入逾時，請重新載入":"無法載入登入，請重新載入");
   }
  }
  function login(){
   if(isInApp||!api||!auth||popupBusy)return;
-  popupBusy=true;setLaunch("登入中…",true);say("請在 Google 視窗選擇帳號");
+  popupBusy=true;busy();
   const provider=new api.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});
   const g=epoch;
   api.signInWithPopup(auth,provider).catch(e=>{
    if(epoch!==g)return;
    setLaunch("Google 登入");
    if(e.code==="auth/popup-closed-by-user"||e.code==="auth/cancelled-popup-request")say("登入已取消，可再試一次");
-   else{say("無法直接登入，可使用備用入口");fallback.hidden=false;}
+   else{say("無法直接登入，請重試");fallback.hidden=!manageMode;}
   }).finally(()=>{if(epoch===g){popupBusy=false;if(!user)setLaunch("Google 登入",false);}});
  }
  function openDialog(kind){
@@ -306,37 +381,48 @@ h1{margin:0}
  }
  launch.addEventListener("click",()=>{
   if(initError){location.reload();return;}
-  if(valid()){void shareNow();return;}
+  if(valid()){if(manageMode)void shareNow();else void openHost();return;}
   if(user){void loadToday();return;}
   login();
  });
  logout.addEventListener("click",async()=>{
   if(!auth||signingOut)return;
-  signingOut=true;epoch++;pending=null;lock();actions.hidden=true;setLaunch("登出中…",true);say("正在登出");
-  try{await revokeBrowser();logoutRevoked=true;recordUid("");await api.signOut(auth);if(signingOut)void changeAccount(null);}
-  catch{signingOut=false;logoutRevoked=false;void changeAccount(auth.currentUser);say("暫時無法安全登出，請重試");}
+  signingOut=true;const logoutEpoch=++epoch;pending=null;lock();actions.hidden=true;setLaunch("登出中…",true);say("正在登出");
+  try{await withTimeout(revokeBrowser());if(epoch!==logoutEpoch||!signingOut)return;logoutRevoked=true;recordUid("");await api.signOut(auth);if(signingOut)void changeAccount(null);}
+  catch{if(epoch!==logoutEpoch)return;revokeFailed("暫時無法安全登出，請重新載入並重試");}
  });
  for(const a of entries)a.addEventListener("click",e=>{
   e.preventDefault();
-  if(valid()){openHost(a.dataset.store);return;}
+  if(valid()&&manageMode){openHost(a.dataset.store);return;}
   if(user){const u=user,g=epoch;void loadToday().then(ok=>{if(ok&&same(u,g)&&valid()&&manageMode)openHost(a.dataset.store);});}
  });
  function expireIfNeeded(){if(user&&!valid()&&!signingOut&&!pending)void loadToday();}
- addEventListener("pageshow",event=>{if(event.persisted)entryWork=null;expireIfNeeded();});
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)expireIfNeeded();});
+ addEventListener("pagehide",()=>{if(entryWork)clearTimeout(entryWork.timer);});
+ addEventListener("pageshow",event=>{
+  if(event.persisted){const had=!!entryWork;clearEntry();if(had&&!manageMode&&valid())showEntryRetry("");}
+  expireIfNeeded();
+ });
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(entryWork)checkEntry(entryWork);expireIfNeeded();}});
  id("home-today").addEventListener("click",()=>{if(valid())openHost();});
  manage.addEventListener("click",()=>{if(openDialog("manage"))void renderStore();else void loadToday();});
+ // Match current store form config labels; keep unknown values as received.
+ const commonSizeLabels={M:"M杯",L:"L杯"};
+ const storeSizeLabels={guiji:{L:"單杯"},laolai:{L:"杯裝 660mL"},hachiyo:{L:"L杯 22oz","茶乳":"茶乳","乳茶":"乳茶"}};
+ function summarySizeLabel(storeName,size){
+  const labels=Object.prototype.hasOwnProperty.call(storeSizeLabels,storeName)?storeSizeLabels[storeName]:commonSizeLabels;
+  return Object.prototype.hasOwnProperty.call(labels,size)?labels[size]:size;
+ }
  async function renderStore(action="summary"){
   if(!valid())return;
-  const seq=++storeSeq,u=user,g=epoch,a=active;closed=null;toggle.disabled=true;
+  const seq=++storeSeq,u=user,g=epoch,a=active,storeName=store.value;closed=null;toggle.disabled=true;
   id("daily-summary").replaceChildren();id("daily-total").textContent="正在更新";
   try{
-   const data=await call("/host/api/store/"+store.value+"/"+action,action==="summary"?"GET":"POST",u,g);
+   const data=await call("/host/api/store/"+storeName+"/"+action,action==="summary"?"GET":"POST",u,g);
    if(seq!==storeSeq||!same(u,g)||a!==active||!valid())return;
    closed=!!data.closed;toggle.textContent=closed?"恢復收單":"停止收單";toggle.disabled=false;
    const rows=data.summary?.groups||[];
    id("daily-total").textContent=rows.length?"共 "+rows.reduce((n,row)=>n+row.qty,0)+" 杯｜NT$"+data.summary.total:"尚無登記";
-   for(const row of rows){const li=document.createElement("li");li.textContent=row.drink+"｜"+[row.size,row.sugar,row.ice].join("・")+" × "+row.qty+" 杯";id("daily-summary").append(li);}
+   for(const row of rows){const li=document.createElement("li");li.textContent=row.drink+"｜"+[summarySizeLabel(storeName,row.size),row.sugar,row.ice].join("・")+" × "+row.qty+" 杯";id("daily-summary").append(li);}
   }catch(e){if(seq===storeSeq&&same(u,g))id("daily-total").textContent=e.message;}
  }
  store.onchange=id("daily-refresh").onclick=()=>renderStore();
