@@ -166,7 +166,9 @@ h1{margin:0}
   if(pending){localStorage.setItem(storageRevoke,key);if(pendingRevocationKey()!==key)throw Error("無法保存主揪撤權狀態");}
   else if(existing===key)localStorage.removeItem(storageRevoke);
  }
- let entryWork=null,logoutRevoked=false;
+ let entryWork=null,logoutRevoked=false,idleTimer=0,idleNotice=false;
+ const idleMessage="已連續 14 天未使用，請重新 Google 登入";
+ function clearIdle(){clearTimeout(idleTimer);idleTimer=0;}
  function browserKey(create=true){
   try{
    let key=localStorage.getItem(storageKey);
@@ -262,14 +264,19 @@ h1{margin:0}
  function signedOut(){
   lock();actions.hidden=true;fallback.hidden=true;
   setLaunch("Google 登入",isInApp||!api);
-  say(isInApp?"請用 Safari 或 Chrome 開啟首頁登入":"");
+  say(isInApp?"請用 Safari 或 Chrome 開啟首頁登入":idleNotice?idleMessage:"");
  }
  async function call(path,method,u,g,payload={}){
   const token=await withTimeout(u.getIdToken());
   if(!same(u,g))throw Error("登入狀態已變更");
   const res=await withTimeout(fetch(host+path,{method,credentials:"omit",cache:"no-store",signal:AbortSignal.timeout?.(12000),headers:{Authorization:"Bearer "+token,...(method==="POST"?{"Content-Type":"application/json"}:{})},...(method==="POST"?{body:JSON.stringify(payload)}:{})}));
   const data=await withTimeout(res.json());
-  if(!res.ok)throw Error(data.error||"暫時無法操作");
+  if(!same(u,g))throw Error("登入狀態已變更");
+  if(!res.ok){
+   if(res.status===401&&data.code==="idle_expired")void expireLogin(u,g);
+   throw Error(data.error||"暫時無法操作");
+  }
+  if(Number.isSafeInteger(data.idleExpires))armIdle(u,g,data.idleExpires);
   return data;
  }
  async function activate(data,u,g){
@@ -280,7 +287,7 @@ h1{margin:0}
   for(const a of entries){a.href=host+active.path+a.dataset.store+"/";a.removeAttribute("aria-disabled");a.removeAttribute("tabindex");}
   actions.hidden=false;manage.hidden=false;id("home-today").hidden=false;fallback.hidden=true;
   setLaunch("分享今日連結");say("今日限定・今晚 00:00 失效");
-  clearTimeout(expiryTimer);expiryTimer=setTimeout(()=>{if(same(u,g)){lock();void loadToday();}},Math.max(0,active.expires-now()+20));
+  clearTimeout(expiryTimer);expiryTimer=setTimeout(()=>{if(same(u,g)){lock();setLaunch("開啟今日團");say("");}},Math.max(0,active.expires-now()+20));
   return true;
  }
  function loadToday(){
@@ -304,12 +311,43 @@ h1{margin:0}
   })();
   pending={epoch:g,promise:work};return work;
  }
+ function armIdle(u,g,deadline){
+  clearIdle();
+  if(!same(u,g))return;
+  idleTimer=setTimeout(async()=>{
+   if(!same(u,g))return;
+   try{await call("/host/api/session","GET",u,g);}
+   catch(e){if(same(u,g))armIdle(u,g,now()+60000);}
+  },Math.max(60000,Math.min(14*86400000,deadline-now()+100)));
+ }
+ async function expireLogin(u,g){
+  if(!same(u,g))return;
+  idleNotice=true;
+  await performLogout(true);
+ }
+ async function performLogout(idle=false){
+  if(!auth||signingOut)return;
+  if(!idle)idleNotice=false;
+  clearIdle();signingOut=true;const logoutEpoch=++epoch;pending=null;lock();actions.hidden=true;setLaunch("登出中…",true);say("正在登出");
+  try{
+   await withTimeout(revokeBrowser());
+   if(epoch!==logoutEpoch||!signingOut)return;
+   logoutRevoked=true;recordUid("");await withTimeout(api.signOut(auth));
+   if(signingOut)void changeAccount(null);
+  }catch{
+   if(epoch!==logoutEpoch)return;
+   // The server has already denied an idle login. Clear its local Firebase session even if bridge cleanup stalled.
+   if(idle&&signingOut){try{await withTimeout(api.signOut(auth));}catch{}if(epoch!==logoutEpoch)return;}
+   revokeFailed("暫時無法安全登出，請重新載入並重試");
+  }
+ }
  function revokeFailed(reason){
-  epoch++;pending=null;user=null;signingOut=false;logoutRevoked=false;initError=true;
+  clearIdle();epoch++;pending=null;user=null;signingOut=false;logoutRevoked=false;initError=true;
   lock();actions.hidden=true;fallback.hidden=true;setLaunch("重新載入");say(reason);
  }
  async function changeAccount(next){
   if(initError)return;
+  clearIdle();if(next)idleNotice=false;
   const previous=user?.uid||recordedUid(),alreadyRevoked=signingOut&&logoutRevoked&&!next,g=++epoch;pending=null;clearEntry();user=next;popupBusy=false;signingOut=false;logoutRevoked=false;lock();actions.hidden=true;
   // Other tabs and initial cached sign-out must remove old bridge permission too.
   if(!alreadyRevoked&&(revokePending()||(previous&&previous!==next?.uid)||(!next&&browserKey(false)))){
@@ -331,7 +369,7 @@ h1{margin:0}
   let initialTimer=0,blocked=false;
   function unavailable(reason){
    if(blocked)return;blocked=true;clearTimeout(initialTimer);
-   epoch++;pending=null;user=null;api=null;initError=true;lock();
+   clearIdle();epoch++;pending=null;user=null;api=null;initError=true;lock();
    actions.hidden=true;fallback.hidden=true;setLaunch("重新載入");say(reason);
   }
   try{
@@ -346,7 +384,7 @@ h1{margin:0}
  }
  function login(){
   if(isInApp||!api||!auth||popupBusy)return;
-  popupBusy=true;busy();
+  idleNotice=false;popupBusy=true;busy();
   const provider=new api.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});
   const g=epoch;
   api.signInWithPopup(auth,provider).catch(e=>{
@@ -367,6 +405,7 @@ h1{margin:0}
  async function shareNow(){
   if(!valid()||shareBusy)return;
   const a=active,url=host+a.path;shareBusy=true;
+  void call("/host/api/invite","GET",user,epoch).catch(()=>{});
   try{if(navigator.share){
    try{await navigator.share({title:"今天喝什麼｜朋友團",url});return;}
    catch(e){if(e?.name==="AbortError")return;}
@@ -385,12 +424,7 @@ h1{margin:0}
   if(user){void loadToday();return;}
   login();
  });
- logout.addEventListener("click",async()=>{
-  if(!auth||signingOut)return;
-  signingOut=true;const logoutEpoch=++epoch;pending=null;lock();actions.hidden=true;setLaunch("登出中…",true);say("正在登出");
-  try{await withTimeout(revokeBrowser());if(epoch!==logoutEpoch||!signingOut)return;logoutRevoked=true;recordUid("");await api.signOut(auth);if(signingOut)void changeAccount(null);}
-  catch{if(epoch!==logoutEpoch)return;revokeFailed("暫時無法安全登出，請重新載入並重試");}
- });
+ logout.addEventListener("click",()=>performLogout());
  for(const a of entries)a.addEventListener("click",e=>{
   e.preventDefault();
   if(valid()&&manageMode){openHost(a.dataset.store);return;}
@@ -430,6 +464,7 @@ h1{margin:0}
  id("daily-copy").onclick=()=>{
   if(!valid())return;
   const a=active,url=host+a.path;
+  void call("/host/api/invite","GET",user,epoch).catch(()=>{});
   function manual(){if(!valid()||active!==a)return;try{field.focus();field.select();field.setSelectionRange(0,field.value.length);}catch{}note("請長按網址 → 複製");}
   if(!navigator.clipboard?.writeText){manual();return;}
   navigator.clipboard.writeText(url).then(()=>{if(valid()&&active===a)note("已複製今日連結");},manual);
