@@ -1,0 +1,265 @@
+{
+  "version": "2026-12-25",
+  "resources": [
+    {
+      "id": "3D01",
+      "category": "模型",
+      "name": "Three.js Cars 車輛組",
+      "author": "Neill Bogie",
+      "license": "CC BY 4.0",
+      "format": "GLB · 4 原檔",
+      "status": "已下載／原檔核對",
+      "description": "低多邊皮卡、廂型車、賽車及完整組；保留輪子可分離旋轉，適合動畫車流。使用須署名。",
+      "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/README.md",
+      "keywords": "車輛 traffic 輪子 GLB"
+    },
+    {
+      "id": "3D02",
+      "category": "模型",
+      "name": "Quaternius LowPoly Cars",
+      "author": "Quaternius",
+      "license": "CC0",
+      "format": "FBX / OBJ / BLEND",
+      "status": "來源已核對",
+      "description": "一般車輛與休旅車素材；匯入 Blender 轉 GLB，適合微縮城市。",
+      "source": "https://quaternius.itch.io/lowpoly-cars",
+      "keywords": "車輛 sedan SUV car traffic"
+    },
+    {
+      "id": "3D03",
+      "category": "模型",
+      "name": "KayKit Dungeon Pack",
+      "author": "Kay Lousberg",
+      "license": "CC0",
+      "format": "GLB / glTF",
+      "status": "來源已核對",
+      "description": "模組化地牢、石牆、道具；可做魔法場景，付費附加檔不視為已取得。",
+      "source": "https://kaylousberg.itch.io/kaykit-dungeon-pack",
+      "keywords": "建築 石柱 牆 道具 魔法"
+    },
+    {
+      "id": "3D04",
+      "category": "模型",
+      "name": "Universal Base Characters",
+      "author": "Quaternius",
+      "license": "CC0",
+      "format": "模型包 / 骨架",
+      "status": "來源已核對",
+      "description": "人形基礎模型，與同系列動作包搭配；先確認版本和骨架相容。",
+      "source": "https://quaternius.com/packs/universalbasecharacters.html",
+      "keywords": "人物 角色 骨架"
+    },
+    {
+      "id": "3D05",
+      "category": "動畫",
+      "name": "Universal Animation Library 2",
+      "author": "Quaternius",
+      "license": "CC0",
+      "format": "人形動作 / BLEND 視版本",
+      "status": "來源已核對",
+      "description": "適合走路、肢體動作的骨架動畫，使用前核對免費版本、骨架與根運動。",
+      "source": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "keywords": "人物 動作 步行 retarget"
+    },
+    {
+      "id": "3D06",
+      "category": "動畫",
+      "name": "Ultimate Animated Animal Pack",
+      "author": "Quaternius",
+      "license": "CC0",
+      "format": "FBX / OBJ / glTF / BLEND",
+      "status": "來源已核對",
+      "description": "現成動物與多種動畫，節省骨架綁定與基本步態的製作。",
+      "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "keywords": "動物 走路 奔跑"
+    },
+    {
+      "id": "3D07",
+      "category": "材質",
+      "name": "Poly Haven",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "format": "HDRI / PBR / 模型",
+      "status": "來源已核對",
+      "description": "寫實環境光、模型與材質，先下載合適解析度而非最大檔案。",
+      "source": "https://polyhaven.com/license",
+      "keywords": "天空 光影 環境 HDRI 紋理"
+    },
+    {
+      "id": "3D08",
+      "category": "材質",
+      "name": "ambientCG",
+      "author": "ambientCG",
+      "license": "CC0",
+      "format": "PBR / HDRI / 模型",
+      "status": "來源已核對",
+      "description": "石材、磚牆、木材、金屬等 PBR 材質；注意正確色域與貼圖大小。",
+      "source": "https://docs.ambientcg.com/license/",
+      "keywords": "石牆 木材 金屬 紋理 貼圖"
+    },
+    {
+      "id": "3D09",
+      "category": "引擎",
+      "name": "Three.js",
+      "author": "Three.js contributors",
+      "license": "MIT（程式）",
+      "format": "JavaScript / WebGL / WebGPU",
+      "status": "來源已核對",
+      "description": "網頁 3D 場景與互動、GLTFLoader、動畫、相機。範例素材授權須另核對。",
+      "source": "https://github.com/mrdoob/three.js",
+      "keywords": "three js 引擎 網頁 gltf"
+    },
+    {
+      "id": "3D10",
+      "category": "引擎",
+      "name": "Babylon.js",
+      "author": "Babylon.js contributors",
+      "license": "Apache-2.0（程式）",
+      "format": "JavaScript / TypeScript",
+      "status": "來源已核對",
+      "description": "完整渲染引擎與互動工具；適合場景、遊戲、物理與模型載入。",
+      "source": "https://github.com/BabylonJS/Babylon.js",
+      "keywords": "引擎 網頁 game"
+    },
+    {
+      "id": "3D11",
+      "category": "工具",
+      "name": "Blender glTF Import / Export",
+      "author": "KhronosGroup / Blender",
+      "license": "Apache-2.0（外掛程式）",
+      "format": "BLEND ↔ GLB / glTF",
+      "status": "來源已核對",
+      "description": "Blender 模型、材質及動畫匯出，依實際版本驗貼圖與相容性。",
+      "source": "https://github.com/KhronosGroup/glTF-Blender-IO",
+      "keywords": "blender 轉檔 GLB"
+    },
+    {
+      "id": "3D12",
+      "category": "工具",
+      "name": "glTF Transform",
+      "author": "Don McCurdy",
+      "license": "MIT（程式）",
+      "format": "CLI / SDK",
+      "status": "來源已核對",
+      "description": "檢查、合併、裁剪、調整與壓縮 glTF；動畫物件不能隨意合併節點。",
+      "source": "https://github.com/donmccurdy/glTF-Transform",
+      "keywords": "gltf 壓縮 draco KTX2"
+    },
+    {
+      "id": "3D13",
+      "category": "工具",
+      "name": "Draco",
+      "author": "Google",
+      "license": "Apache-2.0（程式）",
+      "format": "幾何壓縮 / 解碼器",
+      "status": "來源已核對",
+      "description": "減少 3D 幾何傳輸大小，使用支援的解碼器並保留備援。",
+      "source": "https://github.com/google/draco",
+      "keywords": "壓縮 三角面 geometry"
+    },
+    {
+      "id": "3D14",
+      "category": "工具",
+      "name": "meshoptimizer",
+      "author": "Arseny Kapoulkine",
+      "license": "MIT（程式）",
+      "format": "網格最佳化 / 壓縮",
+      "status": "來源已核對",
+      "description": "優化網格資料、簡化或壓縮；必須比較畫面與動畫。",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "keywords": "mesh 網格 效能 壓縮"
+    },
+    {
+      "id": "3D15",
+      "category": "工具",
+      "name": "three-mesh-bvh",
+      "author": "Garrett Johnson",
+      "license": "MIT（程式）",
+      "format": "Three.js BVH",
+      "status": "來源已核對",
+      "description": "網格空間查詢與射線加速，可用於相機、互動與碰撞的檢查。",
+      "source": "https://github.com/gkjohnson/three-mesh-bvh",
+      "keywords": "碰撞 射線 camera 選取"
+    },
+    {
+      "id": "3D16",
+      "category": "驗收",
+      "name": "glTF Sample Assets",
+      "author": "KhronosGroup 與各作者",
+      "license": "逐模型授權",
+      "format": "GLB / glTF",
+      "status": "來源已核對",
+      "description": "標準模型測試庫；個別模型的 LICENSE 不同，使用時逐一核對。",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "keywords": "測試 動畫 材質 samples"
+    },
+    {
+      "id": "3D17",
+      "category": "驗收",
+      "name": "glTF Validator",
+      "author": "KhronosGroup",
+      "license": "Apache-2.0（程式）",
+      "format": "驗證工具",
+      "status": "來源已核對",
+      "description": "檢查 GLB/glTF 規格及錯誤，仍須實際桌機、手機與備援驗收。",
+      "source": "https://github.com/KhronosGroup/glTF-Validator",
+      "keywords": "驗證 QA 測試"
+    },
+    {
+      "id": "3D18",
+      "category": "實作",
+      "name": "Blender × Three.js 3D 美術館",
+      "author": "本倉庫",
+      "license": "本專案；外部素材另核對",
+      "format": "10 種互動示範",
+      "status": "已上線",
+      "description": "已建置的 3D 互動展示，可檢視畫面、互動、場景與資產整合。",
+      "source": "https://tony197653.github.io/bot/3d-gallery/",
+      "keywords": "展示館 gallery 本站"
+    }
+  ],
+  "local_assets": {
+    "author": "Neill Bogie",
+    "copyright": "© 2020 Neill Bogie",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/README.md",
+    "commit": "ca560f142239376952b9ca09c992095c95a04e65",
+    "checked_date": "2026-12-25",
+    "changes": "Original GLB files unmodified; catalogue thumbnails rendered from the original models. Preserve author, source, license and change notice upon redistribution.",
+    "assets": [
+      {
+        "name": "皮卡貨車",
+        "file": "car1_truck.glb",
+        "bytes": 104972,
+        "triangles": 1634,
+        "sha256": "7355fe2d2b9fc8a2d4461c7c297fb68129596c788fd96d1d800eeb9b00caeef5",
+        "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/car1_truck.glb"
+      },
+      {
+        "name": "直線賽車",
+        "file": "car2_dragster.glb",
+        "bytes": 146264,
+        "triangles": 2308,
+        "sha256": "b5d7360b806da8a65de96f20668c2b3652743f93580e4f308136f0ff4ec8b635",
+        "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/car2_dragster.glb"
+      },
+      {
+        "name": "小型廂型車",
+        "file": "car3_minivan.glb",
+        "bytes": 92460,
+        "triangles": 1376,
+        "sha256": "94ca28507fddc91d9f1d1968d632074ba5a3d58632deffffc248ebaea88f69a9",
+        "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/car3_minivan.glb"
+      },
+      {
+        "name": "完整車輛組",
+        "file": "cars_big_set.glb",
+        "bytes": 1426028,
+        "triangles": 21854,
+        "sha256": "96588461c4dc06cd472555399d7b0ee4f5304180333fb87bc7aa1ab670868355",
+        "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/cars_big_set.glb"
+      }
+    ]
+  }
+}
