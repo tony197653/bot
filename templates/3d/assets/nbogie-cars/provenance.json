@@ -1,0 +1,44 @@
+{
+  "author": "Neill Bogie",
+  "copyright": "© 2020 Neill Bogie",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/README.md",
+  "commit": "ca560f142239376952b9ca09c992095c95a04e65",
+  "checked_date": "2026-12-25",
+  "changes": "Original GLB files unmodified; catalogue thumbnails rendered from the original models. Preserve author, source, license and change notice upon redistribution.",
+  "assets": [
+    {
+      "name": "皮卡貨車",
+      "file": "car1_truck.glb",
+      "bytes": 104972,
+      "triangles": 1634,
+      "sha256": "7355fe2d2b9fc8a2d4461c7c297fb68129596c788fd96d1d800eeb9b00caeef5",
+      "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/car1_truck.glb"
+    },
+    {
+      "name": "直線賽車",
+      "file": "car2_dragster.glb",
+      "bytes": 146264,
+      "triangles": 2308,
+      "sha256": "b5d7360b806da8a65de96f20668c2b3652743f93580e4f308136f0ff4ec8b635",
+      "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/car2_dragster.glb"
+    },
+    {
+      "name": "小型廂型車",
+      "file": "car3_minivan.glb",
+      "bytes": 92460,
+      "triangles": 1376,
+      "sha256": "94ca28507fddc91d9f1d1968d632074ba5a3d58632deffffc248ebaea88f69a9",
+      "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/car3_minivan.glb"
+    },
+    {
+      "name": "完整車輛組",
+      "file": "cars_big_set.glb",
+      "bytes": 1426028,
+      "triangles": 21854,
+      "sha256": "96588461c4dc06cd472555399d7b0ee4f5304180333fb87bc7aa1ab670868355",
+      "source": "https://github.com/nbogie/three-js-cars-2/blob/ca560f142239376952b9ca09c992095c95a04e65/models/cars_big_set.glb"
+    }
+  ]
+}
