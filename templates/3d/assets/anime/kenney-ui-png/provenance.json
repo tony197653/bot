@@ -1,0 +1,900 @@
+{
+  "id": "3D29",
+  "title": "Kenney UI Pack 圖形",
+  "author": "Kenney Vleugels",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://kenney.nl/assets/ui-pack",
+  "checked_date": "2026-12-25",
+  "source_version": "原圖鏡像 2021-04-24；授權隨包",
+  "source_commit": "6ab7fc90e56163e16873d618343eb2a7c7631019",
+  "source_archive_sha256": null,
+  "mirror": "https://github.com/ereborstudios/kenney-ui-pack",
+  "scope": "146 張原始 PNG 按鈕、面板、勾選及滑桿。只收入圖像，刻意排除鏡像中的音效、字型及程式；需自行設計介面組合。",
+  "changes": "Original assets unmodified; subset selection and preview composition only.",
+  "original_files": [
+    {
+      "file": "sprites/blue_boxCheckmark.png",
+      "bytes": 771,
+      "sha256": "73964cb7db18614bc7ee2ec8fa06520790a63ec44687da698a90d2f1274a16c1",
+      "source_path": "sprites/blue_boxCheckmark.png"
+    },
+    {
+      "file": "sprites/blue_boxCross.png",
+      "bytes": 715,
+      "sha256": "524712a4d3a84e5aace576d136918051d72e771561386c2f670bbe1c51d0edfb",
+      "source_path": "sprites/blue_boxCross.png"
+    },
+    {
+      "file": "sprites/blue_boxTick.png",
+      "bytes": 974,
+      "sha256": "5ac95414893817486eb9c32c34d966bc86a7c3fcc2e3de64ada0831f44e6186f",
+      "source_path": "sprites/blue_boxTick.png"
+    },
+    {
+      "file": "sprites/blue_button00.png",
+      "bytes": 530,
+      "sha256": "0d0c8f3754309171cb31c32b9fc41054fea81b224357f6875d3fb47eb69bc165",
+      "source_path": "sprites/blue_button00.png"
+    },
+    {
+      "file": "sprites/blue_button01.png",
+      "bytes": 447,
+      "sha256": "9fe632c0117a57c0fa4b94a94530a6b301ea3be381b2df245b4b748e4ae0e65f",
+      "source_path": "sprites/blue_button01.png"
+    },
+    {
+      "file": "sprites/blue_button02.png",
+      "bytes": 551,
+      "sha256": "6d05e5e386cc7aa23daf758c95638888c4d9a0039d978919e2d735a055d8b35f",
+      "source_path": "sprites/blue_button02.png"
+    },
+    {
+      "file": "sprites/blue_button03.png",
+      "bytes": 471,
+      "sha256": "b85bd0644b6e716c31250e950caf4b2ec667bcc166ad1305d46422bd050f9e12",
+      "source_path": "sprites/blue_button03.png"
+    },
+    {
+      "file": "sprites/blue_button04.png",
+      "bytes": 688,
+      "sha256": "f6a30a219b720017627662dd7386b7b4ee685ee9d721c2c071c5351b91336fe1",
+      "source_path": "sprites/blue_button04.png"
+    },
+    {
+      "file": "sprites/blue_button05.png",
+      "bytes": 605,
+      "sha256": "966c46554970e51a1c9f5f9e78b3cb72838a1df5413d3747773c7a00cd0ed2e3",
+      "source_path": "sprites/blue_button05.png"
+    },
+    {
+      "file": "sprites/blue_button06.png",
+      "bytes": 438,
+      "sha256": "6ed3d3139dfe8b2528065bba46a24df9c9b9486d64032e98e8429e7166dff55a",
+      "source_path": "sprites/blue_button06.png"
+    },
+    {
+      "file": "sprites/blue_button07.png",
+      "bytes": 459,
+      "sha256": "c30a4483c3106a5ce97458cbda7103318c8c9ffa465e5d436a630435539d8589",
+      "source_path": "sprites/blue_button07.png"
+    },
+    {
+      "file": "sprites/blue_button08.png",
+      "bytes": 386,
+      "sha256": "fbe286e0ba392b5d9df7b23f1d1b995d3e411ad1400e12df1be8517f68d6514a",
+      "source_path": "sprites/blue_button08.png"
+    },
+    {
+      "file": "sprites/blue_button09.png",
+      "bytes": 480,
+      "sha256": "ef32053c49fd58db9119d20d096805fd20a885f7f8d97ce1cac29e3660505e9f",
+      "source_path": "sprites/blue_button09.png"
+    },
+    {
+      "file": "sprites/blue_button10.png",
+      "bytes": 415,
+      "sha256": "8db79ad3622505cfa4f88f3925f89d51cd3652eecf4528cd7781f4ebaf1ffb61",
+      "source_path": "sprites/blue_button10.png"
+    },
+    {
+      "file": "sprites/blue_button11.png",
+      "bytes": 639,
+      "sha256": "60b3ced224ac1f997536edf5bdfba27d55145ce3e950e73d855e7e8a4957979b",
+      "source_path": "sprites/blue_button11.png"
+    },
+    {
+      "file": "sprites/blue_button12.png",
+      "bytes": 563,
+      "sha256": "54025cc3dfaa2df6c29cfe03bfb6b75d9d706c3e41a8d57ffe734feeb0b5a490",
+      "source_path": "sprites/blue_button12.png"
+    },
+    {
+      "file": "sprites/blue_button13.png",
+      "bytes": 510,
+      "sha256": "a1668f90ae4cffb4266ef04f6dc67f5b1c966acbd0e738d282befe2ca01adb6d",
+      "source_path": "sprites/blue_button13.png"
+    },
+    {
+      "file": "sprites/blue_checkmark.png",
+      "bytes": 365,
+      "sha256": "a82473228a961ac00af5017389ea9143bfbe9a7e6afdc633ee6597f307f5c22a",
+      "source_path": "sprites/blue_checkmark.png"
+    },
+    {
+      "file": "sprites/blue_circle.png",
+      "bytes": 897,
+      "sha256": "ca77316d3d06d534e60a6d544ee2efffd68602ff35d3c7860340409d4a0fd4a6",
+      "source_path": "sprites/blue_circle.png"
+    },
+    {
+      "file": "sprites/blue_cross.png",
+      "bytes": 295,
+      "sha256": "b2feabe96527ac77037d1cd02b0462eabd58ad618c077ec81c6196464e596bfe",
+      "source_path": "sprites/blue_cross.png"
+    },
+    {
+      "file": "sprites/blue_panel.png",
+      "bytes": 625,
+      "sha256": "0ebc16b176a3982ee84be2ad86a3d0ceb5790479c90394e183a9a2b8e9c7bc6a",
+      "source_path": "sprites/blue_panel.png"
+    },
+    {
+      "file": "sprites/blue_sliderDown.png",
+      "bytes": 441,
+      "sha256": "0e2757329fbeee333a6b79655a5ce7b9c91828a33a7ad134413969ac7f351835",
+      "source_path": "sprites/blue_sliderDown.png"
+    },
+    {
+      "file": "sprites/blue_sliderLeft.png",
+      "bytes": 507,
+      "sha256": "db170aa20b43c50fd476516dc658726cd473cbf5518abed37f97d329c6a5f558",
+      "source_path": "sprites/blue_sliderLeft.png"
+    },
+    {
+      "file": "sprites/blue_sliderRight.png",
+      "bytes": 506,
+      "sha256": "4bc6be7c0141e566a47eb76577427dbf22733c4cd5dc2155c6efabe67debcdc3",
+      "source_path": "sprites/blue_sliderRight.png"
+    },
+    {
+      "file": "sprites/blue_sliderUp.png",
+      "bytes": 423,
+      "sha256": "8d42be9b01028b96e5d737fe6a304da12f11201cc7b84800a8a2b69f5733d2ef",
+      "source_path": "sprites/blue_sliderUp.png"
+    },
+    {
+      "file": "sprites/blue_tick.png",
+      "bytes": 292,
+      "sha256": "116268c305a64e360ba7dfc3a6b98cb8c8762ffa2140607e23cefe977066db81",
+      "source_path": "sprites/blue_tick.png"
+    },
+    {
+      "file": "sprites/dropdownBottom.png",
+      "bytes": 1164,
+      "sha256": "5a9b74d2fb6658e730219ab6a3f72b497bba72f971e2879c72f1a522cd6df481",
+      "source_path": "sprites/dropdownBottom.png"
+    },
+    {
+      "file": "sprites/dropdownMid.png",
+      "bytes": 995,
+      "sha256": "ba6d664d9c22e4f1f895f2f1679455f997e3ee1fd6939ba3e1cb8e7a22b639e2",
+      "source_path": "sprites/dropdownMid.png"
+    },
+    {
+      "file": "sprites/dropdownTop.png",
+      "bytes": 1261,
+      "sha256": "1b4036e76cd07a0772372862791ccdd07b8e61ebbbdc4d554c9bc854fc6a8c50",
+      "source_path": "sprites/dropdownTop.png"
+    },
+    {
+      "file": "sprites/green_boxCheckmark.png",
+      "bytes": 768,
+      "sha256": "8610558c19411d2b42f8f9ad2a15632695e1d1fab04b26e0808a87ab69c0ee28",
+      "source_path": "sprites/green_boxCheckmark.png"
+    },
+    {
+      "file": "sprites/green_boxCross.png",
+      "bytes": 714,
+      "sha256": "3df29149d51ac3782d0d1c10bb550e2cfd5d931c5bd263770f7b2e925761b48b",
+      "source_path": "sprites/green_boxCross.png"
+    },
+    {
+      "file": "sprites/green_boxTick.png",
+      "bytes": 975,
+      "sha256": "f3a09c6d9385654b1ff47321a3c7ff06e0ef5cf60c5a3f5e40de881131915114",
+      "source_path": "sprites/green_boxTick.png"
+    },
+    {
+      "file": "sprites/green_button00.png",
+      "bytes": 524,
+      "sha256": "3046ec0c03b65cfb7899e186ab51357c0727b8461bdc4b5ee842f7d434f3f71a",
+      "source_path": "sprites/green_button00.png"
+    },
+    {
+      "file": "sprites/green_button01.png",
+      "bytes": 448,
+      "sha256": "ee4c7b67dedcb7377f44c5f482ecf6e77a480fd2cb38e17431fa0097b4e2d1e8",
+      "source_path": "sprites/green_button01.png"
+    },
+    {
+      "file": "sprites/green_button02.png",
+      "bytes": 544,
+      "sha256": "464381b7e71da0207865f81a0176423a74c81d42e7ccb2c999da7b7733606b7f",
+      "source_path": "sprites/green_button02.png"
+    },
+    {
+      "file": "sprites/green_button03.png",
+      "bytes": 471,
+      "sha256": "303499520c66f7ca8e415385de6594f311a9c918dac9bed1098573624af74cb3",
+      "source_path": "sprites/green_button03.png"
+    },
+    {
+      "file": "sprites/green_button04.png",
+      "bytes": 664,
+      "sha256": "cc12965509381612f3820cdb5db0aa0e84434b5bb28c7996d4f1770d67aa2680",
+      "source_path": "sprites/green_button04.png"
+    },
+    {
+      "file": "sprites/green_button05.png",
+      "bytes": 577,
+      "sha256": "3ef6f56327330f455bc8cc22f8908fa3e7c636b18b50aefb1fc2a54c4dd8a07b",
+      "source_path": "sprites/green_button05.png"
+    },
+    {
+      "file": "sprites/green_button06.png",
+      "bytes": 440,
+      "sha256": "143622e172970e6167d1cbe01b4e9b726cb4b00df6c7ce3fefd539fd7f35dc9f",
+      "source_path": "sprites/green_button06.png"
+    },
+    {
+      "file": "sprites/green_button07.png",
+      "bytes": 452,
+      "sha256": "5761a3b03cbed7a4345c9ee3039f1cd3b4c58073d7323d92999a0c2cee3e82b9",
+      "source_path": "sprites/green_button07.png"
+    },
+    {
+      "file": "sprites/green_button08.png",
+      "bytes": 386,
+      "sha256": "0dea4eb50b402caca427e9e4be6427639341a23a775a66f53e00a99916dca211",
+      "source_path": "sprites/green_button08.png"
+    },
+    {
+      "file": "sprites/green_button09.png",
+      "bytes": 474,
+      "sha256": "f0efa83386db503e2019912cde21f87dc4bc2c555388b76e01d8e254dfc901ff",
+      "source_path": "sprites/green_button09.png"
+    },
+    {
+      "file": "sprites/green_button10.png",
+      "bytes": 411,
+      "sha256": "b707a1300dd71684ba218652e6369a1e760ec4be328c912b2bf7ecd516ed414a",
+      "source_path": "sprites/green_button10.png"
+    },
+    {
+      "file": "sprites/green_button11.png",
+      "bytes": 577,
+      "sha256": "8348a0326bfb5cb02784fb8054dc21bdd6c50654dea89a808ad5b67a0fdc85e8",
+      "source_path": "sprites/green_button11.png"
+    },
+    {
+      "file": "sprites/green_button12.png",
+      "bytes": 508,
+      "sha256": "630255a79f86c99af0c25b3f06a64d3ffdcf9210240e20bf86ab6ab2c3c9fd1b",
+      "source_path": "sprites/green_button12.png"
+    },
+    {
+      "file": "sprites/green_button13.png",
+      "bytes": 511,
+      "sha256": "8f9b09ac2c6b577d30d229ba0900e35d61e4f307cb5f6bc139c01dcecc977cea",
+      "source_path": "sprites/green_button13.png"
+    },
+    {
+      "file": "sprites/green_checkmark.png",
+      "bytes": 366,
+      "sha256": "67b2ca43a8d654cdf978b3404038dcf930a93889c36a483275db3e6ef06d8dd0",
+      "source_path": "sprites/green_checkmark.png"
+    },
+    {
+      "file": "sprites/green_circle.png",
+      "bytes": 886,
+      "sha256": "aa1b7466c25c7c90e58e24836ab9be79af24edd2faf88b6f859820ed5cb3f8ab",
+      "source_path": "sprites/green_circle.png"
+    },
+    {
+      "file": "sprites/green_cross.png",
+      "bytes": 302,
+      "sha256": "8c2cd8d7c8679a5a74f59ab9590593c14cbaff90a3c4288238938f8eda549482",
+      "source_path": "sprites/green_cross.png"
+    },
+    {
+      "file": "sprites/green_panel.png",
+      "bytes": 632,
+      "sha256": "ed4d300a6f0601b376c660861884473f702140f2d3ce9078c49b891af8e49f0a",
+      "source_path": "sprites/green_panel.png"
+    },
+    {
+      "file": "sprites/green_sliderDown.png",
+      "bytes": 448,
+      "sha256": "261014f58c3702a1a78422718277f739a749a409e7b51d443c06ad04484cba18",
+      "source_path": "sprites/green_sliderDown.png"
+    },
+    {
+      "file": "sprites/green_sliderLeft.png",
+      "bytes": 506,
+      "sha256": "6bce15119bf5cb781906fb68ac236532c48b985ef346c119cc47732f473c4b8c",
+      "source_path": "sprites/green_sliderLeft.png"
+    },
+    {
+      "file": "sprites/green_sliderRight.png",
+      "bytes": 502,
+      "sha256": "e73f9e3e81f2bbe68c09ba9a0e2554aa6babe51d33fa63d81fe5571139b9b93c",
+      "source_path": "sprites/green_sliderRight.png"
+    },
+    {
+      "file": "sprites/green_sliderUp.png",
+      "bytes": 431,
+      "sha256": "1e0d75ab8b37b0d2054b2beb6380d054c10a80743ad35e6938fedea54a2084b2",
+      "source_path": "sprites/green_sliderUp.png"
+    },
+    {
+      "file": "sprites/green_tick.png",
+      "bytes": 293,
+      "sha256": "d679291a1775775a49a8db9d1c4afd6da993de05d4fcea8550d28d8ccb208a67",
+      "source_path": "sprites/green_tick.png"
+    },
+    {
+      "file": "sprites/grey_arrowDownGrey.png",
+      "bytes": 239,
+      "sha256": "73ae565107876d637c9bc58a98443100045d86075d3a52bd0f89808ef3746565",
+      "source_path": "sprites/grey_arrowDownGrey.png"
+    },
+    {
+      "file": "sprites/grey_arrowDownWhite.png",
+      "bytes": 239,
+      "sha256": "6076b56eea1b6222d0c2608f2b984d7522c2d524ec7156fb309d345bd06eec5c",
+      "source_path": "sprites/grey_arrowDownWhite.png"
+    },
+    {
+      "file": "sprites/grey_arrowUpGrey.png",
+      "bytes": 236,
+      "sha256": "a6289d96c8c59b9bc505b88f104f7f39384aaf00481fbf49950fa67654688ff9",
+      "source_path": "sprites/grey_arrowUpGrey.png"
+    },
+    {
+      "file": "sprites/grey_arrowUpWhite.png",
+      "bytes": 232,
+      "sha256": "07430781b5f571d2512e7bedbf741ab4529303de83d90a1d3e0ebab04bc7a97c",
+      "source_path": "sprites/grey_arrowUpWhite.png"
+    },
+    {
+      "file": "sprites/grey_box.png",
+      "bytes": 535,
+      "sha256": "0c9af52e0ddef3dc12253513de6810326c9ac5679fda26148634fb388c95eb35",
+      "source_path": "sprites/grey_box.png"
+    },
+    {
+      "file": "sprites/grey_boxCheckmark.png",
+      "bytes": 752,
+      "sha256": "7e5b7d748e530d4e7bbb1e23cef3d651eb045aee67f7ae4f3362fd533e723808",
+      "source_path": "sprites/grey_boxCheckmark.png"
+    },
+    {
+      "file": "sprites/grey_boxCross.png",
+      "bytes": 703,
+      "sha256": "afcdba899bacc57099e74fe9eba5b633882057605c3a7ff126d89860025edf5a",
+      "source_path": "sprites/grey_boxCross.png"
+    },
+    {
+      "file": "sprites/grey_boxTick.png",
+      "bytes": 952,
+      "sha256": "c1b8119aaee249469437e1105cf8378704c0375e60fb227d649a7d57d945433e",
+      "source_path": "sprites/grey_boxTick.png"
+    },
+    {
+      "file": "sprites/grey_button00.png",
+      "bytes": 426,
+      "sha256": "dca825b8f720abac540422588b92f13bb21b3d8b1ae30d51d8f2e64a294c0e12",
+      "source_path": "sprites/grey_button00.png"
+    },
+    {
+      "file": "sprites/grey_button01.png",
+      "bytes": 501,
+      "sha256": "ec7bd0bc4b1f8b9483bb116bcb1803b0e9d6d1978d0fdd82f767649de1754422",
+      "source_path": "sprites/grey_button01.png"
+    },
+    {
+      "file": "sprites/grey_button02.png",
+      "bytes": 439,
+      "sha256": "876d95c7b5d40e248970dba44cbe21e0b1362437f2beebe028747d2df9897439",
+      "source_path": "sprites/grey_button02.png"
+    },
+    {
+      "file": "sprites/grey_button03.png",
+      "bytes": 573,
+      "sha256": "81df4e1824349efc1fbd63901303e0551655f24a926a04c7b305e1b0f7052811",
+      "source_path": "sprites/grey_button03.png"
+    },
+    {
+      "file": "sprites/grey_button04.png",
+      "bytes": 500,
+      "sha256": "79b41194f565558fd9c247a17eba2168fb475fb263cc3ffab73dbe38a7346053",
+      "source_path": "sprites/grey_button04.png"
+    },
+    {
+      "file": "sprites/grey_button05.png",
+      "bytes": 595,
+      "sha256": "23748c835acbb8801e9caf8271c2771e15538a1c3351b9e356fee1fa0030bad4",
+      "source_path": "sprites/grey_button05.png"
+    },
+    {
+      "file": "sprites/grey_button06.png",
+      "bytes": 583,
+      "sha256": "5796fc14efa0adca20f7d9ea303593b3c04395f56ac359f67f22ca1970cd071e",
+      "source_path": "sprites/grey_button06.png"
+    },
+    {
+      "file": "sprites/grey_button07.png",
+      "bytes": 419,
+      "sha256": "a21f250589f8c5c60294434ffd3e144aa74da9c3262e34d655d517405b7e1431",
+      "source_path": "sprites/grey_button07.png"
+    },
+    {
+      "file": "sprites/grey_button08.png",
+      "bytes": 407,
+      "sha256": "8d60b8745dd1b7db9feea25a80a84686c1953c18908aedafd42efb8309aa4c81",
+      "source_path": "sprites/grey_button08.png"
+    },
+    {
+      "file": "sprites/grey_button09.png",
+      "bytes": 352,
+      "sha256": "4204d63f13e5b9b656e54173cd460576cecffc7a41fc7aa88136efa301ac9e03",
+      "source_path": "sprites/grey_button09.png"
+    },
+    {
+      "file": "sprites/grey_button10.png",
+      "bytes": 426,
+      "sha256": "7d58aaf52d590ac4bb3454f757c3872fb785889799391135b0aeebfb3975795c",
+      "source_path": "sprites/grey_button10.png"
+    },
+    {
+      "file": "sprites/grey_button11.png",
+      "bytes": 370,
+      "sha256": "e6d8741491252e83046a6618ace0393cd4b35e0f2fd191dd0dadf6d091ef3e89",
+      "source_path": "sprites/grey_button11.png"
+    },
+    {
+      "file": "sprites/grey_button12.png",
+      "bytes": 480,
+      "sha256": "8e94f47886ae621aefe10e0f94c4709e6bdc23f696cd9d4ebbc0746711ef5976",
+      "source_path": "sprites/grey_button12.png"
+    },
+    {
+      "file": "sprites/grey_button13.png",
+      "bytes": 414,
+      "sha256": "7b1a164453823e0dc79edfb6063646dbdb413e9931e9c66b95cc765fe29732d2",
+      "source_path": "sprites/grey_button13.png"
+    },
+    {
+      "file": "sprites/grey_button14.png",
+      "bytes": 495,
+      "sha256": "c5d18e40aa69fe0b2bf2476dee78b9b5e8069133e2329cb4959bcdb26cd0363a",
+      "source_path": "sprites/grey_button14.png"
+    },
+    {
+      "file": "sprites/grey_button15.png",
+      "bytes": 489,
+      "sha256": "1686aee23e8f34d3eeb0d96584394615060d2fa528a374f2b861923fbe1acb61",
+      "source_path": "sprites/grey_button15.png"
+    },
+    {
+      "file": "sprites/grey_checkmarkGrey.png",
+      "bytes": 346,
+      "sha256": "b4c8043cc1241dd3b448edf635b10b4260f4d032dd1ad98dae783e84b69a1486",
+      "source_path": "sprites/grey_checkmarkGrey.png"
+    },
+    {
+      "file": "sprites/grey_checkmarkWhite.png",
+      "bytes": 343,
+      "sha256": "c2be25e92c01be6bac727b0b157d8251b0d7b247b4d09232b1ce7d83a0996136",
+      "source_path": "sprites/grey_checkmarkWhite.png"
+    },
+    {
+      "file": "sprites/grey_circle.png",
+      "bytes": 817,
+      "sha256": "b268dc2207c47e5f92c2f04645093193f4d8c90750804d56dbcd0036662e5daa",
+      "source_path": "sprites/grey_circle.png"
+    },
+    {
+      "file": "sprites/grey_crossGrey.png",
+      "bytes": 288,
+      "sha256": "0957a4f67ae3343df10a63b5993fdf6b78c192fda4240a2553e143f430a43958",
+      "source_path": "sprites/grey_crossGrey.png"
+    },
+    {
+      "file": "sprites/grey_crossWhite.png",
+      "bytes": 282,
+      "sha256": "6fe0a4fdea5f2ba84362b9391d65a610b12f4d1bdefa31d0092ffdb32a41e1ef",
+      "source_path": "sprites/grey_crossWhite.png"
+    },
+    {
+      "file": "sprites/grey_panel.png",
+      "bytes": 585,
+      "sha256": "e7c84f98e80e9367602b8a8fd1156b6431386713da598bffe7640f910c701b7e",
+      "source_path": "sprites/grey_panel.png"
+    },
+    {
+      "file": "sprites/grey_sliderDown.png",
+      "bytes": 409,
+      "sha256": "92a2b2cd3b92eb2078d2ed72a5871cc8bec46a3e0737ef010aca0f0e5067e15a",
+      "source_path": "sprites/grey_sliderDown.png"
+    },
+    {
+      "file": "sprites/grey_sliderEnd.png",
+      "bytes": 241,
+      "sha256": "25b44a1f3b93d4b3884fd49173d1293b2aec73ab51e496608b678afc9de6dd90",
+      "source_path": "sprites/grey_sliderEnd.png"
+    },
+    {
+      "file": "sprites/grey_sliderHorizontal.png",
+      "bytes": 153,
+      "sha256": "568a2f45ebb22b1a3f98b62f1c58dcf705d934fe6fe112586341c9081dae8911",
+      "source_path": "sprites/grey_sliderHorizontal.png"
+    },
+    {
+      "file": "sprites/grey_sliderLeft.png",
+      "bytes": 481,
+      "sha256": "888006ca4f9ae69446639dda4b9da41b396c1b45f84686e1c2cc1df6a038c6ab",
+      "source_path": "sprites/grey_sliderLeft.png"
+    },
+    {
+      "file": "sprites/grey_sliderRight.png",
+      "bytes": 467,
+      "sha256": "b0d100414bb4d0f49fd751377ca26bea8568893072907ea3257df29b6015c46b",
+      "source_path": "sprites/grey_sliderRight.png"
+    },
+    {
+      "file": "sprites/grey_sliderUp.png",
+      "bytes": 394,
+      "sha256": "b2304841fcc8c943b30f498f0e0119d052c483a3b5709394b082b24c8788f048",
+      "source_path": "sprites/grey_sliderUp.png"
+    },
+    {
+      "file": "sprites/grey_sliderVertical.png",
+      "bytes": 146,
+      "sha256": "d15038a1df423bd483393a628a98310fa57ba1ba3548ab827e0f6b332529ee0e",
+      "source_path": "sprites/grey_sliderVertical.png"
+    },
+    {
+      "file": "sprites/grey_tickGrey.png",
+      "bytes": 284,
+      "sha256": "7891c1d7ef68727978407f395c5de3a1eb55f140b68fe35d81f1b21d7adee664",
+      "source_path": "sprites/grey_tickGrey.png"
+    },
+    {
+      "file": "sprites/grey_tickWhite.png",
+      "bytes": 279,
+      "sha256": "5283c86ae5a8c41f4449d2f243ee3394f215cee2fb4fff2336fff8c3fe593e97",
+      "source_path": "sprites/grey_tickWhite.png"
+    },
+    {
+      "file": "sprites/red_boxCheckmark.png",
+      "bytes": 784,
+      "sha256": "eebf7f1f29ef19fb994eae6371aea920ff5574c657cf7db6778d9758bbd13505",
+      "source_path": "sprites/red_boxCheckmark.png"
+    },
+    {
+      "file": "sprites/red_boxCross.png",
+      "bytes": 717,
+      "sha256": "90502bf24a44f8411f977a3acda7ec124a64d4f91d1c46360759ec9f055168b5",
+      "source_path": "sprites/red_boxCross.png"
+    },
+    {
+      "file": "sprites/red_boxTick.png",
+      "bytes": 973,
+      "sha256": "422c2d1b3217c22c94a5f32282a7e741387371f2545f83faf264db6b946a6deb",
+      "source_path": "sprites/red_boxTick.png"
+    },
+    {
+      "file": "sprites/red_button00.png",
+      "bytes": 479,
+      "sha256": "703b26e933df25050e39bd7e7523e82304cd3616a17617a7370bea724a4bf835",
+      "source_path": "sprites/red_button00.png"
+    },
+    {
+      "file": "sprites/red_button01.png",
+      "bytes": 696,
+      "sha256": "4d9a507254e65ce5d8730e256574d69f2a19308ddc48609cd894fb0ac44a7a10",
+      "source_path": "sprites/red_button01.png"
+    },
+    {
+      "file": "sprites/red_button02.png",
+      "bytes": 610,
+      "sha256": "9827a803006572cbceb244c8b1c14db98e36000083dc93080200080f07d4e0c0",
+      "source_path": "sprites/red_button02.png"
+    },
+    {
+      "file": "sprites/red_button03.png",
+      "bytes": 442,
+      "sha256": "6c9d021b28a4f0462f70a9e3adbe99163a0d54a715b173eab51aac1959bbbfdb",
+      "source_path": "sprites/red_button03.png"
+    },
+    {
+      "file": "sprites/red_button04.png",
+      "bytes": 465,
+      "sha256": "e0a261bba3d386179a1cedcda4e6b30e0416c241c75e5827542355d7f2a64201",
+      "source_path": "sprites/red_button04.png"
+    },
+    {
+      "file": "sprites/red_button05.png",
+      "bytes": 392,
+      "sha256": "725f538890553b8650e63cfcbd71e24a010fe66f6b2829cc2cb3eb3f039a79c7",
+      "source_path": "sprites/red_button05.png"
+    },
+    {
+      "file": "sprites/red_button06.png",
+      "bytes": 480,
+      "sha256": "32709a35d1c975f751bbc5598e342fa4ef0a5466d6c37eaf7125fad2170d47a8",
+      "source_path": "sprites/red_button06.png"
+    },
+    {
+      "file": "sprites/red_button07.png",
+      "bytes": 417,
+      "sha256": "6f06af34421594d866c5386b2680cfc32f7c82ddd441e92398a8f275adfc94a2",
+      "source_path": "sprites/red_button07.png"
+    },
+    {
+      "file": "sprites/red_button08.png",
+      "bytes": 620,
+      "sha256": "57804ef9a232c99d4977cb2b006bad5e47190f62bd92419383916601d18d2679",
+      "source_path": "sprites/red_button08.png"
+    },
+    {
+      "file": "sprites/red_button09.png",
+      "bytes": 549,
+      "sha256": "cc23ca1798a45beacc7e389f882b8dd76519bfb76791fdfcc620aea21071d90d",
+      "source_path": "sprites/red_button09.png"
+    },
+    {
+      "file": "sprites/red_button10.png",
+      "bytes": 520,
+      "sha256": "72784c1f3da8951fca76a29898af64ce38dca20429d63597b8b19872f1aebdba",
+      "source_path": "sprites/red_button10.png"
+    },
+    {
+      "file": "sprites/red_button11.png",
+      "bytes": 541,
+      "sha256": "842e8abee5e839b401726dbb998e1ba358044e34704a95109c2e378437c1f82c",
+      "source_path": "sprites/red_button11.png"
+    },
+    {
+      "file": "sprites/red_button12.png",
+      "bytes": 459,
+      "sha256": "9bb33e7d4fe618626464e394e443130c51224e63d5e605a275139ce5b29f6a9c",
+      "source_path": "sprites/red_button12.png"
+    },
+    {
+      "file": "sprites/red_button13.png",
+      "bytes": 557,
+      "sha256": "c3918a831ce0bf75d6afda6213f4dd67d3eb1d0dd60325ec0f873ddfca93d839",
+      "source_path": "sprites/red_button13.png"
+    },
+    {
+      "file": "sprites/red_checkmark.png",
+      "bytes": 362,
+      "sha256": "a4cca8bfb432eb439ef0867b83482133e2966d79bbb13a6151b749a91c7fa01f",
+      "source_path": "sprites/red_checkmark.png"
+    },
+    {
+      "file": "sprites/red_circle.png",
+      "bytes": 893,
+      "sha256": "080ec6999904fd6bc4535ffae11d996a05f18d7d44f36360d89328fae253fe6b",
+      "source_path": "sprites/red_circle.png"
+    },
+    {
+      "file": "sprites/red_cross.png",
+      "bytes": 298,
+      "sha256": "cf129ae8120713c1c9812f0cb66106ff37902b8aa9ca91a729470dfd4aa4a7db",
+      "source_path": "sprites/red_cross.png"
+    },
+    {
+      "file": "sprites/red_panel.png",
+      "bytes": 634,
+      "sha256": "bd02e48cb8736afbe51857dcf75dc0c4a74599b791df15c38f6a7907cd78b8ad",
+      "source_path": "sprites/red_panel.png"
+    },
+    {
+      "file": "sprites/red_sliderDown.png",
+      "bytes": 447,
+      "sha256": "cc6cdd56071ed5e464cc70b6bb613023ebcbd359c22ee04930dbf6e86a6c09f3",
+      "source_path": "sprites/red_sliderDown.png"
+    },
+    {
+      "file": "sprites/red_sliderLeft.png",
+      "bytes": 506,
+      "sha256": "0aae5a95a6cd6453c777c9c1d74ac12b98d33581dd212b056282b745a8dd8cde",
+      "source_path": "sprites/red_sliderLeft.png"
+    },
+    {
+      "file": "sprites/red_sliderRight.png",
+      "bytes": 504,
+      "sha256": "c73d673b1e371ef98822e1dbe56a0ef75ad4eb1514b9a322afc3b8da85cb64a6",
+      "source_path": "sprites/red_sliderRight.png"
+    },
+    {
+      "file": "sprites/red_sliderUp.png",
+      "bytes": 433,
+      "sha256": "9da8d57e50bb919aa4444f1d667630b01c98221c42c67b61289f41cae8a948b6",
+      "source_path": "sprites/red_sliderUp.png"
+    },
+    {
+      "file": "sprites/red_tick.png",
+      "bytes": 291,
+      "sha256": "93c549245812ff884f94ee3439cd6b74709f56bae45d52b52e2f7c4432298200",
+      "source_path": "sprites/red_tick.png"
+    },
+    {
+      "file": "sprites/yellow_boxCheckmark.png",
+      "bytes": 768,
+      "sha256": "a00f7d1616ba1c29937693d5180f296e845f4ffab7e83601defc0ff0e7a7bac6",
+      "source_path": "sprites/yellow_boxCheckmark.png"
+    },
+    {
+      "file": "sprites/yellow_boxCross.png",
+      "bytes": 712,
+      "sha256": "f993fe0e743a8285e489f281fd3886d78f89acc3013db1ed2e391c5797acd05e",
+      "source_path": "sprites/yellow_boxCross.png"
+    },
+    {
+      "file": "sprites/yellow_boxTick.png",
+      "bytes": 963,
+      "sha256": "fdfbe2bc617c04832d36317e7c1f34f03492ec9aa097209a3f08d3fe3af1ccdc",
+      "source_path": "sprites/yellow_boxTick.png"
+    },
+    {
+      "file": "sprites/yellow_button00.png",
+      "bytes": 491,
+      "sha256": "3889423aa2957e0c4f1b04cd31ba807a7d44962807f99cc7ad866f198697b688",
+      "source_path": "sprites/yellow_button00.png"
+    },
+    {
+      "file": "sprites/yellow_button01.png",
+      "bytes": 432,
+      "sha256": "8a5328501e4f94f42003e3bd8c572754939f13b9574fdb53f7ea07bfd6ab61e2",
+      "source_path": "sprites/yellow_button01.png"
+    },
+    {
+      "file": "sprites/yellow_button02.png",
+      "bytes": 522,
+      "sha256": "17743a0e36e43df1a4943c3de31e50b98d9939bf1021ad6c0ba1af80eb646603",
+      "source_path": "sprites/yellow_button02.png"
+    },
+    {
+      "file": "sprites/yellow_button03.png",
+      "bytes": 458,
+      "sha256": "582f58c4206aee76f3e6825f0f924332546eb16ac951d8106be2075646ce1629",
+      "source_path": "sprites/yellow_button03.png"
+    },
+    {
+      "file": "sprites/yellow_button04.png",
+      "bytes": 640,
+      "sha256": "6d01114855478a1863b195f6a15f45a11bf8a596e4112acfd09fc225684ccda8",
+      "source_path": "sprites/yellow_button04.png"
+    },
+    {
+      "file": "sprites/yellow_button05.png",
+      "bytes": 557,
+      "sha256": "a2e29f6da1c888b8d50e72dee4aef434e998e8823285d24a437c8554513f0298",
+      "source_path": "sprites/yellow_button05.png"
+    },
+    {
+      "file": "sprites/yellow_button06.png",
+      "bytes": 437,
+      "sha256": "4aa7c419ec37e9b1551cb8cdd1a4866485715fa513269e3a6860cc8ccd20ca66",
+      "source_path": "sprites/yellow_button06.png"
+    },
+    {
+      "file": "sprites/yellow_button07.png",
+      "bytes": 426,
+      "sha256": "384ae876ffe06068f8679d9ccca8c82fd6b60361c4e11893d8ea5caa36c0bf33",
+      "source_path": "sprites/yellow_button07.png"
+    },
+    {
+      "file": "sprites/yellow_button08.png",
+      "bytes": 369,
+      "sha256": "629c83e8bdb1ac26041e042ece270ac8f551367215c5e7056bfb380c1caf8608",
+      "source_path": "sprites/yellow_button08.png"
+    },
+    {
+      "file": "sprites/yellow_button09.png",
+      "bytes": 452,
+      "sha256": "37f5178744d4d50deb1adf9e58719bfda0fefd7c2757eb2b726f5a2d142ed3a6",
+      "source_path": "sprites/yellow_button09.png"
+    },
+    {
+      "file": "sprites/yellow_button10.png",
+      "bytes": 395,
+      "sha256": "1e048530d2cc5f4475fb045538500cabd385f15f8ba157c61b6284ceedcafedb",
+      "source_path": "sprites/yellow_button10.png"
+    },
+    {
+      "file": "sprites/yellow_button11.png",
+      "bytes": 563,
+      "sha256": "d6fb4b415c350c0576695ddd3b5dab034d831d9eb4e5b5f19878a3e502ef6346",
+      "source_path": "sprites/yellow_button11.png"
+    },
+    {
+      "file": "sprites/yellow_button12.png",
+      "bytes": 500,
+      "sha256": "b674fa9473005217e904cde0d1ab0ca033a0667913777a5476a126f313638e2b",
+      "source_path": "sprites/yellow_button12.png"
+    },
+    {
+      "file": "sprites/yellow_button13.png",
+      "bytes": 510,
+      "sha256": "9d21ff5349b3a03a3f75912aef30f3b382afb5474fcb7f24f848a5d7cd711d4c",
+      "source_path": "sprites/yellow_button13.png"
+    },
+    {
+      "file": "sprites/yellow_checkmark.png",
+      "bytes": 358,
+      "sha256": "9dae84d15b88929b5bb2620dc263f263a804da310c5678f8739ebaf75be75a27",
+      "source_path": "sprites/yellow_checkmark.png"
+    },
+    {
+      "file": "sprites/yellow_circle.png",
+      "bytes": 870,
+      "sha256": "e9662b0178252a89959942786872460fe5107b602dde1ab2fd5bf44988400b66",
+      "source_path": "sprites/yellow_circle.png"
+    },
+    {
+      "file": "sprites/yellow_cross.png",
+      "bytes": 290,
+      "sha256": "5727dde11cf715bd4125cb21495e7eb5849b28983c7124b36639c2fcc8ff16b2",
+      "source_path": "sprites/yellow_cross.png"
+    },
+    {
+      "file": "sprites/yellow_panel.png",
+      "bytes": 612,
+      "sha256": "a80ddc20991e8613e5e7ff25241cdfda4737c713f8946eaf96a40ea63c2f8020",
+      "source_path": "sprites/yellow_panel.png"
+    },
+    {
+      "file": "sprites/yellow_sliderDown.png",
+      "bytes": 434,
+      "sha256": "0fc78e83fc1b6822ecf0bde0aadbac4734992c3b7d3fe934d8444a4aa691e4ac",
+      "source_path": "sprites/yellow_sliderDown.png"
+    },
+    {
+      "file": "sprites/yellow_sliderLeft.png",
+      "bytes": 507,
+      "sha256": "af10eed0f8f2d62d6778ee4b1d73ca78cc64e6cceef6f069aa5ba913be56a4f9",
+      "source_path": "sprites/yellow_sliderLeft.png"
+    },
+    {
+      "file": "sprites/yellow_sliderRight.png",
+      "bytes": 498,
+      "sha256": "312bf587ec955f5e9707b5b17c47e53ed818ae4d831c8ba38651aa6babe1fde9",
+      "source_path": "sprites/yellow_sliderRight.png"
+    },
+    {
+      "file": "sprites/yellow_sliderUp.png",
+      "bytes": 427,
+      "sha256": "d3c6bcba5474954daff9c636b3a14a68baf4a26b1bc5adc3add39254a0565cb3",
+      "source_path": "sprites/yellow_sliderUp.png"
+    },
+    {
+      "file": "sprites/yellow_tick.png",
+      "bytes": 293,
+      "sha256": "638288ef1f7a8dfadba9950fb962ab998cbab944d47456d3cf7e01be124f7481",
+      "source_path": "sprites/yellow_tick.png"
+    }
+  ],
+  "details": {},
+  "archive": {
+    "file": "kenney-ui-png.zip",
+    "bytes": 105289,
+    "sha256": "0603d2e6e27747b6ec1f0ce5ed53ea581b739f085dd2145fd6339120de22098a"
+  },
+  "preview_sha256": "9caad22c47502a9692d8c88546195b7c5a4e4c1ec089c7ee9bee6bfa892ed4b2"
+}

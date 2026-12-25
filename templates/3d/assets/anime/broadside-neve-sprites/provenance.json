@@ -1,0 +1,208 @@
+{
+  "id": "3D30",
+  "title": "Neve 角色立繪／表情貼圖",
+  "author": "Vector Meldrew / Broadside 2037",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://broadside2037.com/free-visual-novel-sprites",
+  "checked_date": "2026-12-25",
+  "source_version": "2026-12-14 作者頁更新／2026-11-09 檔案日期",
+  "source_commit": null,
+  "source_archive_sha256": "16dc6c0d54d411c8cd3640805a51b46b4394c42b7f7a53373953d7f74c45b35b",
+  "mirror": null,
+  "scope": "18 張原始透明 PNG：同一角色、6 種表情 × 半身／全身／頭像；原作者由同名3D角色渲染，適合對話測試。原包其餘角色未取；不是遊戲原作素材。",
+  "changes": "Original assets unmodified; subset selection and preview composition only.",
+  "original_files": [
+    {
+      "file": "portraits/Neve-Broadside-1833-angry.png",
+      "bytes": 204117,
+      "sha256": "22416675e0d9862ff8d9c50bc85f2a990f419067aa8cfb186ed44f885d24c4db",
+      "source_path": "portraits/Neve-Broadside-1833-angry.png"
+    },
+    {
+      "file": "portraits/Neve-Broadside-1833-blink.png",
+      "bytes": 198607,
+      "sha256": "83c3b990cc8308a91da4ec6705bb2b2aa7dcc4e24a9172832d682bcee8d20e1f",
+      "source_path": "portraits/Neve-Broadside-1833-blink.png"
+    },
+    {
+      "file": "portraits/Neve-Broadside-1833-fun.png",
+      "bytes": 208820,
+      "sha256": "3db9477f454cf6094f88cf7ad3a1845dbd6442cb1fedb8cbadf7c528c6b0a9aa",
+      "source_path": "portraits/Neve-Broadside-1833-fun.png"
+    },
+    {
+      "file": "portraits/Neve-Broadside-1833-joy.png",
+      "bytes": 202507,
+      "sha256": "c3599eeaffceeba548597a81c32418bb0665352d0aa03d119b402b9b358e1089",
+      "source_path": "portraits/Neve-Broadside-1833-joy.png"
+    },
+    {
+      "file": "portraits/Neve-Broadside-1833-neutral.png",
+      "bytes": 205139,
+      "sha256": "abb51617e79f2a83523a15fff2ef054f17d31acf374e34a48ad4fb0ca58bddcc",
+      "source_path": "portraits/Neve-Broadside-1833-neutral.png"
+    },
+    {
+      "file": "portraits/Neve-Broadside-1833-sorrow.png",
+      "bytes": 211142,
+      "sha256": "b75a1f9e8eb693e98e85c10b446367ddbd6aa27465a3e2447e651747fc9ae7b6",
+      "source_path": "portraits/Neve-Broadside-1833-sorrow.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/full-angry.png",
+      "bytes": 342332,
+      "sha256": "05bf12447e1eb72931e6ecdd6c83ea4f17a2bfee712ceab70d449d8567db3acb",
+      "source_path": "sprites/Neve-Broadside-1833/full-angry.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/full-blink.png",
+      "bytes": 341224,
+      "sha256": "ce116e416f286083d52d1b8751a8d8110cf844826c16fcf3dd4d3ca37e89020e",
+      "source_path": "sprites/Neve-Broadside-1833/full-blink.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/full-fun.png",
+      "bytes": 343336,
+      "sha256": "c44f64c638e45052f8b19fbaf41662fa6b3fce92d6a736d46d9f37f97bb686de",
+      "source_path": "sprites/Neve-Broadside-1833/full-fun.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/full-joy.png",
+      "bytes": 341719,
+      "sha256": "a76fd2368944c24e8c94d81b4afde97a2cc0f388c8906de29748c5f38e167c28",
+      "source_path": "sprites/Neve-Broadside-1833/full-joy.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/full-neutral.png",
+      "bytes": 342372,
+      "sha256": "a3ab25151fa9f3523d26874579c2ab86db1093f8879ff8b85e23575ab493d5d6",
+      "source_path": "sprites/Neve-Broadside-1833/full-neutral.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/full-sorrow.png",
+      "bytes": 343229,
+      "sha256": "4ce79bf5808fa7df075d4ebbebda026817d431422413961c8e214fe6b55c59aa",
+      "source_path": "sprites/Neve-Broadside-1833/full-sorrow.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/waist-angry.png",
+      "bytes": 591732,
+      "sha256": "813225ebd1139b4e5e62cb8d71d00cade118cf8009d2dc04ad14ac73888033eb",
+      "source_path": "sprites/Neve-Broadside-1833/waist-angry.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/waist-blink.png",
+      "bytes": 586577,
+      "sha256": "5d64bd23062bbdc1da019f87da6d2c7808394a1843133b8ffa14648778db086b",
+      "source_path": "sprites/Neve-Broadside-1833/waist-blink.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/waist-fun.png",
+      "bytes": 596801,
+      "sha256": "60df4e317c1889433f92b9cc740c2a5cc3d36438c7773870653ea8f3f0768b55",
+      "source_path": "sprites/Neve-Broadside-1833/waist-fun.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/waist-joy.png",
+      "bytes": 590702,
+      "sha256": "2cfbfcaa5b05892e6c51ec5038260f7b2b941d830845ec522d8f9e64c7eaf6e3",
+      "source_path": "sprites/Neve-Broadside-1833/waist-joy.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/waist-neutral.png",
+      "bytes": 591166,
+      "sha256": "eeea5fafa1171b397698ecc63e4a3592bc98360b2331858dea1c6884c4c71dc0",
+      "source_path": "sprites/Neve-Broadside-1833/waist-neutral.png"
+    },
+    {
+      "file": "sprites/Neve-Broadside-1833/waist-sorrow.png",
+      "bytes": 597628,
+      "sha256": "716b7023c6c0a115a07eb14df5d2c860a5619d71af8c30ddec8edb46166cb864",
+      "source_path": "sprites/Neve-Broadside-1833/waist-sorrow.png"
+    }
+  ],
+  "details": {
+    "matching_3d_resource_id": "3D20",
+    "dimensions": {
+      "portraits/Neve-Broadside-1833-angry.png": [
+        512,
+        512
+      ],
+      "portraits/Neve-Broadside-1833-blink.png": [
+        512,
+        512
+      ],
+      "portraits/Neve-Broadside-1833-fun.png": [
+        512,
+        512
+      ],
+      "portraits/Neve-Broadside-1833-joy.png": [
+        512,
+        512
+      ],
+      "portraits/Neve-Broadside-1833-neutral.png": [
+        512,
+        512
+      ],
+      "portraits/Neve-Broadside-1833-sorrow.png": [
+        512,
+        512
+      ],
+      "sprites/Neve-Broadside-1833/full-angry.png": [
+        800,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/full-blink.png": [
+        800,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/full-fun.png": [
+        800,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/full-joy.png": [
+        800,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/full-neutral.png": [
+        800,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/full-sorrow.png": [
+        800,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/waist-angry.png": [
+        1000,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/waist-blink.png": [
+        1000,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/waist-fun.png": [
+        1000,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/waist-joy.png": [
+        1000,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/waist-neutral.png": [
+        1000,
+        1200
+      ],
+      "sprites/Neve-Broadside-1833/waist-sorrow.png": [
+        1000,
+        1200
+      ]
+    }
+  },
+  "archive": {
+    "file": "broadside-neve-sprites.zip",
+    "bytes": 6773764,
+    "sha256": "9b29b74a53bd90e819acfc97d5f3951fea82df57ddc9791ea7e7b15deba6250d"
+  },
+  "preview_sha256": "a28456696c9ea1f9f9c15b33b6e8eb6d06859671f3353a34b9318371b0df5932"
+}
