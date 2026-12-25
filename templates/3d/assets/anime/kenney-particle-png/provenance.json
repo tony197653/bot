@@ -1,0 +1,474 @@
+{
+  "id": "3D28",
+  "title": "Kenney Particle Pack",
+  "author": "Kenney Vleugels",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://kenney.nl/assets/particle-pack",
+  "checked_date": "2026-12-25",
+  "source_version": "Particle Pack 1.1／鏡像 2020-12-06",
+  "source_commit": "ab7086639ee73be31abd87feb21bf1402d4e8144",
+  "source_archive_sha256": null,
+  "mirror": "https://github.com/Calinou/kenney-particle-pack",
+  "scope": "75 張原始 PNG；魔法、星光、煙霧、軌跡及光暈貼圖。剔除5張 muzzle；不含任何引擎程式、音效或完整技能特效。",
+  "changes": "Original assets unmodified; subset selection and preview composition only.",
+  "original_files": [
+    {
+      "file": "circle_01.png",
+      "bytes": 66234,
+      "sha256": "10e757a4b46893fc7d53f24eb09767b3cb3183d33d9bf2fded0c06beb45c2de0",
+      "source_path": "addons/kenney_particle_pack/circle_01.png"
+    },
+    {
+      "file": "circle_02.png",
+      "bytes": 41442,
+      "sha256": "71b208a2aa392f4cc53a422ef09bb9b54e1732fd440fa4d989b098a5fb6451cc",
+      "source_path": "addons/kenney_particle_pack/circle_02.png"
+    },
+    {
+      "file": "circle_03.png",
+      "bytes": 69716,
+      "sha256": "5c0d9704ed222df863a6a8602dca952ffcd04421136ea439a0be2f257ebb8c73",
+      "source_path": "addons/kenney_particle_pack/circle_03.png"
+    },
+    {
+      "file": "circle_04.png",
+      "bytes": 56681,
+      "sha256": "210aaed68de75133fe663eeba6dbceb31b4fca2c4ed49b85c62e1b6b5fcf7550",
+      "source_path": "addons/kenney_particle_pack/circle_04.png"
+    },
+    {
+      "file": "circle_05.png",
+      "bytes": 59553,
+      "sha256": "616c989de83cd805c80ed78f692c5a4cb754151edbb1d3550f20cc3a2857b706",
+      "source_path": "addons/kenney_particle_pack/circle_05.png"
+    },
+    {
+      "file": "dirt_01.png",
+      "bytes": 46129,
+      "sha256": "5dc794d1cde78d48b92b538f3fb4eedc47edefb636724df00d9815c15b4dc987",
+      "source_path": "addons/kenney_particle_pack/dirt_01.png"
+    },
+    {
+      "file": "dirt_02.png",
+      "bytes": 52813,
+      "sha256": "ffd9d893775a42fa9d9d471cdd6d6fed15ed6ebf266f227274cd3ffeea7eaf05",
+      "source_path": "addons/kenney_particle_pack/dirt_02.png"
+    },
+    {
+      "file": "dirt_03.png",
+      "bytes": 112585,
+      "sha256": "b69e01c33350424079ecd9788879ebac1736251605071e0db435ecfe22eb6a81",
+      "source_path": "addons/kenney_particle_pack/dirt_03.png"
+    },
+    {
+      "file": "fire_01.png",
+      "bytes": 95429,
+      "sha256": "258f4fcbf20b20afe137fc4688ef24d6467a3e71b412c3dc9b400cd2c0ed3ce3",
+      "source_path": "addons/kenney_particle_pack/fire_01.png"
+    },
+    {
+      "file": "fire_02.png",
+      "bytes": 84307,
+      "sha256": "6b95e193b302d50980ba51fa77fb84c41af55c346a402cb5964f4c2305f35467",
+      "source_path": "addons/kenney_particle_pack/fire_02.png"
+    },
+    {
+      "file": "flame_01.png",
+      "bytes": 51191,
+      "sha256": "e9a3b7f44defc34251eccca5f54ad719765fe25b5266df7eb0906cd859076a43",
+      "source_path": "addons/kenney_particle_pack/flame_01.png"
+    },
+    {
+      "file": "flame_02.png",
+      "bytes": 64804,
+      "sha256": "42ccd379f7730d298ae4b156bb12e8877e6b6348302c061b97bfc4c086102847",
+      "source_path": "addons/kenney_particle_pack/flame_02.png"
+    },
+    {
+      "file": "flame_03.png",
+      "bytes": 47727,
+      "sha256": "d129aca9b22600f22fca302cfe3fad518faca0067fa50803724f2cf8ecf2f444",
+      "source_path": "addons/kenney_particle_pack/flame_03.png"
+    },
+    {
+      "file": "flame_04.png",
+      "bytes": 67316,
+      "sha256": "4ca5e6a8693849ed25291c4b8ad3dbbee41641f8b953761eff06ffcfd331fcd4",
+      "source_path": "addons/kenney_particle_pack/flame_04.png"
+    },
+    {
+      "file": "flame_05.png",
+      "bytes": 12625,
+      "sha256": "8252c743eec07c0f9d241bfe4eb0d703239f1102a31dcd08d3b9a5e071e4edc6",
+      "source_path": "addons/kenney_particle_pack/flame_05.png"
+    },
+    {
+      "file": "flame_06.png",
+      "bytes": 15133,
+      "sha256": "687f5707f4a8f7fb45825a3fb47ec2c523a75ba870aaa6b321ab05890900e821",
+      "source_path": "addons/kenney_particle_pack/flame_06.png"
+    },
+    {
+      "file": "flare_01.png",
+      "bytes": 39143,
+      "sha256": "7ec33b6648f555b958eee8b3c799d44e76ff0e7516a06525d37911e208373d5b",
+      "source_path": "addons/kenney_particle_pack/flare_01.png"
+    },
+    {
+      "file": "light_01.png",
+      "bytes": 86592,
+      "sha256": "e15db5a8ccea012f4df82689f1a829bdaac04fd8a3066a723f157e0b01ffbf0a",
+      "source_path": "addons/kenney_particle_pack/light_01.png"
+    },
+    {
+      "file": "light_02.png",
+      "bytes": 87708,
+      "sha256": "275561886f2d6e0e235908012881658afc42214e55f8fd5741df369a18023955",
+      "source_path": "addons/kenney_particle_pack/light_02.png"
+    },
+    {
+      "file": "light_03.png",
+      "bytes": 94243,
+      "sha256": "4e5ebf85c0b9b76336037330f6f6003aec0bfba4c266aba4e24f5876c0bd1d96",
+      "source_path": "addons/kenney_particle_pack/light_03.png"
+    },
+    {
+      "file": "magic_01.png",
+      "bytes": 77122,
+      "sha256": "4530b084d541351c779aac12877e831a398f7e4575126fa2a26c5eb2c47ca37b",
+      "source_path": "addons/kenney_particle_pack/magic_01.png"
+    },
+    {
+      "file": "magic_02.png",
+      "bytes": 82611,
+      "sha256": "8f3594c9a8efdd8945a83e51b11b445a7450a4c46eedaf8f67154fbf472ecece",
+      "source_path": "addons/kenney_particle_pack/magic_02.png"
+    },
+    {
+      "file": "magic_03.png",
+      "bytes": 55275,
+      "sha256": "b4702e45c034d9ca22a9c45c051105502ac51e26523740782fd8fd77ebea4b83",
+      "source_path": "addons/kenney_particle_pack/magic_03.png"
+    },
+    {
+      "file": "magic_04.png",
+      "bytes": 46627,
+      "sha256": "5eb4cb258f1d3ba88588221dbe8d34b39ce94e8c45268ced0cf1a1653c1a71be",
+      "source_path": "addons/kenney_particle_pack/magic_04.png"
+    },
+    {
+      "file": "magic_05.png",
+      "bytes": 69579,
+      "sha256": "4df1710412939410a65b60133d4f54abe47d446eaecb9bbdf4528f0060faa63d",
+      "source_path": "addons/kenney_particle_pack/magic_05.png"
+    },
+    {
+      "file": "scorch_01.png",
+      "bytes": 57261,
+      "sha256": "f2247ba0feeb084b1b26ea6bec312bcce3d4cd52c1891835dcfabea7bc0c77ce",
+      "source_path": "addons/kenney_particle_pack/scorch_01.png"
+    },
+    {
+      "file": "scorch_02.png",
+      "bytes": 70510,
+      "sha256": "7408707eb3cd1aacb86bd008a99696b71df21df233227002bb9ba6ddc6b4da02",
+      "source_path": "addons/kenney_particle_pack/scorch_02.png"
+    },
+    {
+      "file": "scorch_03.png",
+      "bytes": 87486,
+      "sha256": "9eec4d5b9e9c3ea4b7f2036fb4a094c93ac7829752d899979523733bd04182f8",
+      "source_path": "addons/kenney_particle_pack/scorch_03.png"
+    },
+    {
+      "file": "scratch_01.png",
+      "bytes": 61785,
+      "sha256": "8ef43e57056e4d5dcf10739806cc43bb9cd14221c997c79b6c1680c5a1838443",
+      "source_path": "addons/kenney_particle_pack/scratch_01.png"
+    },
+    {
+      "file": "slash_01.png",
+      "bytes": 23710,
+      "sha256": "ebe034d985eff38bcc5191317aa117997eb0e2ebf5a2988395dea056e0d84a5f",
+      "source_path": "addons/kenney_particle_pack/slash_01.png"
+    },
+    {
+      "file": "slash_02.png",
+      "bytes": 35485,
+      "sha256": "37a55c91023d5130ea816d2bd1f5083fe5230842e8308823fd957d38ad15145f",
+      "source_path": "addons/kenney_particle_pack/slash_02.png"
+    },
+    {
+      "file": "slash_03.png",
+      "bytes": 15675,
+      "sha256": "cbb7e33ba865f2471d8d08c0702e6ab2f3a86da0addbb4f168c212e21d40ef16",
+      "source_path": "addons/kenney_particle_pack/slash_03.png"
+    },
+    {
+      "file": "slash_04.png",
+      "bytes": 16589,
+      "sha256": "67befde24dc6643eb56573b3a7dbd485ccaaf76c72a545d7074e33ff521ac77c",
+      "source_path": "addons/kenney_particle_pack/slash_04.png"
+    },
+    {
+      "file": "smoke_01.png",
+      "bytes": 91637,
+      "sha256": "89df665bb2e9a021edad2a9077d2651c44e6c6cd28f3fd38f800c41a5febd2a2",
+      "source_path": "addons/kenney_particle_pack/smoke_01.png"
+    },
+    {
+      "file": "smoke_02.png",
+      "bytes": 91493,
+      "sha256": "c1959ff3ae2f07495cd9f3a0417534402e0ea327f77502b942ae3b874c5017af",
+      "source_path": "addons/kenney_particle_pack/smoke_02.png"
+    },
+    {
+      "file": "smoke_03.png",
+      "bytes": 38182,
+      "sha256": "03c219c4384206174c44ff6997ffdabd1bd4354709b9569f957bf9aa75e7dafd",
+      "source_path": "addons/kenney_particle_pack/smoke_03.png"
+    },
+    {
+      "file": "smoke_04.png",
+      "bytes": 92360,
+      "sha256": "be2579db131de274567e0e1b5a2e81f9790205f0e68a3c1a038d130a7b24e092",
+      "source_path": "addons/kenney_particle_pack/smoke_04.png"
+    },
+    {
+      "file": "smoke_05.png",
+      "bytes": 79571,
+      "sha256": "4c6607566fba4cb3e949f56ed0c38d49fddba844b29e8ec94d5fda20be1a8b01",
+      "source_path": "addons/kenney_particle_pack/smoke_05.png"
+    },
+    {
+      "file": "smoke_06.png",
+      "bytes": 58581,
+      "sha256": "74968cd44ba5c72bdaf1ebfc50d6113a401aae0ffded43f785055b4eeb9399df",
+      "source_path": "addons/kenney_particle_pack/smoke_06.png"
+    },
+    {
+      "file": "smoke_07.png",
+      "bytes": 74367,
+      "sha256": "b18497db9e6acfa194bace6d417e7e2d480df3b54d6d5c9b3e07fabc6398345a",
+      "source_path": "addons/kenney_particle_pack/smoke_07.png"
+    },
+    {
+      "file": "smoke_08.png",
+      "bytes": 87848,
+      "sha256": "a42300871565cb677e6b4eb68dcc149fd968660b22dfcc8ec49285d4c4531a85",
+      "source_path": "addons/kenney_particle_pack/smoke_08.png"
+    },
+    {
+      "file": "smoke_09.png",
+      "bytes": 85495,
+      "sha256": "41d2a384349aa9d9078b0d2857476d007aa04e65c99755d1a68e47cfd787080a",
+      "source_path": "addons/kenney_particle_pack/smoke_09.png"
+    },
+    {
+      "file": "smoke_10.png",
+      "bytes": 88139,
+      "sha256": "49d1874ddf82cc334197e00166befd7e32f86fdc3404fb36418f4d7935e6543d",
+      "source_path": "addons/kenney_particle_pack/smoke_10.png"
+    },
+    {
+      "file": "spark_01.png",
+      "bytes": 89628,
+      "sha256": "ca5e7eac772d5af176f0d45be34f416908859bf28697c31f3ec7f34609919f53",
+      "source_path": "addons/kenney_particle_pack/spark_01.png"
+    },
+    {
+      "file": "spark_02.png",
+      "bytes": 96325,
+      "sha256": "7e6272d9ac71494b553b114a0bc40ff4e7dd95749140eb92ce1ada3caef8d19d",
+      "source_path": "addons/kenney_particle_pack/spark_02.png"
+    },
+    {
+      "file": "spark_03.png",
+      "bytes": 74008,
+      "sha256": "72c4b00dd517c0cb360557318b92068970579658ac1a616d61c9750e53834e2f",
+      "source_path": "addons/kenney_particle_pack/spark_03.png"
+    },
+    {
+      "file": "spark_04.png",
+      "bytes": 78726,
+      "sha256": "e3fac37e94127b3b5fcfaaf91eca8c157dc32d08a760e8c9df35dc5fcf017407",
+      "source_path": "addons/kenney_particle_pack/spark_04.png"
+    },
+    {
+      "file": "spark_05.png",
+      "bytes": 61925,
+      "sha256": "31a0138d1c26c8110eff74fbfcd308439a82ca1e53ccd8fc002528e24fd32c36",
+      "source_path": "addons/kenney_particle_pack/spark_05.png"
+    },
+    {
+      "file": "spark_06.png",
+      "bytes": 45096,
+      "sha256": "ff6739dd4ad5a52e92f34309184fa5e1e0a1f42bbb04679e61fc856777b0c2f4",
+      "source_path": "addons/kenney_particle_pack/spark_06.png"
+    },
+    {
+      "file": "spark_07.png",
+      "bytes": 36199,
+      "sha256": "773ccfb10e62b46eaddc64af4fa200e9f78e436b3817ee49d188d0a0d4b9450f",
+      "source_path": "addons/kenney_particle_pack/spark_07.png"
+    },
+    {
+      "file": "star_01.png",
+      "bytes": 39485,
+      "sha256": "4cd179dbc319bfbe13a685abc6f3f4e8e668f4e1aff828bd86baddf0d20c72a7",
+      "source_path": "addons/kenney_particle_pack/star_01.png"
+    },
+    {
+      "file": "star_02.png",
+      "bytes": 47233,
+      "sha256": "75f4e34f3f0d8ab1af638961f9913747a3dfd89e42f1c0328be181019ec17d1e",
+      "source_path": "addons/kenney_particle_pack/star_02.png"
+    },
+    {
+      "file": "star_03.png",
+      "bytes": 53910,
+      "sha256": "ee04ebd6450811a52665134b363fedc1cc95e56b07910e90b37bd57d7fd79320",
+      "source_path": "addons/kenney_particle_pack/star_03.png"
+    },
+    {
+      "file": "star_04.png",
+      "bytes": 28900,
+      "sha256": "76a6414a7689b9e7a86095cb0085a3a9f078e2e3c361abddf70d3117eba226b5",
+      "source_path": "addons/kenney_particle_pack/star_04.png"
+    },
+    {
+      "file": "star_05.png",
+      "bytes": 56993,
+      "sha256": "9113f3620bf54a4afc8560ed006e67363850aceb46bcac059f5199e43407cd3b",
+      "source_path": "addons/kenney_particle_pack/star_05.png"
+    },
+    {
+      "file": "star_06.png",
+      "bytes": 33593,
+      "sha256": "1eeea29f7a006be4a9682412fefc37087d158b100f60abde99933766870dcba0",
+      "source_path": "addons/kenney_particle_pack/star_06.png"
+    },
+    {
+      "file": "star_07.png",
+      "bytes": 30831,
+      "sha256": "115baf371bb2781e8e925027d5bf4acf779062204d40a72ccc8c7164c65bdbd4",
+      "source_path": "addons/kenney_particle_pack/star_07.png"
+    },
+    {
+      "file": "star_08.png",
+      "bytes": 25445,
+      "sha256": "806b774dd9f70752dae2c221754b586e303f7b51f7ccbae890a70f286702d302",
+      "source_path": "addons/kenney_particle_pack/star_08.png"
+    },
+    {
+      "file": "star_09.png",
+      "bytes": 47732,
+      "sha256": "e6c58db1ca5ce4f7cec95c95f9ad60f07664ef32cfa21601da77679bd271496b",
+      "source_path": "addons/kenney_particle_pack/star_09.png"
+    },
+    {
+      "file": "symbol_01.png",
+      "bytes": 7703,
+      "sha256": "7ce0a835e531bc552d52145c270110731a331082b7f7644a84524005c7a7edc4",
+      "source_path": "addons/kenney_particle_pack/symbol_01.png"
+    },
+    {
+      "file": "symbol_02.png",
+      "bytes": 6506,
+      "sha256": "1a8a8508868d789f695ce8183dec75ef634d77c796594b727d564b3bd65d08cb",
+      "source_path": "addons/kenney_particle_pack/symbol_02.png"
+    },
+    {
+      "file": "trace_01.png",
+      "bytes": 35209,
+      "sha256": "83744f00d8f1983703f1ab8f22bb6f8d59300ea699a0f42f4beb329ca6bcb378",
+      "source_path": "addons/kenney_particle_pack/trace_01.png"
+    },
+    {
+      "file": "trace_02.png",
+      "bytes": 36995,
+      "sha256": "1dca7e131bd013a83f543e575903befb7136809b4ff6564fac411deec44f7c82",
+      "source_path": "addons/kenney_particle_pack/trace_02.png"
+    },
+    {
+      "file": "trace_03.png",
+      "bytes": 39767,
+      "sha256": "0a08ccc56dcb937636d59cb4b747535f99b7a3a72d828ee2c8b3622900537574",
+      "source_path": "addons/kenney_particle_pack/trace_03.png"
+    },
+    {
+      "file": "trace_04.png",
+      "bytes": 43180,
+      "sha256": "515731b83110a2ef75c51ae2ceb94dd595dfc31739c21275fe07a270ba31a6ed",
+      "source_path": "addons/kenney_particle_pack/trace_04.png"
+    },
+    {
+      "file": "trace_05.png",
+      "bytes": 39617,
+      "sha256": "9298143bd42a366246230d3f6068988f5381edeeda1aa204fbe21323475e5182",
+      "source_path": "addons/kenney_particle_pack/trace_05.png"
+    },
+    {
+      "file": "trace_06.png",
+      "bytes": 34070,
+      "sha256": "7f9fde6077987e13760cdfc82cce5ab75c798999c53276abdfa807f4ef6e057d",
+      "source_path": "addons/kenney_particle_pack/trace_06.png"
+    },
+    {
+      "file": "trace_07.png",
+      "bytes": 31200,
+      "sha256": "d939697732db2cd135099bed066a4c495a44ca8048c20e9df601c33882d1fd0c",
+      "source_path": "addons/kenney_particle_pack/trace_07.png"
+    },
+    {
+      "file": "twirl_01.png",
+      "bytes": 47461,
+      "sha256": "a7031a2250cb2b98ef20ba049940fd7e8f4b4c4ee82000547ea12dd7445c9981",
+      "source_path": "addons/kenney_particle_pack/twirl_01.png"
+    },
+    {
+      "file": "twirl_02.png",
+      "bytes": 70196,
+      "sha256": "70ec8ca0dac74ae75e435ec237d80aed74cfd762a0b02e50512fbf0a7a1adc0f",
+      "source_path": "addons/kenney_particle_pack/twirl_02.png"
+    },
+    {
+      "file": "twirl_03.png",
+      "bytes": 76052,
+      "sha256": "0ed260c50958d0ac662c39604b1791fd84cd9564e2c1f69059ffb7bef28070d0",
+      "source_path": "addons/kenney_particle_pack/twirl_03.png"
+    },
+    {
+      "file": "window_01.png",
+      "bytes": 31675,
+      "sha256": "e37e4793a277b1160946061bca33b815d82f4a0375df658c9c5329c10f1f1542",
+      "source_path": "addons/kenney_particle_pack/window_01.png"
+    },
+    {
+      "file": "window_02.png",
+      "bytes": 36550,
+      "sha256": "f3f58eb14bcdcbff9b0a8003ef01d81c1dbff002304a7b44d637377f1e2548d3",
+      "source_path": "addons/kenney_particle_pack/window_02.png"
+    },
+    {
+      "file": "window_03.png",
+      "bytes": 15109,
+      "sha256": "70fcf8794b87585a1f86aaa6846fc94771dd8da072948174066c68c9c76164f4",
+      "source_path": "addons/kenney_particle_pack/window_03.png"
+    },
+    {
+      "file": "window_04.png",
+      "bytes": 49829,
+      "sha256": "bb0476bac5e4a3b6f64fa86b3b48000fc3265039794c6df9a64c721187ccd668",
+      "source_path": "addons/kenney_particle_pack/window_04.png"
+    }
+  ],
+  "details": {},
+  "archive": {
+    "file": "kenney-particle-png.zip",
+    "bytes": 4162640,
+    "sha256": "64e006e6e760f10fffc1017741972e63c7cd597b617872dabde11e41dda0821f"
+  },
+  "preview_sha256": "c8449b0149a7c547a138e80682f819ba016332f38b2d022259a7d3b18a8f6f09"
+}

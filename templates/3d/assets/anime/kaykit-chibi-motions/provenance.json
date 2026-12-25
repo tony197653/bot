@@ -1,0 +1,55 @@
+{
+  "id": "3D22",
+  "title": "KayKit Q比例角色與動作",
+  "author": "Kay Lousberg",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+  "checked_date": "2026-12-25",
+  "source_version": "Adventurers Character Pack 1.0",
+  "source_commit": "672074b73ba276876a19e8816ecdc5241817ab47",
+  "source_archive_sha256": null,
+  "mirror": null,
+  "scope": "2 個原始自包含 GLB（Mage、Rogue_Hooded）；大頭短身的低多邊奇幻角色，非日系細緻美術，可作 Q 版骨架與走／跑等動作測試。未收錄額外配件模型。",
+  "changes": "Original assets unmodified; subset selection and preview composition only.",
+  "original_files": [
+    {
+      "file": "Mage.glb",
+      "bytes": 3589240,
+      "sha256": "cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d",
+      "source_path": "addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb"
+    },
+    {
+      "file": "Rogue_Hooded.glb",
+      "bytes": 3597652,
+      "sha256": "93e6e25213009952276d9cf34f5d96a243767334c66f280db0433ddfabb91545",
+      "source_path": "addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb"
+    }
+  ],
+  "details": {
+    "Mage.glb": {
+      "meshes": 12,
+      "skins": 1,
+      "animations": 76,
+      "triangles": 5683,
+      "joints": 41,
+      "vrmExpressions": 0,
+      "springBoneGroups": 0
+    },
+    "Rogue_Hooded.glb": {
+      "meshes": 12,
+      "skins": 1,
+      "animations": 76,
+      "triangles": 6035,
+      "joints": 41,
+      "vrmExpressions": 0,
+      "springBoneGroups": 0
+    }
+  },
+  "archive": {
+    "file": "kaykit-chibi-motions.zip",
+    "bytes": 2287690,
+    "sha256": "cc23a736b5bc845e0e4f51b31dd2bac95361a201adf3b8e67603be8e0e01b222"
+  },
+  "preview_sha256": "07a58a15de308aa00f8eff26a55476685d5c9034c82882476880135db65b47b1"
+}

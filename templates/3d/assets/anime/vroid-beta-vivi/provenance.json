@@ -1,0 +1,55 @@
+{
+  "id": "3D21",
+  "title": "VRoid β AvatarSample_2（Vivi）",
+  "author": "pixiv Inc.",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://vroid.pixiv.help/hc/en-us/articles/360014900273",
+  "checked_date": "2026-12-25",
+  "source_version": "VRoid Studio β Sample_2／鏡像 2022-09-08",
+  "source_commit": "e16eb187100149a315ad92c3c9968f1d5baa6c7d",
+  "source_archive_sha256": null,
+  "mirror": "https://github.com/madjin/vrm-samples",
+  "scope": "官方 CC0 β Sample_2 Vivi，正常動漫比例、骨架／表情／髮絲資料，無內建動畫；不是 Q 版。僅收錄經核對的 β Sample_2，不含有不同授權條件的 A/B/C。",
+  "changes": "Original assets unmodified; subset selection and preview composition only.",
+  "original_files": [
+    {
+      "file": "Vivi.vrm",
+      "bytes": 18089136,
+      "sha256": "eaf902e041a7a810f1423599ae75682f61184ab6ef0206da9a8ed9caa8ec3a9d",
+      "source_path": "vroid/beta/Vivi.vrm"
+    }
+  ],
+  "details": {
+    "meshes": 3,
+    "skins": 3,
+    "animations": 0,
+    "triangles": 25834,
+    "joints": 456,
+    "vrmExpressions": 15,
+    "springBoneGroups": 22,
+    "official_general_license": "https://vroid.pixiv.help/hc/en-us/articles/4402614652569",
+    "model_title": "Vivi",
+    "embedded_license": "CC0",
+    "preview_source": "Embedded VRM thumbnail; pixiv official CC0 beta models only"
+  },
+  "archive": {
+    "file": "vroid-beta-vivi.zip",
+    "bytes": 14945305,
+    "sha256": "e90ba6699dcbf5041fb36e9fb1ad83db7d9e1407ae6b67d5165d72898f990a6e",
+    "delivery": "two sequential byte chunks, concatenated and SHA-256 verified in the browser before original ZIP download",
+    "parts": [
+      {
+        "file": "vroid-beta-vivi.zip.part01",
+        "bytes": 7472653,
+        "sha256": "0ef713909b693da34d3b7cf64c33f21fbf549e2385db366c8591d0ecad327000"
+      },
+      {
+        "file": "vroid-beta-vivi.zip.part02",
+        "bytes": 7472652,
+        "sha256": "0804279a69824be9d5a38a390ed97120dd88278889a415a9098240da7952d0c3"
+      }
+    ]
+  },
+  "preview_sha256": "12b682ffe71489a0d253e4f423c4a9f02aa9c0e6821e5c30ae84da87ce86d637"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "3D20",
+  "title": "Neve 原創動漫角色",
+  "author": "Vector Meldrew / Broadside 2037",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://broadside2037.com/vrchat-avatars/anime-blue-hair-neve-1833",
+  "checked_date": "2026-12-25",
+  "source_version": "2037.1／下載檔 2026-11-09",
+  "source_commit": null,
+  "source_archive_sha256": "bf6bb282cbd06cdabb5eae8c05f8293e75da471342e691ffcf496624ebedd8a2",
+  "mirror": null,
+  "scope": "一個原始 VRM 0.x（正常動漫比例、街頭風、非Q版）；已綁骨架及17種表情，沒有內建動作。",
+  "changes": "Original assets unmodified; subset selection and preview composition only.",
+  "original_files": [
+    {
+      "file": "Neve-Broadside-1833.vrm",
+      "bytes": 4601884,
+      "sha256": "e63696d83a75d02d977f1687ac635d7a4a7ed6e00a6caa6ceb66bb4aec27f306",
+      "source_path": "Neve-Broadside-1833.vrm"
+    }
+  ],
+  "details": {
+    "meshes": 1,
+    "skins": 1,
+    "animations": 0,
+    "triangles": 9101,
+    "joints": 69,
+    "vrmExpressions": 17,
+    "springBoneGroups": 0,
+    "model_source_download": "https://broadside2037.com/api/vrm/1833?download=1",
+    "preview_source": "https://broadside2037.com/free-visual-novel-sprites"
+  },
+  "archive": {
+    "file": "broadside-neve.zip",
+    "bytes": 2265194,
+    "sha256": "b74c671dc6ec8b5927f4f9415b2ad6b32c75173b1d9c4b94b3cf440984e3ebb1"
+  },
+  "preview_sha256": "cff2050a16158d795bd7560b7e7ec3cd0309344abab1f74251e3db3bdef129e3"
+}
