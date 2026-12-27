@@ -2,6 +2,8 @@
 
 用途：人物插畫、形象故事、簡報封面或人物圖文。這是可重用圖像風格 Prompt，不是固定 PPT 版型。填寫 SUBJECT，使用真人照時保留原身分、年齡、膚色、體型、服裝與構圖；無真人照時生成原創成年人物。原始參考照片不公開。
 
+版次 R5：補強原創成年人物的健美勻稱比例、自然女性曲線與時尚儀態；真人轉繪仍保留本人的原體態。
+
 ## 完整英文 Prompt
 
 STYLE LOCK — LUMINOUS SEMI-REALISTIC KOREAN WEBTOON PORTRAIT
@@ -10,6 +12,9 @@ Draw a premium 2.5D Korean manhwa fashion character illustration, not a photogra
 SUBJECT / REFERENCE ROLES
 [SUBJECT: enter the person's age, gender presentation, features, outfit, pose and setting.]
 If an identity photo is supplied, preserve the person's recognizable identity, apparent age, facial proportions, eye spacing, nose and mouth shape, hairstyle, actual skin tone, clothes, body proportions, pose and original composition. Apply the illustration finish without making the person younger, changing identity, exaggerating body proportions or copying the face/outfit of a separate style reference. A style image guides only rendering, lighting, line quality and atmosphere. When there is no identity photo, design an original adult subject from the description.
+
+ADULT FIGURE — WELL-PROPORTIONED, ELEGANT AND FEMININE
+For an original fictional adult woman when the requested subject calls for this look, emphasize a beautiful, healthy, well-proportioned silhouette: graceful long neck, relaxed open shoulders, natural full bust, defined waist, gently rounded hips, balanced curved hourglass shape, and long elegant limbs. Keep realistic bone structure, believable ribcage and pelvis, natural shoulder-to-waist-to-hip transitions; no artificial extreme waist, oversized breasts, implausible hip width, plastic doll shape or exaggerated anatomy. Clothing is tasteful and fully covering, tailored close enough to show natural contours, with believable fabric tension and draping. Relaxed upright posture, subtle weight shift, elegant S-curve and contrapposto, not a provocative pose. Preserve refinement and the luminous webtoon face as the visual priority: a confident fashion-editorial character rather than a body-focused image. The degree of curviness may vary with adult subject description. If the subject is based on an identity photo, preserve their actual body proportions and wardrobe; do not impose this body type or alter their figure. For subjects under 18, preserve age-appropriate natural proportions and neutral styling without emphasizing curves or sexualized characteristics.
 
 FACE — ILLUSTRATED BEAUTY FIRST
 Intentionally simplify facial planes while keeping coherent three-dimensional form. Eyes are distinctly Korean webtoon-stylized: expressive medium-large almond eyes with a clear dark pointed upper lash shape, clean tapered wing, large readable iris ring, layered brown iris tones and one or two crisp highlights. Underline only selected parts of the lower lid; brows are clean graphic shapes with just a few tapered hairs. Use a smooth narrow nose bridge, minimal outlines and tiny nostril accents; a bright small ivory highlight on the tip. Make the mouth softly sculpted and peach-rose, clean tapered corners, subtle lower-lip gloss and restrained expression. Delicate face silhouette, no heavy contour makeup, no realistic wrinkles or pore noise.
@@ -34,4 +39,5 @@ Avoid: photorealism, realistic painted portrait look, ordinary human-size tiny e
 
 ## 純文字生成測試範例（將此段接在完整 Prompt 後）
 
-Test subject: original adult woman, late twenties, distinct oval face, dark straight shoulder-length hair with a side part, simple black-green high-neck short sleeve blouse, dark blue trousers, small gold earrings. She is on a sunlit urban sidewalk, looking toward the viewer calmly with a subtle neutral smile, one hand resting near a shoulder bag strap. Natural realistic proportions. Crop head to upper hips, face prominent, no resemblance to any source person.
+Test subject: original adult woman, age 28, distinct oval face, long softly flowing dark chestnut hair with a side part, a perfectly fitted emerald-teal short sleeve high-neck top and tailored dark blue high-waisted trousers, delicate gold stud earrings. An elegant well-proportioned adult hourglass silhouette, natural full bust, defined waist and balanced hips, believable anatomy. On a sunlit urban sidewalk, looking toward the viewer calmly with a subtle neutral smile, one hand lightly holding a small structured handbag, relaxed upright contrapposto stance. Waist-to-upper-hip crop, prominent Korean webtoon face, fully clothed, no resemblance to any source person.
+
