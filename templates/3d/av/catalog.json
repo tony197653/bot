@@ -2,6 +2,45 @@
   "version": "2026-12-30",
   "items": [
     {
+      "id": "AV01",
+      "title": "Teardown｜機械手錶原理",
+      "use": "真3D機械・工業拆解",
+      "spec": "26 秒 · 960×540 · 12fps",
+      "author": "elvarofficial",
+      "author_source": "https://github.com/elvarofficial/teardown/tree/a91262ac1109051e014662d42ecb0b7bc1f113b1",
+      "license": "原作者及 Three.js MIT；Inter、JetBrains Mono OFL",
+      "limitations": "原創通用概念機芯，不是實機完整構造、齒比、振頻、儲能百分比或維修教學。非物理校準；無音軌，未實體手機或實機測試。",
+      "prompt": "以 Teardown 固定 MIT 版本及原生 V8 工業拆解展示思維，製作繁體中文 26 秒、16:9 的原創精密機械手錶原理短片，要求真3D、連續相機和同一個可拆組機芯；不以平面圖移動或一般投影片替代。採明亮象牙白產品棚（原創環繞反射光），中央3/4斜俯視，精密銀鋼、暖金黃銅、紅色寶石軸承與墨綠/深色內部，暖橙色細功能標線、兩側與當前部件同步的精密儀表、底部時間進度及核心閱讀句。保留已驗輪廓、齒輪中心/半徑、拆解軸及標準部件語法，不複製任何實機/品牌造型。\n使用原創 Float RGBA equirectangular 工業棚光生成 PMREM 環境反射，MeshStandardMaterial 以金屬度/粗糙度分區與微拉絲 roughness/bump 表達不反光面、消光面及亮切邊的差別；細窄倒角、圓化錶耳、錶冠槽、收尖階梯厚度時分秒針、分隔可辨的齒輪牙與金屬輪緣、珠寶軸承、螺釘、橋板細節。發條筒的發條為具軸向寬度的矩形螺旋金屬帶，不是圓管圈；顯出真帶面寬度及層次但不擅改幾何規格。避免亮塑膠玩具、厚重方塊、無差異高光、不清楚齒隙、誇張奇幻光效或無關運鏡。\n六章沿同一 21 秒邏輯時間、單調分段插值延長至 26 秒輸出：0–3s 組裝全貌；3–6s 錶殼／機芯／面盤／指針沿軸逐層分離；約6–12.51s 發條儲能與輪系傳力（約6.4–8.4s 明顯拉近發條焦點，約9.4–11.5s 重點輪系）；約12.51–17.83s 擒縱與擺輪游絲調節節拍（約12.7–15.7s 局部焦點）；約17.83–21.33s 時、分、秒針時間顯示；21.33–26s 沿軸重新組合並明示非實測。用先 focus 再 isolate、釋放後平滑回收，核心文字和兩側卡片跟著當前子焦點：發條儲存／放鬆釋能、大小輪系傳動、擺輪游絲往復控制擒縱放行。所有焦點中的功能零件必須確實可見，不可被遮擋淡化材質壓暗；非焦點背景可漸弱。透明材質需真正可見性/深度/渲染順序正確，保留已驗 opaque focus/depthWrite guard、原淡入／淡出及指向引線投影。ISO焦點部件可適度放大且不裁切；不能用突然跳鏡、閃爍或模型消失遮蓋錯誤。章節原理與當前可見部件同步；360px真影片縮圖保持主句可讀，次要原作者風格儀表不得遮主資訊。\n知識結論必須精確：上鍊讓發條儲存彈力；發條經輪系緩慢釋放動力；擒縱輪受擺輪與游絲規律往復調節放行節拍；輪系以不同轉速帶動指針。擺輪並不直接驅動指針。手錶結構、齒數/齒比/振幅/振頻、儲能百分比、動畫速度及相對尺寸均為教學概念，非工程校準/特定機芯規格/拆修流程；不可宣稱全零件完整，終章明示「概念模型、百分比、振頻皆非實測」。不可用品牌/商標或受保護音樂，靜音。\n使用固定 Teardown 原生 native capture、依賴鎖與本次合法原創 Three.js 來源；輸出 960×540、12fps真WebGL 26秒312幀，分8×39幀依相同build與時間schedule，無重新編碼合片；實測全解碼、各段/成片逐幀hash、原始5個近景與24個舊反例的對應邏輯時間、7接縫、360px安全文字、輪系/發條/擒縱/擺輪是否實際存在。回歸R5a/R5b修過的遮擋/透明突變症狀，舊f75–76、f80–86、f154–155皆再查；不可把本次金屬精修源碼、靜態圖或CPU數值當作真影片。交可重跑source、必要license、固定來源及真正成片和視覺證據；不同環境重新渲染不保證位元一致。",
+      "references": [
+        {
+          "label": "Grand Seiko 機械原理",
+          "url": "https://www.grand-seiko.com/sg-en/collections/movement/mechanical"
+        },
+        {
+          "label": "Grand Seiko 微構件",
+          "url": "https://www.grand-seiko.com/ca-fr/worldofgrandseiko/manufacture/9s25th/chapter5/index"
+        },
+        {
+          "label": "Rolex 發條筒",
+          "url": "https://www.rolex.com/watchmaking/features/movements/barrel"
+        }
+      ],
+      "video": null,
+      "poster": "AV01/poster.jpg",
+      "source": "AV01/source.zip",
+      "prompt_file": "AV01/prompt.md",
+      "video_sha256": "b0609c0c7bbeb8ddd55dfc21a204ddce6451c448be3c6eb55c27aed4778a6120",
+      "source_sha256": "c787f9b7e95301276d1a6553c0a36b81db43a29d60f9ea2f99abb8fbd162f33f",
+      "video_delivery": {
+        "mode": "verified_parts",
+        "manifest": "AV01/parts.json",
+        "file_name": "AV01.mp4",
+        "bytes": 3322648,
+        "parts": 2,
+        "sha256": "b0609c0c7bbeb8ddd55dfc21a204ddce6451c448be3c6eb55c27aed4778a6120"
+      }
+    },
+    {
       "id": "AV03",
       "title": "Shotcraft＋Remotion｜ETF 選股規則",
       "use": "資料敘事・資料比較",
