@@ -41,6 +41,84 @@
       }
     },
     {
+      "id": "AV04",
+      "title": "Mr omi｜大航海時代與香料貿易",
+      "use": "歷史地理・直式微課",
+      "spec": "36 秒 · 540×960 · 30fps",
+      "author": "mromidev",
+      "author_source": "https://github.com/mromidev/claude-animated-shorts/tree/e3b817b6afc6cd413466d43f11ba31209e034bbf",
+      "license": "原作者 MIT；Natural Earth 公版；Remotion 另依授權",
+      "limitations": "真3D場景＋2D角色卡；原創教學概圖，非精確航跡或實際港口重建。六秒讀題，非指定教材、學生實測或手機實機；無音軌。公司日後重製須核 Remotion 授權。",
+      "prompt": "製作 36 秒繁體中文、540×960、9:16、30fps 的《大航海時代：香料貿易改變世界》原創歷史地理短片。沿用 Mr omi 固定 MIT 版的原生 ThreeCanvas、NOINK 角色卡、3D 鎮景、正交/透視鏡頭及深度/法線墨線，InkPass → LensBlur → Bloom → NEUTRAL → Grade；以作者原生 a/b/tau/layersAt/XFADE 時間表，八鏡時間與中文字幕固定，不改成通用 PPT 或把原生圖層當普通視覺風格。R2 實作真原生 ThreeCanvas＋Remotion swangle、540×960、4× MSAA，LensBlur pre/main/near 16/64/32，並行度 1；角色是原創可愛扁平豆頭插畫的 2D 卡放置於真 3D 環境，不冒稱人物為全立體模型。暖色、明確分色、清楚線條、背景沉穩，保持作者連續運鏡節奏與景深，不可自創無關美學。市場：香料碗、胡椒、肉桂與天平，近景尺度明確，肉桂移外側，不遮秤桿，緩慢拉鏡。里斯本：低視角碼頭、船帆、貨袋搬運及光影，以景深顯出岸景；卡利卡特：原創角色交換貨袋、編織帶、雕花櫃檯和香料碗，適當拉鏡，不遮接貨動作。港口、角色、商貨皆原創概念插畫而非精確 15 世紀服飾、港口或特定人物重建。所有時間/章字固定安全區，5 次短轉場只同時淡化場景，不可同時顯示新舊標題；禁止加入歌曲或原作者影音。\n八鏡原時間與內容：0–4 秒香料市場，以「香料，為什麼改變航線？」引出動機；4–8 秒先呈現葡萄牙船隊抵達前印度洋跨區貿易，13 世紀基爾瓦例證及藍色既有交易網；8–12 秒「1497 年　里斯本」，葡萄牙船隊為直接採購香料出航，非單一全部歷史原因；12–17 秒以金色航向繞非洲南端、沿東非海域前往印度，保留藍舊線及圖例，1497 從里斯本出發，1498 抵達卡利卡特；17–21 秒「1498 年　卡利卡特」，船隊抵達印度西岸、接入既存商路，不言葡萄牙創造原有貿易；21–26 秒雙線比較，原有商路仍在運作，金線將葡萄牙與印度西岸直接連起來；26–32 秒靜止 180 幀完整 6 秒讀圖題「1498 年，這趟航行改變了什麼？」A 開創印度洋貿易、B 繞非洲接入既有商路、C 穿越蘇伊士運河、D 向西抵達美洲，未到 f960 不顯示答案；32–36 秒揭「答案 B／繞非洲接入既有商路」，金線接上藍線、印度洋貿易早已存在，並保留史料 UNESCO／底圖 Natural Earth。基爾瓦只作既有貿易例證，不假裝首航停靠；其藍線是區域歷史交易聯繫，不是逐段船班。如重製，地圖依 Natural Earth 1:110m Land v4.1.0 公版的現代簡化地形，等距圓柱投影 x=156+4.05×經度、y=422−4.05×緯度；以本案 ThreeCanvas 海陸擠出預渲地圖及 SVG 向量航線同步縮放，標示「商路示意圖　非精確航跡」，無現代政治邊界、非 15 世紀海岸或逐日航跡；所有路線中心線進行 Shapely 地理交叉檢查（不等同精確描邊/測繪）。不得宣稱真學生實測、三民指定教材、實際航速或考題，原創閱讀題。\n維持 f120/240/360/510/630 原 5 次短 crossfade（8/8/6/8/8 幀）；f780/960 正式讀題/答案界。既有地圖幀可依已驗原始 hash 逐 byte 復用，若跨環境重算不保證位元一致；把 701 地圖素材、379 精修原片及真正原生 3D 執行依賴區別。輸出完整 1080 幀的真實 36 秒 H.264（允許靜止讀題重複，不能假補幀），字幕、相鄰鏡頭、史地原理、非精確航線警語、360px 縮圖、全解碼、來源/授權、原作者原生技術與可重製 source 皆三方獨立驗收。保留原素材與原作者授權條件。",
+      "references": [
+        {
+          "label": "UNESCO 首航手稿",
+          "url": "https://media.unesco.org/sites/default/files/webform/mow001/portugal_first_voyage_vasco_da_gama_to_india.pdf#page=4"
+        },
+        {
+          "label": "UNESCO 基爾瓦",
+          "url": "https://whc.unesco.org/en/list/144"
+        },
+        {
+          "label": "Smithsonian",
+          "url": "https://asia.si.edu/whats-on/exhibitions/encompassing-the-globe-portugal-and-the-world-in-the-16th-and-17th-centuries/"
+        },
+        {
+          "label": "Natural Earth 公版",
+          "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+        },
+        {
+          "label": "Remotion 授權",
+          "url": "https://www.remotion.dev/license"
+        }
+      ],
+      "video": null,
+      "poster": "AV04/poster.jpg",
+      "source": "AV04/source.zip",
+      "prompt_file": "AV04/prompt.md",
+      "video_sha256": "9714205862e4cc1fdf63e48ceba76c5a90128a8bd087970245485dc7edda712f",
+      "source_sha256": "b896164a0603c2794eb6e849fc392075fd31ee377accdd4d198c37a6f63d3743",
+      "video_delivery": {
+        "mode": "verified_parts",
+        "manifest": "AV04/parts.json",
+        "file_name": "AV04.mp4",
+        "bytes": 6447576,
+        "parts": 4,
+        "sha256": "9714205862e4cc1fdf63e48ceba76c5a90128a8bd087970245485dc7edda712f"
+      }
+    },
+    {
+      "id": "AV06",
+      "title": "華叔 Art Motion｜風鈴街五畫風",
+      "use": "文化藝術・2D連續長卷",
+      "spec": "26.44 秒 · 960×540 · 16fps",
+      "author": "alchaincyf（花叔 · 花生）",
+      "author_source": "https://github.com/alchaincyf/huashu-art-motion/tree/c55891be984aed48fa687809f2e3859382e2cf8d",
+      "license": "MIT 原作者程式；原創角色及場景",
+      "limitations": "原生 WORLD/XING 2D Canvas 長卷，非真3D或真人動捕。五畫風為原創示意，支撐腳為視覺代理；片尾角色依原路徑退離畫面。無音軌，未實體手機測試。",
+      "prompt": "製作「[題材]・同一街景穿越五種畫風」之 26.4375 秒連續真 Canvas 長卷，嚴格使用華叔上述固定版原生 WORLD/XING 長卷架構和原生筆刷／精靈／相機流程。五畫風選用埃及壁畫、水墨、印象派、包浩斯、8-bit。先依原作者各畫風可公開查核的原生方法作視覺基準；內容使用原創角色、街景和圖形，不能複製原作的角色、圖、影片或歌曲。以虛構河岸街為同一世界段的地標模板，每段 w=2240、H=1080、地線 y=760、水面 y=520；保留四開店面、半圓弧拱、鈴店、圓冠樹、雙燈、低欄等相同順序與相對位置。同一成年旅人，深藍夾克、米色長褲、側包、磚紅圍巾，從世界 x=320 向右出發，560 世界 px/s、每世界段 x=1150 停 1.4 秒抬手觸鈴再收回，五次皆以各畫風特有效果回應；主角動作保持同一事件時間、方向、步態及辨識度，絕不藉換美術風格使人物鏡像或改身分。\n五種畫風需有實質不同的原生視覺語法：①埃及平面雕繪感，赭金紙色、青綠、暗紅金線，兩條重複幾何裝飾帶、柱面刻紋、誇張平面圓冠、河水規律節奏與金色鈴響；畫出建物立面圖案、樹冠與蘆葦，不僅套暖色濾鏡。②水墨以霧白紙、墨線、灰綠水色與紅日，原生 PAINT.brush 飛白不規則尖收筆、低透明度的淡墨遠山和墨暈、枝葉乾筆；鈴響墨圈與葉片擴散，保持紙白區的細淡層次。③印象派以原生 XING.strokes 自原街景 plate 取色並分天空/水/樹冠/建築/道路遮罩，依區域調整筆觸方向、長短、寬度、密度與色彩擾動；河水平向短斑光、樹冠多方向筆點、建物有具體筆觸，不用全畫面同向雜訊代替，鈴響帶來水面光斑。④包浩斯以幾何格柵、原色紅／藍／黃、黑線、圓盤窗格及幾何色塊、乾淨構圖和飽和色回應鈴動；避免擅加擬真陰影或不相關元素。⑤8-bit 夜景採原低解析 448×216 raster，再用最近鄰回原尺度，5px world grid 像素群、水紋、樹冠格化、亮燈回應，保留原本少數全解析前景及角標的限制，不能以模糊雙線性放大破壞像素邊。固定紋理種子與既有場景錨點，五風格各自保持原作者方法的辨識度。\n跨界長卷保持攝影機向前不回退，沿波浪式世界邊界使用 V3 在兩段各增加 96 世界 px 鏡像實際 scene plate，羽化半寬 64 px（總128），右層原生整幅 Canvas 完整繪製後一次 destination-in mask，再 source-over 到左層。遮罩按 4px row band 取波浪邊界，每行漸層，角色兩側採完全相同 world X、畫面 X、地線 760、身高 300、走路幀 i，共用時間和相位；不以兩套獨立動作互貼、不插入紙縫遮住角色。修復 V2 硬撕裂縫及雙人物裂隙時先保存原反例。V3b 將各 2240×1080 原背景與兩側鏡像預合成到整數對齊 2432×1080 opaque cache 一次 draw，避免小數鏡頭位移使兩個相鄰 drawImage 獨自抗鋸齒、留下單列透明縫；8-bit 維持 nearest。四個真正跨界中心約 f77、163、250、336，不在 9 段影片接縫上；不要用普通 crossfade 或獨立片段硬切代替。若改街景、角色、幀率或步速，重新驗支撐腳與縫遮罩，不移植原測試結論。\n步態保留 V2 原創 80 PNG（5×8 走路、5×8 觸鈴），速度560 px/s、單步140px、週期280px，16fps 每幀步進35世界px；原相位序列全 423 時間點 camera/hero world x/key/i/y/draw count 與原 trace 同（1e-6 浮點容差），原始支撐鞋掌視覺代理 305 對 max1 世界px，跨界兩角色同 phase/x/y；抬腿為0/23/32/23/0px，支撐腳每幀反向補償35px、交接前後各70px。非物理碰撞與真人動捕。原 V2 褲腳滑移反例 f2–4 世界x340/425/510，修為425/425/425；五次鈴行為和原軌跡均不重做。\n實際驗收應看真 Canvas 原生 RGBA，而非不含 alpha 的 JPEG。舊 V3 首段 f21–24 真反例：x1909/1879/1855/1836 各約整列，最低 alpha234/225/234/212；位置恰為 floor(2240−cam)，故根因為分數 drawImage 接邊。V3b f19–24 和四縫中心±3 取樣及像素段實際 21 幀全部 alphaMin255/partial0；原 actor/cam 資料一致，前6幀舊新 JPEG MAE 0.16–0.296；完整423 原生 Canvas 全 alphaMin255/partial0。以原 author 1920×1080 Canvas，毎幀 t=f/16 實際 prepare/renderFrame 並縮 960×540 JPEG .95；用 final proof 內 capture-batch-v3b.cjs 單 Chromium138 及 local HTTP，verify-batch.py 逐段驗證資料與完整解碼。原9段半開範圍 0–48、48–96、96–144、144–192、192–240、240–288、288–320、320–368、368–423，共423 幀；9段均實際凍存回讀。assemble.py 從九個經 Library 回讀核對的片段 stream-copy concat，FFmpeg -xerror 全解碼與全423 framemd5 相等；附真幀、四縫、八拼接及完整可重跑來源。遇到新紅例先停、定位、保留同版反例，不以降低 alpha/步態驗收標準或模擬幀替代。",
+      "references": [
+        {
+          "label": "原作者原生方法",
+          "url": "https://github.com/alchaincyf/huashu-art-motion"
+        }
+      ],
+      "video": null,
+      "poster": "AV06/poster.jpg",
+      "source": "AV06/source.zip",
+      "prompt_file": "AV06/prompt.md",
+      "video_sha256": "0f1b8749e6395f751b666d9f7d2db87558b43d5f9e5af3d36081067ecaaf2f5e",
+      "source_sha256": "8ee37c33d23d9c1032e725958c64e10cced3a4137c6c0cd90435e26c085719b1",
+      "video_delivery": {
+        "mode": "verified_parts",
+        "manifest": "AV06/parts.json",
+        "file_name": "AV06.mp4",
+        "bytes": 12808563,
+        "parts": 7,
+        "sha256": "0f1b8749e6395f751b666d9f7d2db87558b43d5f9e5af3d36081067ecaaf2f5e"
+      }
+    },
+    {
       "id": "AV07",
       "title": "Earshot｜雨夜咖啡館",
       "use": "環境聲設計・畫音同步",
