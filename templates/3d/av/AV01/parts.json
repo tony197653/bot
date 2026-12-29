@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "AV01.mp4",
+  "mime": "video/mp4",
+  "bytes": 3322648,
+  "sha256": "b0609c0c7bbeb8ddd55dfc21a204ddce6451c448be3c6eb55c27aed4778a6120",
+  "parts": [
+    {
+      "index": 1,
+      "file": "sample.mp4.part01",
+      "bytes": 2000000,
+      "sha256": "ba56edf4185bda3c7f84c21bdd7ee0689f052959bc914fa00d2487130eb9d211"
+    },
+    {
+      "index": 2,
+      "file": "sample.mp4.part02",
+      "bytes": 1322648,
+      "sha256": "a7bc7a6dc286c3774d86439298d37b047e6b796f7a2cbf5fe2b95eec04b2f1b9"
+    }
+  ]
+}
