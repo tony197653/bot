@@ -1,0 +1,127 @@
+{
+  "version": "2026-12-30",
+  "items": [
+    {
+      "id": "AV03",
+      "title": "Shotcraft＋Remotion｜ETF 選股規則",
+      "use": "資料敘事・資料比較",
+      "spec": "24 秒 · 1920×1080 · 30fps",
+      "author": "Vincentwei1021",
+      "author_source": "https://github.com/Vincentwei1021/video-shotcraft/tree/7c8f06b6720833a48809f2201d8085b78fa4a486",
+      "license": "Apache-2.0；Remotion 另依其授權",
+      "limitations": "截至 2026-12-29。比較指數篩選邏輯，目標檔數不等於即時持股、權重、收益；兩組可能重疊。配息可能含收益平準金，收益與配息不保證，非投資建議。",
+      "prompt": "以 Shotcraft 固定版本三個原生鏡頭做24秒繁中ETF資料比較。0–6秒 DatavizLandscapeOpen lime 地景與支流；6–13秒 UnitDotSwarmRegroupV2 porcelain 點群遷徙，50與30等大點各列十點，不加總為80檔不同股票；13–24秒 MultiplaneReal sand 三層視差、固定字層。0050按市值篩選、00878以ESG與股息條件篩選。只談指數條件，不放價格、個人持有、報酬預測或推薦。避免點群遮字，保留清楚資料日期，重用時先查最新官方規則；可見收益與配息風險。無音樂、無品牌素材；依原生Remotion渲染並實測手機縮圖、章節文字、解碼、時間軸。",
+      "references": [
+        {
+          "label": "元大ETF",
+          "url": "https://www.yuantaetfs.com/product/domestic?lang=zh-tw"
+        },
+        {
+          "label": "國泰00878",
+          "url": "https://www.cathaysite.com.tw/uploads/00878.pdf"
+        },
+        {
+          "label": "Remotion授權",
+          "url": "https://www.remotion.dev/license"
+        }
+      ],
+      "video": null,
+      "poster": "AV03/poster.jpg",
+      "source": "AV03/source.zip",
+      "prompt_file": "AV03/prompt.md",
+      "video_sha256": "226f57863a2dfd7a976c3d8352e0c58f4997d43acd82c829fcf75d18d78f6939",
+      "source_sha256": "bc01cc3c99906fce4f4145aba2255c6f8152c4c2719b9d4cae238e1694ee44a8",
+      "video_delivery": {
+        "mode": "verified_parts",
+        "manifest": "AV03/parts.json",
+        "file_name": "AV03.mp4",
+        "bytes": 13178032,
+        "parts": 7,
+        "sha256": "226f57863a2dfd7a976c3d8352e0c58f4997d43acd82c829fcf75d18d78f6939"
+      }
+    },
+    {
+      "id": "AV07",
+      "title": "Earshot｜雨夜咖啡館",
+      "use": "環境聲設計・畫音同步",
+      "spec": "12 秒 · 960×540 · 25fps",
+      "author": "Leonxlnx",
+      "author_source": "https://github.com/Leonxlnx/earshot/tree/613c86743cc912c1dbbbf7a8c54ac472184b5b05",
+      "license": "MIT；學習來源 CC0（見署名）",
+      "limitations": "程序化代理聲：water/drop 模擬窗台水滴；BigSoundBank 2747 Moka pot 代理咖啡機（不是實錄 espresso pump）；0227 蒸汽火車嘶聲代理蒸汽棒。未使用原錄音；客觀波形及同步已驗，未主觀試聽。",
+      "prompt": "製作12秒原創雨夜咖啡館，用Earshot原生make五設計 rain/window、water/drop、coffee_machine/brew、swell/air、cup/set，建立Window、Machine、Ceramic三聲層，雨窗全段，滴水f16/37/108/222/273，泵f50（2s），蒸汽f150（6s），陶杯f240（9.6s）。收斂刺耳高頻、柔化杯聲和蒸汽、連續淡入淡出，輸出48kHz PCM24 stereo WAV及同時鐘AAC MP4，記錄所有design ID、seed、gain、聲像、時間及CC0來源。只用非音樂程序音，不取外部錄音或曲目。代理聲與「未主觀聆聽」須明示，不宣稱為真聲。客觀驗收峰值、同步、混音、DC、端點、全片解碼；真實聽者另驗。",
+      "references": [
+        {
+          "label": "上游聲源署名",
+          "url": "https://github.com/Leonxlnx/earshot"
+        }
+      ],
+      "video": "AV07/sample.mp4",
+      "poster": "AV07/poster.jpg",
+      "source": "AV07/source.zip",
+      "prompt_file": "AV07/prompt.md",
+      "video_sha256": "55978cd8d0b989019d39c16093b62d140782c3506e0f04925cfbe3992ade0eb8",
+      "source_sha256": "b3f95a50585c0704155eab53893e46662ab50eb87d7d7d0356da3c1a3fb3858b",
+      "wav": "AV07/sound.wav",
+      "wav_sha256": "ffe53deb7a0c7afbb0f2a185ec83f02316ecca780b2802ee10559b180c754f4a"
+    },
+    {
+      "id": "AV08",
+      "title": "Manim｜相似三角形測樹高",
+      "use": "數學動畫・教學圖解",
+      "spec": "26.67 秒 · 1280×720 · 24fps",
+      "author": "Manim Community",
+      "author_source": "https://github.com/ManimCommunity/manim/tree/bbadfa379f950c8b6ec6155a8c99267328772098",
+      "license": "MIT；系統 Noto Sans CJK TC OFL",
+      "limitations": "同時、同地、水平地面、垂直物體及平行日照的假設示意；非真實測量。無音樂，未做手機實機或學生測試。",
+      "prompt": "用Manim Community 0.22.1 PyPI原生Create/GrowArrow/ValueTracker/MathTex，在同時間同地、水平地面、垂直標竿和樹、平行日照下畫1.5m標竿、2m影、8m樹影。漸建兩直角三角形，標AA相似與對應邊，藍測量線由零延伸但日光方向固定；MathTex演算 h/8=1.5/2，樹高6m。保留停題及讀算式時間；中文及符號手機縮圖可辨；不把假設示意稱為實測，不加歌曲或外部素材。輸出原生動畫、source、固定依賴與完整解碼；刻意停題可重複幀；未用ManimML。",
+      "references": [
+        {
+          "label": "Manim範例",
+          "url": "https://docs.manim.community/en/stable/examples.html"
+        },
+        {
+          "label": "安裝",
+          "url": "https://docs.manim.community/en/stable/installation/uv.html"
+        }
+      ],
+      "video": "AV08/sample.mp4",
+      "poster": "AV08/poster.jpg",
+      "source": "AV08/source.zip",
+      "prompt_file": "AV08/prompt.md",
+      "video_sha256": "c01bca05fd150877a54f6c1e9a04f78dc46ea0daefe95ca93fd8668fef3f2b62",
+      "source_sha256": "76de664ca6f197e1310d3c4b5712e8d384ed55244fe59a78a1e5f9acaffdce9b"
+    },
+    {
+      "id": "AV09",
+      "title": "Blender MCP｜月相與日月食",
+      "use": "真3D・天文空間概念",
+      "spec": "25.125 秒 · 960×540 · 8fps",
+      "author": "ahujasid",
+      "author_source": "https://github.com/ahujasid/mcp-for-blender/tree/b4b723bbe1f26c3c24ac14802c31eabddc50b0d9",
+      "license": "上游 GPL-3.0-or-later；Blender 工具授權另計",
+      "limitations": "角度、尺寸、距離及時間非等比例。真月球軌道相對黃道約5°，示意放大17°；右視角日面為程序2D示意，不預測食甚時地、紅月或精確物理。無音樂。",
+      "prompt": "以Blender 4.3.2與真Blender MCP工具建立原創雙視角日地月模型及軌道；月球通常半面受照，觀察受光面比例為月相，不是地球陰影。以軌道傾角和節點解釋新滿月多不發生食；真約5°示意17°，所有尺寸距離時間非等比例。兩真攝影機同步，右視角用原生月球alpha遮罩合成原創程序日盤：f107–120偏食、121–142全食日冕、143–148偏食、149復原、175月食條件。不得把暗月當作遮日。輸出25.125秒8fps真片與可重跑原創場景、渲染及合成腳本；非實際曆日/食分/大氣紅月模擬。原創材質、模型與文字，無音樂。",
+      "references": [
+        {
+          "label": "NASA 月相",
+          "url": "https://science.nasa.gov/moon/moon-phases/"
+        },
+        {
+          "label": "NASA 日月食",
+          "url": "https://science.nasa.gov/moon/eclipses/"
+        },
+        {
+          "label": "NASA 軌道示意",
+          "url": "https://science.nasa.gov/svs/lunar-eclipses-and-the-moons-orbit-3/"
+        }
+      ],
+      "video": "AV09/sample.mp4",
+      "poster": "AV09/poster.jpg",
+      "source": "AV09/source.zip",
+      "prompt_file": "AV09/prompt.md",
+      "video_sha256": "c17b373cc2eb65a2ea8da6d130719b6745a49d58d9bee62ea110f06f9dfb2ebf",
+      "source_sha256": "b85abd20faa4b0a0e7ba1660a402ad8db1e4735730e1b1b8b19918391fb16a31"
+    }
+  ]
+}
