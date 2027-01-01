@@ -73,6 +73,12 @@
           "sha256": "0a2ab9cc0bc79df6661f88fb8d268540102ba44b1a96261452be713d05dd3ffd",
           "git_blob": "89718141dc07bc8d01ca1e22eab6947bc3228f5a"
         }
+      },
+      "approved_set": {
+        "version": "R5",
+        "title": "鼠尾草光學",
+        "manifest": "W05-R5/manifest.json",
+        "html_status": "pending_not_included"
       }
     },
     {
