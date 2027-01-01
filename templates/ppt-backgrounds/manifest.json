@@ -4,21 +4,22 @@
   "description": "宗良核選的六款原創簡報背景。既有 P/V 編號保持不變。",
   "items": [
     {
-      "code": "W01",
+      "code": "W03",
+      "sample_number": "01",
       "title": "深靛折光",
       "kind": "深色",
-      "description": "單側斜切光影，適合左側橫排標題與報告封面。",
+      "description": "單側斜切光影，適合橫排標題。",
       "text_color": "#FFFFFF",
       "assets": {
         "svg": {
-          "filename": "W01.svg",
+          "filename": "W03.svg",
           "source_filename": "01-indigo-fold.svg",
           "bytes": 2091,
           "sha256": "074e0aa5456480a58924df0d620987ed1631257bf00b0be586df78efbe6a2a36",
           "git_blob": "954318e9b2c20cf6feb5c9f43f75cdfc5c6d5b2a"
         },
         "png": {
-          "filename": "W01.png",
+          "filename": "W03.png",
           "source_filename": "01-indigo-fold.png",
           "bytes": 1926925,
           "sha256": "85131cf1659b412d20add6016dadc9505fa1ce1003acbd337d8bc893370d9c78",
@@ -27,21 +28,22 @@
       }
     },
     {
-      "code": "W02",
+      "code": "W04",
+      "sample_number": "02",
       "title": "霧銀展台",
       "kind": "淺色",
-      "description": "右下水平疊層，上方留出寬幅文字區。",
+      "description": "右下水平疊層，留出橫排文字區。",
       "text_color": "#243B4A",
       "assets": {
         "svg": {
-          "filename": "W02.svg",
+          "filename": "W04.svg",
           "source_filename": "02-silver-stage.svg",
           "bytes": 2194,
           "sha256": "620d925b87c2ebcb8c7e9c0bfa038da1caaa2fa479b1c29775221943ecf5fdec",
           "git_blob": "0e932642e697d97c3cde847f163e1cb25280d5df"
         },
         "png": {
-          "filename": "W02.png",
+          "filename": "W04.png",
           "source_filename": "02-silver-stage.png",
           "bytes": 1889748,
           "sha256": "e1a00a17300a4dc7c9af8f26078fdb450acfb65baeceb26e2d83e57691a33418",
@@ -50,21 +52,22 @@
       }
     },
     {
-      "code": "W03",
+      "code": "W05",
+      "sample_number": "03",
       "title": "鼠尾草橫帶",
       "kind": "淺色",
-      "description": "中央寬幅柔光橫帶，適合橫排標題與章節。",
+      "description": "中央柔光橫帶，適合標題與章節。",
       "text_color": "#314137",
       "assets": {
         "svg": {
-          "filename": "W03.svg",
+          "filename": "W05.svg",
           "source_filename": "03-sage-horizontal.svg",
           "bytes": 909,
           "sha256": "7c0b9e35378b7c015c52ca4f8f618fceee629201c977412f0a0fd640e1fdfe22",
           "git_blob": "f19192b45aa900e03f1b58e53d752077daee309d"
         },
         "png": {
-          "filename": "W03.png",
+          "filename": "W05.png",
           "source_filename": "03-sage-horizontal.png",
           "bytes": 1382962,
           "sha256": "0a2ab9cc0bc79df6661f88fb8d268540102ba44b1a96261452be713d05dd3ffd",
@@ -73,21 +76,22 @@
       }
     },
     {
-      "code": "W04",
+      "code": "W06",
+      "sample_number": "04",
       "title": "香檳直幅",
       "kind": "淺色",
-      "description": "右側等寬淡直幅，左側保留文字與數據。",
+      "description": "右側淡直幅，左側留文字與數據。",
       "text_color": "#33291F",
       "assets": {
         "svg": {
-          "filename": "W04.svg",
+          "filename": "W06.svg",
           "source_filename": "04-champagne-equal-verticals.svg",
           "bytes": 1090,
           "sha256": "47e78d4672b2bffc028f958904b8a6f650ada9ca7f796f996761fc2ac98d2da3",
           "git_blob": "336b4697911fd13033dcebe84b423d4ef9bf39c4"
         },
         "png": {
-          "filename": "W04.png",
+          "filename": "W06.png",
           "source_filename": "04-champagne-equal-verticals.png",
           "bytes": 1632655,
           "sha256": "4fa1ef78a42a0d0322c2363552ebea2d45dc0a0883332e8d329043454ed4ed06",
@@ -96,21 +100,22 @@
       }
     },
     {
-      "code": "W05",
+      "code": "W07",
+      "sample_number": "05",
       "title": "霧綠圓窗",
       "kind": "淺色",
-      "description": "右側同心圓窗，左側留標題或介紹。",
+      "description": "右側同心圓窗，左側留標題。",
       "text_color": "#243C34",
       "assets": {
         "svg": {
-          "filename": "W05.svg",
+          "filename": "W07.svg",
           "source_filename": "05-concentric-mist.svg",
           "bytes": 1385,
           "sha256": "318ec217f366623011e23ab3615f96ef89ca0774498a1bde219e2b9c70b07d8b",
           "git_blob": "dcf61471ceabd493de447a8841d0c0ad9317fb43"
         },
         "png": {
-          "filename": "W05.png",
+          "filename": "W07.png",
           "source_filename": "05-concentric-mist.png",
           "bytes": 1393626,
           "sha256": "9af1426ba9810641e54ba557003d789d77fe0d87e82713eb12a968c775af0ced",
@@ -119,21 +124,22 @@
       }
     },
     {
-      "code": "W06",
+      "code": "W08",
+      "sample_number": "06",
       "title": "岩藍等距弧",
       "kind": "深色",
-      "description": "右側同心等距弧，左側留出主要內容。",
+      "description": "右側等距弧，左側留主要內容。",
       "text_color": "#FFFFFF",
       "assets": {
         "svg": {
-          "filename": "W06.svg",
+          "filename": "W08.svg",
           "source_filename": "06-concentric-arc.svg",
           "bytes": 2092,
           "sha256": "203fe4163d12145675a093732bab8842f4208d0c337ff0017d3a014d20040904",
           "git_blob": "689acd5dabe85626ba4d88e39ba758e171481ba9"
         },
         "png": {
-          "filename": "W06.png",
+          "filename": "W08.png",
           "source_filename": "06-concentric-arc.png",
           "bytes": 1124618,
           "sha256": "64d5ec8eda6a7b829fb499819f3d020588734a6a36b5269945d28ccca1f8eb7e",
