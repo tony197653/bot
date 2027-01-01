@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<title>01 深靛折光</title><desc>底色漸層與單一右側斜切折面；無線條，留出完整寬幅文字區。</desc>
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#122b47"/><stop offset=".49" stop-color="#215276"/><stop offset="1" stop-color="#173853"/></linearGradient>
+<radialGradient id="ambient" cx=".56" cy=".52" r=".66" gradientTransform="translate(0 .17) scale(1 .72)"><stop stop-color="#6998b9" stop-opacity=".24"/><stop offset=".58" stop-color="#4c80a4" stop-opacity=".08"/><stop offset="1" stop-color="#224766" stop-opacity="0"/></radialGradient>
+<linearGradient id="fold" x1="0" y1="0" x2="1" y2=".58"><stop stop-color="#173953" stop-opacity=".25"/><stop offset=".42" stop-color="#173953" stop-opacity=".15"/><stop offset=".75" stop-color="#457593" stop-opacity=".12"/><stop offset="1" stop-color="#92bbd8" stop-opacity=".17"/></linearGradient>
+<linearGradient id="shadow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="56" y2="0"><stop stop-color="#102638" stop-opacity=".12"/><stop offset="1" stop-color="#102638" stop-opacity="0"/></linearGradient>
+<linearGradient id="edgefade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity=".02"/><stop offset=".22" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".10"/></linearGradient>
+<mask id="softEdge" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="url(#edgefade)"/></mask>
+</defs>
+<rect width="1920" height="1080" fill="url(#base)"/><rect width="1920" height="1080" fill="url(#ambient)"/>
+<!-- Exactly parallel edges: rotated coordinate group; broad plane at right, no repeated stripes. -->
+<g transform="translate(1550 -180) skewX(-22)"><rect x="0" y="0" width="1050" height="1440" fill="url(#fold)"/></g>
+<g mask="url(#softEdge)"><g transform="translate(1550 -180) skewX(-22)"><rect x="0" y="0" width="56" height="1440" fill="url(#shadow)"/></g></g>
+</svg>
