@@ -1,0 +1,52 @@
+{
+  "code": "W05",
+  "version": "R5",
+  "approved": "2027-01-01",
+  "assets": {
+    "README.md": {
+      "bytes": 428,
+      "sha256": "3465cb01fa26c6be1d781d9d928e8b2df43378fda2941e38bea79dfdd230fae1"
+    },
+    "cover-background.png": {
+      "bytes": 1830715,
+      "sha256": "02006571988a44281c4ac6002588d0b8057a614eaec750e6a3df67bd370e3b77"
+    },
+    "cover-background.svg": {
+      "bytes": 4795007,
+      "sha256": "fcd5c5678f384d9f1639a94bb76b4b534c5394fd4f5332092c1593d3a50d615e"
+    },
+    "cover.png": {
+      "bytes": 1847496,
+      "sha256": "4f3078151237a2a1037153008aed90cc27c389f18b680bf4fac9a9674daa500f"
+    },
+    "cover.svg": {
+      "bytes": 4795606,
+      "sha256": "78266728075deaff0c63e711c229e523e43559837b8431146dee860e26fa6234"
+    },
+    "donut.png": {
+      "bytes": 1942583,
+      "sha256": "a741017f9d5e96893e11b62da15311dac928edd125ef4d918dda2188626d87ea"
+    },
+    "donut.svg": {
+      "bytes": 2469459,
+      "sha256": "c191da83dfacd8c5074d73b1b640c8a566aa7c30a8fb5cf4dd04767a48d3e30f"
+    },
+    "flow.png": {
+      "bytes": 1851561,
+      "sha256": "47a21cd41ff94a54aa2cc7a59c8b4bd466320effa49b90f03135141d681b7c77"
+    },
+    "flow.svg": {
+      "bytes": 2468843,
+      "sha256": "c9b7817b23fbe772a5f34b394d20c8849ac019dea0ee610cdb338c4f2be06504"
+    },
+    "inner-background.png": {
+      "bytes": 1919187,
+      "sha256": "6541ba475968d86ef19f1ee2a38e725e0c32480e1d555e07380b7501eb3f848e"
+    },
+    "inner-background.svg": {
+      "bytes": 2466218,
+      "sha256": "f92db4d76774b3d50f5cb7d84a2c899a341f5352bfc4151addfaac70688d8cf1"
+    }
+  },
+  "html_status": "pending_not_included"
+}
